@@ -2,6 +2,10 @@
 
 ## NOT RELEASED
 
+### Fixed
+
+- Fixed tests on Symfony 8.2
+
 ## 1.18.0
 
 ### Added
