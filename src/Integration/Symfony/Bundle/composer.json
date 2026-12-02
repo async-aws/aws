@@ -30,7 +30,8 @@
         "symfony/error-handler": "^7.3.2 || ^8.0",
         "symfony/framework-bundle": "^5.4.45 || ^6.4.13 || ^7.1.6 || ^8.0",
         "symfony/phpunit-bridge": "^7.3.2 || ^8.0",
-        "symfony/runtime": "^7.3.2 || ^8.0"
+        "symfony/runtime": "^7.3.2 || ^8.0",
+        "symfony/validator": "^5.4.45 || ^6.4.13 || ^7.1.6 || ^8.0"
     },
     "autoload": {
         "psr-4": {
