@@ -82,6 +82,7 @@ class GeneratorHelper
             'YOffset',
             'XPosition',
             'YPosition',
+            'AZAffinity',
         ];
 
         $originalPropertyName = $propertyName;
