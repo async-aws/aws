@@ -12,6 +12,10 @@ final class Event
     public const S3_LIFECYCLE_EXPIRATION_DELETE = 's3:LifecycleExpiration:Delete';
     public const S3_LIFECYCLE_EXPIRATION_DELETE_MARKER_CREATED = 's3:LifecycleExpiration:DeleteMarkerCreated';
     public const S3_LIFECYCLE_TRANSITION = 's3:LifecycleTransition';
+    public const S3_MULTIPART_UPLOAD_ABORTED = 's3:MultipartUpload:Aborted';
+    public const S3_MULTIPART_UPLOAD_ALL = 's3:MultipartUpload:*';
+    public const S3_MULTIPART_UPLOAD_PART_COPIED = 's3:MultipartUpload:PartCopied';
+    public const S3_MULTIPART_UPLOAD_PART_UPLOADED = 's3:MultipartUpload:PartUploaded';
     public const S3_OBJECT_ACL_PUT = 's3:ObjectAcl:Put';
     public const S3_OBJECT_ANNOTATION_ALL = 's3:ObjectAnnotation:*';
     public const S3_OBJECT_ANNOTATION_DELETE = 's3:ObjectAnnotation:Delete';
@@ -50,6 +54,10 @@ final class Event
             self::S3_LIFECYCLE_EXPIRATION_DELETE => true,
             self::S3_LIFECYCLE_EXPIRATION_DELETE_MARKER_CREATED => true,
             self::S3_LIFECYCLE_TRANSITION => true,
+            self::S3_MULTIPART_UPLOAD_ABORTED => true,
+            self::S3_MULTIPART_UPLOAD_ALL => true,
+            self::S3_MULTIPART_UPLOAD_PART_COPIED => true,
+            self::S3_MULTIPART_UPLOAD_PART_UPLOADED => true,
             self::S3_OBJECT_ACL_PUT => true,
             self::S3_OBJECT_ANNOTATION_ALL => true,
             self::S3_OBJECT_ANNOTATION_DELETE => true,

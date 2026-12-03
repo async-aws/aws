@@ -53,8 +53,7 @@ final class GetCalculationExecutionRequest extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.GetCalculationExecution',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -62,14 +61,18 @@ final class GetCalculationExecutionRequest extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->calculationExecutionId) {
+            throw new InvalidArgument(\sprintf('Missing parameter "CalculationExecutionId" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['CalculationExecutionId'] = $v;
+        $uriString = '/calculations/' . rawurlencode($uri['CalculationExecutionId']);
 
         // Prepare Body
-        $bodyPayload = $this->requestBody();
-        $body = empty($bodyPayload) ? '{}' : json_encode($bodyPayload, 4194304);
+        $body = '';
 
         // Return the Request
-        return new Request('POST', $uriString, $query, $headers, StreamFactory::create($body));
+        return new Request('GET', $uriString, $query, $headers, StreamFactory::create($body));
     }
 
     public function setCalculationExecutionId(?string $value): self
@@ -77,16 +80,5 @@ final class GetCalculationExecutionRequest extends Input
         $this->calculationExecutionId = $value;
 
         return $this;
-    }
-
-    private function requestBody(): array
-    {
-        $payload = [];
-        if (null === $v = $this->calculationExecutionId) {
-            throw new InvalidArgument(\sprintf('Missing parameter "CalculationExecutionId" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['CalculationExecutionId'] = $v;
-
-        return $payload;
     }
 }

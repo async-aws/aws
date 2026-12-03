@@ -361,16 +361,19 @@ final class CreateMultipartUploadRequest extends Input
     private $serverSideEncryption;
 
     /**
-     * By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD storage class
-     * provides high durability and high availability. Depending on performance needs, you can specify a different Storage
-     * Class. For more information, see Storage Classes [^1] in the *Amazon S3 User Guide*.
+     * If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is `STANDARD` unless
+     * you set a different default. For more information, see Setting the default storage class for a bucket [^1] in the
+     * *Amazon S3 User Guide*. A storage class that you specify on the request takes precedence over the bucket default. The
+     * STANDARD storage class provides high durability and high availability. Depending on performance needs, you can
+     * specify a different Storage Class. For more information, see Storage Classes [^2] in the *Amazon S3 User Guide*.
      *
      * > - Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One Zone storage class) in Availability Zones
      * >   and `ONEZONE_IA` (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.
      * > - Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.
      * >
      *
-     * [^1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+     * [^1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+     * [^2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
      *
      * @var StorageClass::*|null
      */

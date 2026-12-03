@@ -48,12 +48,15 @@ use AsyncAws\MediaConvert\Enum\AudioSmpte337Passthrough;
 use AsyncAws\MediaConvert\Enum\AudioTypeControl;
 use AsyncAws\MediaConvert\Enum\Av1AdaptiveQuantization;
 use AsyncAws\MediaConvert\Enum\Av1BitDepth;
+use AsyncAws\MediaConvert\Enum\Av1FastDecode;
 use AsyncAws\MediaConvert\Enum\Av1FilmGrainSynthesis;
 use AsyncAws\MediaConvert\Enum\Av1FramerateControl;
 use AsyncAws\MediaConvert\Enum\Av1FramerateConversionAlgorithm;
+use AsyncAws\MediaConvert\Enum\Av1GopSizeUnits;
 use AsyncAws\MediaConvert\Enum\Av1RateControlMode;
 use AsyncAws\MediaConvert\Enum\Av1SceneChangeDetect;
 use AsyncAws\MediaConvert\Enum\Av1SpatialAdaptiveQuantization;
+use AsyncAws\MediaConvert\Enum\Av1TemporalAdaptiveQuantization;
 use AsyncAws\MediaConvert\Enum\AvcIntraClass;
 use AsyncAws\MediaConvert\Enum\AvcIntraFramerateControl;
 use AsyncAws\MediaConvert\Enum\AvcIntraFramerateConversionAlgorithm;
@@ -141,6 +144,7 @@ use AsyncAws\MediaConvert\Enum\DolbyVisionLevel6Mode;
 use AsyncAws\MediaConvert\Enum\DolbyVisionMapping;
 use AsyncAws\MediaConvert\Enum\DolbyVisionProfile;
 use AsyncAws\MediaConvert\Enum\DropFrameTimecode;
+use AsyncAws\MediaConvert\Enum\DtsxCodingMode;
 use AsyncAws\MediaConvert\Enum\DvbddsHandling;
 use AsyncAws\MediaConvert\Enum\DvbSubSubtitleFallbackFont;
 use AsyncAws\MediaConvert\Enum\DvbSubtitleAlignment;
@@ -153,6 +157,7 @@ use AsyncAws\MediaConvert\Enum\DvbSubtitleStylePassthrough;
 use AsyncAws\MediaConvert\Enum\DvbSubtitleTeletextSpacing;
 use AsyncAws\MediaConvert\Enum\DvbSubtitlingType;
 use AsyncAws\MediaConvert\Enum\DynamicAudioSelectorType;
+use AsyncAws\MediaConvert\Enum\DynamicMultiviewSettingsEnabled;
 use AsyncAws\MediaConvert\Enum\Eac3AtmosBitstreamMode;
 use AsyncAws\MediaConvert\Enum\Eac3AtmosCodingMode;
 use AsyncAws\MediaConvert\Enum\Eac3AtmosDialogueIntelligence;
@@ -514,6 +519,8 @@ use AsyncAws\MediaConvert\ValueObject\Deinterlacer;
 use AsyncAws\MediaConvert\ValueObject\DestinationSettings;
 use AsyncAws\MediaConvert\ValueObject\DolbyVision;
 use AsyncAws\MediaConvert\ValueObject\DolbyVisionLevel6Metadata;
+use AsyncAws\MediaConvert\ValueObject\DtscSettings;
+use AsyncAws\MediaConvert\ValueObject\DtsxSettings;
 use AsyncAws\MediaConvert\ValueObject\DurationControl;
 use AsyncAws\MediaConvert\ValueObject\DvbNitSettings;
 use AsyncAws\MediaConvert\ValueObject\DvbSdtSettings;
@@ -521,6 +528,7 @@ use AsyncAws\MediaConvert\ValueObject\DvbSubDestinationSettings;
 use AsyncAws\MediaConvert\ValueObject\DvbSubSourceSettings;
 use AsyncAws\MediaConvert\ValueObject\DvbTdtSettings;
 use AsyncAws\MediaConvert\ValueObject\DynamicAudioSelector;
+use AsyncAws\MediaConvert\ValueObject\DynamicMultiviewSettings;
 use AsyncAws\MediaConvert\ValueObject\Eac3AtmosSettings;
 use AsyncAws\MediaConvert\ValueObject\Eac3Settings;
 use AsyncAws\MediaConvert\ValueObject\ElementalInferenceConfiguration;
@@ -793,6 +801,8 @@ class CreateJobResponse extends Result
             'Ac4Settings' => empty($json['ac4Settings']) ? null : $this->populateResultAc4Settings($json['ac4Settings']),
             'AiffSettings' => empty($json['aiffSettings']) ? null : $this->populateResultAiffSettings($json['aiffSettings']),
             'Codec' => isset($json['codec']) ? (!AudioCodec::exists((string) $json['codec']) ? AudioCodec::UNKNOWN_TO_SDK : (string) $json['codec']) : null,
+            'DtscSettings' => empty($json['dtscSettings']) ? null : $this->populateResultDtscSettings($json['dtscSettings']),
+            'DtsxSettings' => empty($json['dtsxSettings']) ? null : $this->populateResultDtsxSettings($json['dtsxSettings']),
             'Eac3AtmosSettings' => empty($json['eac3AtmosSettings']) ? null : $this->populateResultEac3AtmosSettings($json['eac3AtmosSettings']),
             'Eac3Settings' => empty($json['eac3Settings']) ? null : $this->populateResultEac3Settings($json['eac3Settings']),
             'FlacSettings' => empty($json['flacSettings']) ? null : $this->populateResultFlacSettings($json['flacSettings']),
@@ -912,12 +922,14 @@ class CreateJobResponse extends Result
             'AdaptiveQuantization' => isset($json['adaptiveQuantization']) ? (!Av1AdaptiveQuantization::exists((string) $json['adaptiveQuantization']) ? Av1AdaptiveQuantization::UNKNOWN_TO_SDK : (string) $json['adaptiveQuantization']) : null,
             'BitDepth' => isset($json['bitDepth']) ? (!Av1BitDepth::exists((string) $json['bitDepth']) ? Av1BitDepth::UNKNOWN_TO_SDK : (string) $json['bitDepth']) : null,
             'Bitrate' => isset($json['bitrate']) ? (int) $json['bitrate'] : null,
+            'FastDecode' => isset($json['fastDecode']) ? (!Av1FastDecode::exists((string) $json['fastDecode']) ? Av1FastDecode::UNKNOWN_TO_SDK : (string) $json['fastDecode']) : null,
             'FilmGrainSynthesis' => isset($json['filmGrainSynthesis']) ? (!Av1FilmGrainSynthesis::exists((string) $json['filmGrainSynthesis']) ? Av1FilmGrainSynthesis::UNKNOWN_TO_SDK : (string) $json['filmGrainSynthesis']) : null,
             'FramerateControl' => isset($json['framerateControl']) ? (!Av1FramerateControl::exists((string) $json['framerateControl']) ? Av1FramerateControl::UNKNOWN_TO_SDK : (string) $json['framerateControl']) : null,
             'FramerateConversionAlgorithm' => isset($json['framerateConversionAlgorithm']) ? (!Av1FramerateConversionAlgorithm::exists((string) $json['framerateConversionAlgorithm']) ? Av1FramerateConversionAlgorithm::UNKNOWN_TO_SDK : (string) $json['framerateConversionAlgorithm']) : null,
             'FramerateDenominator' => isset($json['framerateDenominator']) ? (int) $json['framerateDenominator'] : null,
             'FramerateNumerator' => isset($json['framerateNumerator']) ? (int) $json['framerateNumerator'] : null,
             'GopSize' => isset($json['gopSize']) ? (float) $json['gopSize'] : null,
+            'GopSizeUnits' => isset($json['gopSizeUnits']) ? (!Av1GopSizeUnits::exists((string) $json['gopSizeUnits']) ? Av1GopSizeUnits::UNKNOWN_TO_SDK : (string) $json['gopSizeUnits']) : null,
             'MaxBitrate' => isset($json['maxBitrate']) ? (int) $json['maxBitrate'] : null,
             'NumberBFramesBetweenReferenceFrames' => isset($json['numberBFramesBetweenReferenceFrames']) ? (int) $json['numberBFramesBetweenReferenceFrames'] : null,
             'PerFrameMetrics' => !isset($json['perFrameMetrics']) ? null : $this->populateResult__listOfFrameMetricType($json['perFrameMetrics']),
@@ -928,6 +940,7 @@ class CreateJobResponse extends Result
             'SlidingWindowMs' => isset($json['slidingWindowMs']) ? (int) $json['slidingWindowMs'] : null,
             'SlidingWindowPeakBitrate' => isset($json['slidingWindowPeakBitrate']) ? (int) $json['slidingWindowPeakBitrate'] : null,
             'SpatialAdaptiveQuantization' => isset($json['spatialAdaptiveQuantization']) ? (!Av1SpatialAdaptiveQuantization::exists((string) $json['spatialAdaptiveQuantization']) ? Av1SpatialAdaptiveQuantization::UNKNOWN_TO_SDK : (string) $json['spatialAdaptiveQuantization']) : null,
+            'TemporalAdaptiveQuantization' => isset($json['temporalAdaptiveQuantization']) ? (!Av1TemporalAdaptiveQuantization::exists((string) $json['temporalAdaptiveQuantization']) ? Av1TemporalAdaptiveQuantization::UNKNOWN_TO_SDK : (string) $json['temporalAdaptiveQuantization']) : null,
         ]);
     }
 
@@ -1331,6 +1344,23 @@ class CreateJobResponse extends Result
         ]);
     }
 
+    private function populateResultDtscSettings(array $json): DtscSettings
+    {
+        return new DtscSettings([
+            'Bitrate' => isset($json['bitrate']) ? (int) $json['bitrate'] : null,
+            'SampleRate' => isset($json['sampleRate']) ? (int) $json['sampleRate'] : null,
+        ]);
+    }
+
+    private function populateResultDtsxSettings(array $json): DtsxSettings
+    {
+        return new DtsxSettings([
+            'Bitrate' => isset($json['bitrate']) ? (int) $json['bitrate'] : null,
+            'CodingMode' => isset($json['codingMode']) ? (!DtsxCodingMode::exists((string) $json['codingMode']) ? DtsxCodingMode::UNKNOWN_TO_SDK : (string) $json['codingMode']) : null,
+            'SampleRate' => isset($json['sampleRate']) ? (int) $json['sampleRate'] : null,
+        ]);
+    }
+
     private function populateResultDurationControl(array $json): DurationControl
     {
         return new DurationControl([
@@ -1418,6 +1448,14 @@ class CreateJobResponse extends Result
             'LanguageCode' => isset($json['languageCode']) ? (!LanguageCode::exists((string) $json['languageCode']) ? LanguageCode::UNKNOWN_TO_SDK : (string) $json['languageCode']) : null,
             'Offset' => isset($json['offset']) ? (int) $json['offset'] : null,
             'SelectorType' => isset($json['selectorType']) ? (!DynamicAudioSelectorType::exists((string) $json['selectorType']) ? DynamicAudioSelectorType::UNKNOWN_TO_SDK : (string) $json['selectorType']) : null,
+        ]);
+    }
+
+    private function populateResultDynamicMultiviewSettings(array $json): DynamicMultiviewSettings
+    {
+        return new DynamicMultiviewSettings([
+            'Enabled' => isset($json['enabled']) ? (!DynamicMultiviewSettingsEnabled::exists((string) $json['enabled']) ? DynamicMultiviewSettingsEnabled::UNKNOWN_TO_SDK : (string) $json['enabled']) : null,
+            'Regions' => !isset($json['regions']) ? null : $this->populateResult__listOfRectangle($json['regions']),
         ]);
     }
 
@@ -2832,6 +2870,7 @@ class CreateJobResponse extends Result
             'ColorMetadata' => isset($json['colorMetadata']) ? (!ColorMetadata::exists((string) $json['colorMetadata']) ? ColorMetadata::UNKNOWN_TO_SDK : (string) $json['colorMetadata']) : null,
             'Crop' => empty($json['crop']) ? null : $this->populateResultRectangle($json['crop']),
             'DropFrameTimecode' => isset($json['dropFrameTimecode']) ? (!DropFrameTimecode::exists((string) $json['dropFrameTimecode']) ? DropFrameTimecode::UNKNOWN_TO_SDK : (string) $json['dropFrameTimecode']) : null,
+            'DynamicMultiviewSettings' => empty($json['dynamicMultiviewSettings']) ? null : $this->populateResultDynamicMultiviewSettings($json['dynamicMultiviewSettings']),
             'FixedAfd' => isset($json['fixedAfd']) ? (int) $json['fixedAfd'] : null,
             'Height' => isset($json['height']) ? (int) $json['height'] : null,
             'Position' => empty($json['position']) ? null : $this->populateResultRectangle($json['position']),
@@ -3561,6 +3600,19 @@ class CreateJobResponse extends Result
         $items = [];
         foreach ($json as $item) {
             $items[] = $this->populateResultQueueTransition($item);
+        }
+
+        return $items;
+    }
+
+    /**
+     * @return Rectangle[]
+     */
+    private function populateResult__listOfRectangle(array $json): array
+    {
+        $items = [];
+        foreach ($json as $item) {
+            $items[] = $this->populateResultRectangle($item);
         }
 
         return $items;

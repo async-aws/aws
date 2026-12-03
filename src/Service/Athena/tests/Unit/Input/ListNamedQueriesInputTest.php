@@ -17,16 +17,9 @@ class ListNamedQueriesInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_ListNamedQueries.html
         $expected = '
-POST / HTTP/1.0
-Content-Type: application/x-amz-json-1.1
-x-amz-target: AmazonAthena.ListNamedQueries
-Accept: application/json
-
-{
-    "NextToken": "iad-9633",
-    "MaxResults": 1337,
-    "WorkGroup": "iadinternatiaonal"
-}
+            GET /named-queries?NextToken=iad-9633&MaxResults=1337&WorkGroup=iadinternatiaonal HTTP/1.0
+            Content-Type: application/json
+            Accept: application/json
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

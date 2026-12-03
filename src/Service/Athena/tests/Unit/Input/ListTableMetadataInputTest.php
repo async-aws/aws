@@ -19,18 +19,9 @@ class ListTableMetadataInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_ListTableMetadata.html
         $expected = '
-POST / HTTP/1.0
-Content-Type: application/x-amz-json-1.1
-x-amz-target: AmazonAthena.ListTableMetadata
-Accept: application/json
-
-{
-"CatalogName": "iadCatalog",
-"DatabaseName": "iadDb",
-"Expression": "iad international",
-"NextToken": "iad-4582",
-"MaxResults": 1337
-}
+            GET /data-catalogs/iadCatalog/databases/iadDb/tables?Expression=iad%20international&NextToken=iad-4582&MaxResults=1337 HTTP/1.0
+            Content-Type: application/json
+            Accept: application/json
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

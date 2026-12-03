@@ -5,12 +5,14 @@ namespace AsyncAws\Route53\Result;
 use AsyncAws\Core\Exception\InvalidArgument;
 use AsyncAws\Core\Response;
 use AsyncAws\Core\Result;
+use AsyncAws\Route53\Enum\AZAffinityLocationType;
 use AsyncAws\Route53\Enum\ResourceRecordSetFailover;
 use AsyncAws\Route53\Enum\ResourceRecordSetRegion;
 use AsyncAws\Route53\Enum\RRType;
 use AsyncAws\Route53\Input\ListResourceRecordSetsRequest;
 use AsyncAws\Route53\Route53Client;
 use AsyncAws\Route53\ValueObject\AliasTarget;
+use AsyncAws\Route53\ValueObject\AZAffinity;
 use AsyncAws\Route53\ValueObject\CidrRoutingConfig;
 use AsyncAws\Route53\ValueObject\Coordinates;
 use AsyncAws\Route53\ValueObject\GeoLocation;
@@ -184,6 +186,14 @@ class ListResourceRecordSetsResponse extends Result implements \IteratorAggregat
         $this->maxItems = (string) $data->MaxItems;
     }
 
+    private function populateResultAZAffinity(\SimpleXMLElement $xml): AZAffinity
+    {
+        return new AZAffinity([
+            'LocationType' => (null !== $v = $xml->LocationType[0]) ? (!AZAffinityLocationType::exists((string) $xml->LocationType) ? AZAffinityLocationType::UNKNOWN_TO_SDK : (string) $xml->LocationType) : null,
+            'LocationId' => (null !== $v = $xml->LocationId[0]) ? (string) $v : null,
+        ]);
+    }
+
     private function populateResultAliasTarget(\SimpleXMLElement $xml): AliasTarget
     {
         return new AliasTarget([
@@ -253,6 +263,7 @@ class ListResourceRecordSetsResponse extends Result implements \IteratorAggregat
             'TrafficPolicyInstanceId' => (null !== $v = $xml->TrafficPolicyInstanceId[0]) ? (string) $v : null,
             'CidrRoutingConfig' => 0 === $xml->CidrRoutingConfig->count() ? null : $this->populateResultCidrRoutingConfig($xml->CidrRoutingConfig),
             'GeoProximityLocation' => 0 === $xml->GeoProximityLocation->count() ? null : $this->populateResultGeoProximityLocation($xml->GeoProximityLocation),
+            'AZAffinity' => 0 === $xml->AZAffinity->count() ? null : $this->populateResultAZAffinity($xml->AZAffinity),
         ]);
     }
 

@@ -15,14 +15,9 @@ class GetWorkGroupInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_GetWorkGroup.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.GetWorkGroup
+            GET /workgroups/iadinternational HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
-
-            {
-            "WorkGroup": "iadinternational"
-        }
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

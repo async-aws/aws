@@ -17,16 +17,9 @@ class ListDatabasesInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_ListDatabases.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.ListDatabases
+            GET /data-catalogs/IadCatalog/databases?NextToken=iad-002&MaxResults=1337 HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
-
-            {
-    "CatalogName": "IadCatalog",
-    "NextToken": "iad-002",
-    "MaxResults": 1337
-}
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

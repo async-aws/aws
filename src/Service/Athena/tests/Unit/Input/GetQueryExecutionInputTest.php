@@ -15,14 +15,9 @@ class GetQueryExecutionInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_GetQueryExecution.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.GetQueryExecution
+            GET /query-executions/my_query_id25-96 HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
-
-            {
-            "QueryExecutionId": "my_query_id25-96"
-        }
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

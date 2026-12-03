@@ -16,15 +16,9 @@ class GetDatabaseInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_GetDatabase.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.GetDatabase
+            GET /data-catalogs/my_catalog_name/databases/my_database_name HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
-
-            {
-            "CatalogName": "my_catalog_name",
-            "DatabaseName": "my_database_name"
-        }
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

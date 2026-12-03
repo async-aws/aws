@@ -6,6 +6,7 @@ use AsyncAws\Core\Exception\InvalidArgument;
 use AsyncAws\Core\Input;
 use AsyncAws\Core\Request;
 use AsyncAws\Core\Stream\StreamFactory;
+use AsyncAws\Route53\ValueObject\ChangeGuardrail;
 use AsyncAws\Route53\ValueObject\HostedZoneConfig;
 use AsyncAws\Route53\ValueObject\VPC;
 
@@ -84,12 +85,40 @@ final class CreateHostedZoneRequest extends Input
     private $delegationSetId;
 
     /**
+     * Specifies whether to enable public DNS fallback for the hosted zone. When public DNS fallback is enabled and a query
+     * for a domain name in the private hosted zone matches no existing name (`NXDOMAIN`), Route 53 retries the query
+     * against public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no
+     * record of the requested type.
+     *
+     * Set to `true` to enable public DNS fallback, or `false` to disable it. The default is `false`.
+     *
+     * Public DNS fallback is supported only for private hosted zones. If you specify `true` for a public hosted zone, the
+     * request fails with an `InvalidInput` error.
+     *
+     * @var bool|null
+     */
+    private $enablePublicDnsFallback;
+
+    /**
+     * Specify the optional Change Guardrails to turn on for the hosted zone. Each entry specifies the name and status of a
+     * guardrail. For the guardrail names and statuses, see `ChangeGuardrail`.
+     *
+     * Route 53 turns on the guardrails that the tier of the hosted zone includes, so you don't need to specify them. If you
+     * turn on a guardrail that the tier doesn't offer, Route 53 returns an `InvalidInput` error.
+     *
+     * @var ChangeGuardrail[]|null
+     */
+    private $changeGuardrails;
+
+    /**
      * @param array{
      *   Name?: string,
      *   VPC?: VPC|array|null,
      *   CallerReference?: string,
      *   HostedZoneConfig?: HostedZoneConfig|array|null,
      *   DelegationSetId?: string|null,
+     *   EnablePublicDNSFallback?: bool|null,
+     *   ChangeGuardrails?: array<ChangeGuardrail|array>|null,
      *   '@region'?: string|null,
      * } $input
      */
@@ -100,6 +129,8 @@ final class CreateHostedZoneRequest extends Input
         $this->callerReference = $input['CallerReference'] ?? null;
         $this->hostedZoneConfig = isset($input['HostedZoneConfig']) ? HostedZoneConfig::create($input['HostedZoneConfig']) : null;
         $this->delegationSetId = $input['DelegationSetId'] ?? null;
+        $this->enablePublicDnsFallback = $input['EnablePublicDNSFallback'] ?? null;
+        $this->changeGuardrails = isset($input['ChangeGuardrails']) ? array_map([ChangeGuardrail::class, 'create'], $input['ChangeGuardrails']) : null;
         parent::__construct($input);
     }
 
@@ -110,6 +141,8 @@ final class CreateHostedZoneRequest extends Input
      *   CallerReference?: string,
      *   HostedZoneConfig?: HostedZoneConfig|array|null,
      *   DelegationSetId?: string|null,
+     *   EnablePublicDNSFallback?: bool|null,
+     *   ChangeGuardrails?: array<ChangeGuardrail|array>|null,
      *   '@region'?: string|null,
      * }|CreateHostedZoneRequest $input
      */
@@ -123,9 +156,22 @@ final class CreateHostedZoneRequest extends Input
         return $this->callerReference;
     }
 
+    /**
+     * @return ChangeGuardrail[]
+     */
+    public function getChangeGuardrails(): array
+    {
+        return $this->changeGuardrails ?? [];
+    }
+
     public function getDelegationSetId(): ?string
     {
         return $this->delegationSetId;
+    }
+
+    public function getEnablePublicDnsFallback(): ?bool
+    {
+        return $this->enablePublicDnsFallback;
     }
 
     public function getHostedZoneConfig(): ?HostedZoneConfig
@@ -177,9 +223,26 @@ final class CreateHostedZoneRequest extends Input
         return $this;
     }
 
+    /**
+     * @param ChangeGuardrail[] $value
+     */
+    public function setChangeGuardrails(array $value): self
+    {
+        $this->changeGuardrails = $value;
+
+        return $this;
+    }
+
     public function setDelegationSetId(?string $value): self
     {
         $this->delegationSetId = $value;
+
+        return $this;
+    }
+
+    public function setEnablePublicDnsFallback(?bool $value): self
+    {
+        $this->enablePublicDnsFallback = $value;
 
         return $this;
     }
@@ -227,6 +290,17 @@ final class CreateHostedZoneRequest extends Input
         }
         if (null !== $v = $this->delegationSetId) {
             $node->appendChild($document->createElement('DelegationSetId', $v));
+        }
+        if (null !== $v = $this->enablePublicDnsFallback) {
+            $node->appendChild($document->createElement('EnablePublicDNSFallback', $v ? 'true' : 'false'));
+        }
+        if (null !== $v = $this->changeGuardrails) {
+            $node->appendChild($nodeList = $document->createElement('ChangeGuardrails'));
+            foreach ($v as $item) {
+                $nodeList->appendChild($child = $document->createElement('ChangeGuardrail'));
+
+                $item->requestBody($child, $document);
+            }
         }
     }
 }

@@ -53,8 +53,7 @@ final class GetQueryExecutionInput extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.GetQueryExecution',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -62,14 +61,18 @@ final class GetQueryExecutionInput extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->queryExecutionId) {
+            throw new InvalidArgument(\sprintf('Missing parameter "QueryExecutionId" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['QueryExecutionId'] = $v;
+        $uriString = '/query-executions/' . rawurlencode($uri['QueryExecutionId']);
 
         // Prepare Body
-        $bodyPayload = $this->requestBody();
-        $body = empty($bodyPayload) ? '{}' : json_encode($bodyPayload, 4194304);
+        $body = '';
 
         // Return the Request
-        return new Request('POST', $uriString, $query, $headers, StreamFactory::create($body));
+        return new Request('GET', $uriString, $query, $headers, StreamFactory::create($body));
     }
 
     public function setQueryExecutionId(?string $value): self
@@ -77,16 +80,5 @@ final class GetQueryExecutionInput extends Input
         $this->queryExecutionId = $value;
 
         return $this;
-    }
-
-    private function requestBody(): array
-    {
-        $payload = [];
-        if (null === $v = $this->queryExecutionId) {
-            throw new InvalidArgument(\sprintf('Missing parameter "QueryExecutionId" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['QueryExecutionId'] = $v;
-
-        return $payload;
     }
 }

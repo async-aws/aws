@@ -15,14 +15,9 @@ class GetCalculationExecutionRequestTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_GetCalculationExecution.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.GetCalculationExecution
+            GET /calculations/145226 HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
-
-            {
-            "CalculationExecutionId": "145226"
-        }
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

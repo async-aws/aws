@@ -5,6 +5,13 @@ namespace AsyncAws\Route53\Result;
 use AsyncAws\Core\Response;
 use AsyncAws\Core\Result;
 use AsyncAws\Route53\Enum\AcceleratedRecoveryStatus;
+use AsyncAws\Route53\Enum\ChangeGuardrailName;
+use AsyncAws\Route53\Enum\ChangeGuardrailStatus;
+use AsyncAws\Route53\Enum\FeatureEnablement;
+use AsyncAws\Route53\Enum\FeatureStatus;
+use AsyncAws\Route53\Enum\HostedZoneTier;
+use AsyncAws\Route53\ValueObject\ChangeGuardrail;
+use AsyncAws\Route53\ValueObject\ChangeHistoryFeature;
 use AsyncAws\Route53\ValueObject\HostedZone;
 use AsyncAws\Route53\ValueObject\HostedZoneConfig;
 use AsyncAws\Route53\ValueObject\HostedZoneFailureReasons;
@@ -141,6 +148,35 @@ class ListHostedZonesByNameResponse extends Result
         $this->maxItems = (string) $data->MaxItems;
     }
 
+    private function populateResultChangeGuardrail(\SimpleXMLElement $xml): ChangeGuardrail
+    {
+        return new ChangeGuardrail([
+            'Name' => !ChangeGuardrailName::exists((string) $xml->Name) ? ChangeGuardrailName::UNKNOWN_TO_SDK : (string) $xml->Name,
+            'Status' => !ChangeGuardrailStatus::exists((string) $xml->Status) ? ChangeGuardrailStatus::UNKNOWN_TO_SDK : (string) $xml->Status,
+        ]);
+    }
+
+    /**
+     * @return ChangeGuardrail[]
+     */
+    private function populateResultChangeGuardrails(\SimpleXMLElement $xml): array
+    {
+        $items = [];
+        foreach ($xml->ChangeGuardrail as $item) {
+            $items[] = $this->populateResultChangeGuardrail($item);
+        }
+
+        return $items;
+    }
+
+    private function populateResultChangeHistoryFeature(\SimpleXMLElement $xml): ChangeHistoryFeature
+    {
+        return new ChangeHistoryFeature([
+            'Status' => (null !== $v = $xml->Status[0]) ? (!FeatureEnablement::exists((string) $xml->Status) ? FeatureEnablement::UNKNOWN_TO_SDK : (string) $xml->Status) : null,
+            'RetentionStartsAt' => (null !== $v = $xml->RetentionStartsAt[0]) ? new \DateTimeImmutable((string) $v) : null,
+        ]);
+    }
+
     private function populateResultHostedZone(\SimpleXMLElement $xml): HostedZone
     {
         return new HostedZone([
@@ -159,6 +195,7 @@ class ListHostedZonesByNameResponse extends Result
         return new HostedZoneConfig([
             'Comment' => (null !== $v = $xml->Comment[0]) ? (string) $v : null,
             'PrivateZone' => (null !== $v = $xml->PrivateZone[0]) ? filter_var((string) $v, \FILTER_VALIDATE_BOOLEAN) : null,
+            'HostedZoneTier' => (null !== $v = $xml->HostedZoneTier[0]) ? (!HostedZoneTier::exists((string) $xml->HostedZoneTier) ? HostedZoneTier::UNKNOWN_TO_SDK : (string) $xml->HostedZoneTier) : null,
         ]);
     }
 
@@ -173,7 +210,10 @@ class ListHostedZonesByNameResponse extends Result
     {
         return new HostedZoneFeatures([
             'AcceleratedRecoveryStatus' => (null !== $v = $xml->AcceleratedRecoveryStatus[0]) ? (!AcceleratedRecoveryStatus::exists((string) $xml->AcceleratedRecoveryStatus) ? AcceleratedRecoveryStatus::UNKNOWN_TO_SDK : (string) $xml->AcceleratedRecoveryStatus) : null,
+            'PublicDNSFallbackStatus' => (null !== $v = $xml->PublicDNSFallbackStatus[0]) ? (!FeatureStatus::exists((string) $xml->PublicDNSFallbackStatus) ? FeatureStatus::UNKNOWN_TO_SDK : (string) $xml->PublicDNSFallbackStatus) : null,
+            'ChangeHistory' => 0 === $xml->ChangeHistory->count() ? null : $this->populateResultChangeHistoryFeature($xml->ChangeHistory),
             'FailureReasons' => 0 === $xml->FailureReasons->count() ? null : $this->populateResultHostedZoneFailureReasons($xml->FailureReasons),
+            'ChangeGuardrails' => (0 === ($v = $xml->ChangeGuardrails)->count()) ? null : $this->populateResultChangeGuardrails($v),
         ]);
     }
 

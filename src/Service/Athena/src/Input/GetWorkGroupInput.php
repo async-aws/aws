@@ -53,8 +53,7 @@ final class GetWorkGroupInput extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.GetWorkGroup',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -62,14 +61,18 @@ final class GetWorkGroupInput extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->workGroup) {
+            throw new InvalidArgument(\sprintf('Missing parameter "WorkGroup" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['WorkGroup'] = $v;
+        $uriString = '/workgroups/' . rawurlencode($uri['WorkGroup']);
 
         // Prepare Body
-        $bodyPayload = $this->requestBody();
-        $body = empty($bodyPayload) ? '{}' : json_encode($bodyPayload, 4194304);
+        $body = '';
 
         // Return the Request
-        return new Request('POST', $uriString, $query, $headers, StreamFactory::create($body));
+        return new Request('GET', $uriString, $query, $headers, StreamFactory::create($body));
     }
 
     public function setWorkGroup(?string $value): self
@@ -77,16 +80,5 @@ final class GetWorkGroupInput extends Input
         $this->workGroup = $value;
 
         return $this;
-    }
-
-    private function requestBody(): array
-    {
-        $payload = [];
-        if (null === $v = $this->workGroup) {
-            throw new InvalidArgument(\sprintf('Missing parameter "WorkGroup" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['WorkGroup'] = $v;
-
-        return $payload;
     }
 }

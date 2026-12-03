@@ -3,13 +3,19 @@
 namespace AsyncAws\Athena\Result;
 
 use AsyncAws\Athena\Enum\AuthenticationType;
+use AsyncAws\Athena\Enum\CompatibilityConfidence;
+use AsyncAws\Athena\Enum\CompatibilityStatus;
 use AsyncAws\Athena\Enum\EncryptionOption;
 use AsyncAws\Athena\Enum\QueryExecutionState;
 use AsyncAws\Athena\Enum\S3AclOption;
 use AsyncAws\Athena\Enum\StatementType;
 use AsyncAws\Athena\ValueObject\AclConfiguration;
 use AsyncAws\Athena\ValueObject\AthenaError;
+use AsyncAws\Athena\ValueObject\Classification;
+use AsyncAws\Athena\ValueObject\CompatibilityContext;
+use AsyncAws\Athena\ValueObject\CompatibilityResult;
 use AsyncAws\Athena\ValueObject\EncryptionConfiguration;
+use AsyncAws\Athena\ValueObject\EngineConfiguration;
 use AsyncAws\Athena\ValueObject\EngineVersion;
 use AsyncAws\Athena\ValueObject\ManagedQueryResultsConfiguration;
 use AsyncAws\Athena\ValueObject\ManagedQueryResultsEncryptionConfiguration;
@@ -65,11 +71,67 @@ class GetQueryExecutionOutput extends Result
         ]);
     }
 
+    private function populateResultClassification(array $json): Classification
+    {
+        return new Classification([
+            'Name' => isset($json['Name']) ? (string) $json['Name'] : null,
+            'Properties' => !isset($json['Properties']) ? null : $this->populateResultParametersMap($json['Properties']),
+        ]);
+    }
+
+    /**
+     * @return Classification[]
+     */
+    private function populateResultClassificationList(array $json): array
+    {
+        $items = [];
+        foreach ($json as $item) {
+            $items[] = $this->populateResultClassification($item);
+        }
+
+        return $items;
+    }
+
+    private function populateResultCompatibilityContext(array $json): CompatibilityContext
+    {
+        return new CompatibilityContext([
+            'Id' => isset($json['Id']) ? (string) $json['Id'] : null,
+            'SourceQueryExecutionId' => isset($json['SourceQueryExecutionId']) ? (string) $json['SourceQueryExecutionId'] : null,
+            'SourceWorkGroup' => isset($json['SourceWorkGroup']) ? (string) $json['SourceWorkGroup'] : null,
+        ]);
+    }
+
+    private function populateResultCompatibilityResult(array $json): CompatibilityResult
+    {
+        return new CompatibilityResult([
+            'Id' => isset($json['Id']) ? (string) $json['Id'] : null,
+            'TargetQuery' => isset($json['TargetQuery']) ? (string) $json['TargetQuery'] : null,
+            'Status' => isset($json['Status']) ? (!CompatibilityStatus::exists((string) $json['Status']) ? CompatibilityStatus::UNKNOWN_TO_SDK : (string) $json['Status']) : null,
+            'Confidence' => isset($json['Confidence']) ? (!CompatibilityConfidence::exists((string) $json['Confidence']) ? CompatibilityConfidence::UNKNOWN_TO_SDK : (string) $json['Confidence']) : null,
+            'SourceQueryExecutionId' => isset($json['SourceQueryExecutionId']) ? (string) $json['SourceQueryExecutionId'] : null,
+            'TargetQueryExecutionId' => isset($json['TargetQueryExecutionId']) ? (string) $json['TargetQueryExecutionId'] : null,
+            'TargetQueryExecutionAttempts' => !isset($json['TargetQueryExecutionAttempts']) ? null : $this->populateResultTargetQueryAttemptsList($json['TargetQueryExecutionAttempts']),
+            'ResultSummary' => isset($json['ResultSummary']) ? (string) $json['ResultSummary'] : null,
+        ]);
+    }
+
     private function populateResultEncryptionConfiguration(array $json): EncryptionConfiguration
     {
         return new EncryptionConfiguration([
             'EncryptionOption' => !EncryptionOption::exists((string) $json['EncryptionOption']) ? EncryptionOption::UNKNOWN_TO_SDK : (string) $json['EncryptionOption'],
             'KmsKey' => isset($json['KmsKey']) ? (string) $json['KmsKey'] : null,
+        ]);
+    }
+
+    private function populateResultEngineConfiguration(array $json): EngineConfiguration
+    {
+        return new EngineConfiguration([
+            'CoordinatorDpuSize' => isset($json['CoordinatorDpuSize']) ? (int) $json['CoordinatorDpuSize'] : null,
+            'MaxConcurrentDpus' => isset($json['MaxConcurrentDpus']) ? (int) $json['MaxConcurrentDpus'] : null,
+            'DefaultExecutorDpuSize' => isset($json['DefaultExecutorDpuSize']) ? (int) $json['DefaultExecutorDpuSize'] : null,
+            'AdditionalConfigs' => !isset($json['AdditionalConfigs']) ? null : $this->populateResultParametersMap($json['AdditionalConfigs']),
+            'SparkProperties' => !isset($json['SparkProperties']) ? null : $this->populateResultParametersMap($json['SparkProperties']),
+            'Classifications' => !isset($json['Classifications']) ? null : $this->populateResultClassificationList($json['Classifications']),
         ]);
     }
 
@@ -112,6 +174,19 @@ class GetQueryExecutionOutput extends Result
         ]);
     }
 
+    /**
+     * @return array<string, string>
+     */
+    private function populateResultParametersMap(array $json): array
+    {
+        $items = [];
+        foreach ($json as $name => $value) {
+            $items[(string) $name] = (string) $value;
+        }
+
+        return $items;
+    }
+
     private function populateResultQueryExecution(array $json): QueryExecution
     {
         return new QueryExecution([
@@ -129,6 +204,9 @@ class GetQueryExecutionOutput extends Result
             'ExecutionParameters' => !isset($json['ExecutionParameters']) ? null : $this->populateResultExecutionParameters($json['ExecutionParameters']),
             'SubstatementType' => isset($json['SubstatementType']) ? (string) $json['SubstatementType'] : null,
             'QueryResultsS3AccessGrantsConfiguration' => empty($json['QueryResultsS3AccessGrantsConfiguration']) ? null : $this->populateResultQueryResultsS3AccessGrantsConfiguration($json['QueryResultsS3AccessGrantsConfiguration']),
+            'EngineConfiguration' => empty($json['EngineConfiguration']) ? null : $this->populateResultEngineConfiguration($json['EngineConfiguration']),
+            'CompatibilityResult' => empty($json['CompatibilityResult']) ? null : $this->populateResultCompatibilityResult($json['CompatibilityResult']),
+            'CompatibilityContext' => empty($json['CompatibilityContext']) ? null : $this->populateResultCompatibilityContext($json['CompatibilityContext']),
         ]);
     }
 
@@ -153,6 +231,7 @@ class GetQueryExecutionOutput extends Result
             'ServiceProcessingTimeInMillis' => isset($json['ServiceProcessingTimeInMillis']) ? (int) $json['ServiceProcessingTimeInMillis'] : null,
             'ResultReuseInformation' => empty($json['ResultReuseInformation']) ? null : $this->populateResultResultReuseInformation($json['ResultReuseInformation']),
             'DpuCount' => isset($json['DpuCount']) ? (float) $json['DpuCount'] : null,
+            'DpuConsumedInMillis' => isset($json['DpuConsumedInMillis']) ? (int) $json['DpuConsumedInMillis'] : null,
         ]);
     }
 
@@ -161,8 +240,8 @@ class GetQueryExecutionOutput extends Result
         return new QueryExecutionStatus([
             'State' => isset($json['State']) ? (!QueryExecutionState::exists((string) $json['State']) ? QueryExecutionState::UNKNOWN_TO_SDK : (string) $json['State']) : null,
             'StateChangeReason' => isset($json['StateChangeReason']) ? (string) $json['StateChangeReason'] : null,
-            'SubmissionDateTime' => (isset($json['SubmissionDateTime']) && ($d = \DateTimeImmutable::createFromFormat('U.u', \sprintf('%.6F', $json['SubmissionDateTime'])))) ? $d : null,
-            'CompletionDateTime' => (isset($json['CompletionDateTime']) && ($d = \DateTimeImmutable::createFromFormat('U.u', \sprintf('%.6F', $json['CompletionDateTime'])))) ? $d : null,
+            'SubmissionDateTime' => isset($json['SubmissionDateTime']) && ($d = \DateTimeImmutable::createFromFormat('U.u', \sprintf('%.6F', $json['SubmissionDateTime']))) ? $d : null,
+            'CompletionDateTime' => isset($json['CompletionDateTime']) && ($d = \DateTimeImmutable::createFromFormat('U.u', \sprintf('%.6F', $json['CompletionDateTime']))) ? $d : null,
             'AthenaError' => empty($json['AthenaError']) ? null : $this->populateResultAthenaError($json['AthenaError']),
         ]);
     }
@@ -206,5 +285,21 @@ class GetQueryExecutionOutput extends Result
         return new ResultReuseInformation([
             'ReusedPreviousResult' => filter_var($json['ReusedPreviousResult'], \FILTER_VALIDATE_BOOLEAN),
         ]);
+    }
+
+    /**
+     * @return string[]
+     */
+    private function populateResultTargetQueryAttemptsList(array $json): array
+    {
+        $items = [];
+        foreach ($json as $item) {
+            $a = isset($item) ? (string) $item : null;
+            if (null !== $a) {
+                $items[] = $a;
+            }
+        }
+
+        return $items;
     }
 }

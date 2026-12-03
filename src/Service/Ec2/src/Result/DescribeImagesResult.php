@@ -13,6 +13,7 @@ use AsyncAws\Ec2\Enum\HypervisorType;
 use AsyncAws\Ec2\Enum\ImageState;
 use AsyncAws\Ec2\Enum\ImageTypeValues;
 use AsyncAws\Ec2\Enum\ImdsSupportValues;
+use AsyncAws\Ec2\Enum\MultiAzConfigurationType;
 use AsyncAws\Ec2\Enum\PlatformValues;
 use AsyncAws\Ec2\Enum\ProductCodeValues;
 use AsyncAws\Ec2\Enum\SeverityLabel;
@@ -26,8 +27,10 @@ use AsyncAws\Ec2\ValueObject\Image;
 use AsyncAws\Ec2\ValueObject\ImageWatermark;
 use AsyncAws\Ec2\ValueObject\InstanceTypeItem;
 use AsyncAws\Ec2\ValueObject\InstanceTypeSpecification;
+use AsyncAws\Ec2\ValueObject\MultiAvailabilityZoneVolumeConfiguration;
 use AsyncAws\Ec2\ValueObject\ProductCode;
 use AsyncAws\Ec2\ValueObject\ScanResults;
+use AsyncAws\Ec2\ValueObject\StandbyVolumeAvailabilityZone;
 use AsyncAws\Ec2\ValueObject\StateReason;
 use AsyncAws\Ec2\ValueObject\Tag;
 
@@ -154,6 +157,7 @@ class DescribeImagesResult extends Result implements \IteratorAggregate
             'Throughput' => (null !== $v = $xml->throughput[0]) ? (int) (string) $v : null,
             'OutpostArn' => (null !== $v = $xml->outpostArn[0]) ? (string) $v : null,
             'AvailabilityZone' => (null !== $v = $xml->availabilityZone[0]) ? (string) $v : null,
+            'MultiAvailabilityZoneConfiguration' => 0 === $xml->multiAvailabilityZoneConfiguration->count() ? null : $this->populateResultMultiAvailabilityZoneVolumeConfiguration($xml->multiAvailabilityZoneConfiguration),
             'Encrypted' => (null !== $v = $xml->encrypted[0]) ? filter_var((string) $v, \FILTER_VALIDATE_BOOLEAN) : null,
             'VolumeInitializationRate' => (null !== $v = $xml->VolumeInitializationRate[0]) ? (int) (string) $v : null,
             'AvailabilityZoneId' => (null !== $v = $xml->AvailabilityZoneId[0]) ? (string) $v : null,
@@ -260,6 +264,14 @@ class DescribeImagesResult extends Result implements \IteratorAggregate
         ]);
     }
 
+    private function populateResultMultiAvailabilityZoneVolumeConfiguration(\SimpleXMLElement $xml): MultiAvailabilityZoneVolumeConfiguration
+    {
+        return new MultiAvailabilityZoneVolumeConfiguration([
+            'ConfigurationType' => (null !== $v = $xml->configurationType[0]) ? (!MultiAzConfigurationType::exists((string) $xml->configurationType) ? MultiAzConfigurationType::UNKNOWN_TO_SDK : (string) $xml->configurationType) : null,
+            'StandbyAvailabilityZones' => (0 === ($v = $xml->standbyAvailabilityZoneSet)->count()) ? null : $this->populateResultStandbyVolumeAvailabilityZoneList($v),
+        ]);
+    }
+
     private function populateResultProductCode(\SimpleXMLElement $xml): ProductCode
     {
         return new ProductCode([
@@ -292,6 +304,27 @@ class DescribeImagesResult extends Result implements \IteratorAggregate
             'HighFixAvailableSince' => (null !== $v = $xml->highFixAvailableSince[0]) ? new \DateTimeImmutable((string) $v) : null,
             'CriticalFixAvailableSince' => (null !== $v = $xml->criticalFixAvailableSince[0]) ? new \DateTimeImmutable((string) $v) : null,
         ]);
+    }
+
+    private function populateResultStandbyVolumeAvailabilityZone(\SimpleXMLElement $xml): StandbyVolumeAvailabilityZone
+    {
+        return new StandbyVolumeAvailabilityZone([
+            'AvailabilityZone' => (null !== $v = $xml->availabilityZone[0]) ? (string) $v : null,
+            'AvailabilityZoneId' => (null !== $v = $xml->availabilityZoneId[0]) ? (string) $v : null,
+        ]);
+    }
+
+    /**
+     * @return StandbyVolumeAvailabilityZone[]
+     */
+    private function populateResultStandbyVolumeAvailabilityZoneList(\SimpleXMLElement $xml): array
+    {
+        $items = [];
+        foreach ($xml->item as $item) {
+            $items[] = $this->populateResultStandbyVolumeAvailabilityZone($item);
+        }
+
+        return $items;
     }
 
     private function populateResultStateReason(\SimpleXMLElement $xml): StateReason

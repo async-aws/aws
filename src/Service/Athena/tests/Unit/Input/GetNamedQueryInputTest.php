@@ -15,14 +15,9 @@ class GetNamedQueryInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_GetNamedQuery.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.GetNamedQuery
+            GET /named-queries/test_query HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
-
-            {
-            "NamedQueryId": "test_query"
-        }
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

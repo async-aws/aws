@@ -89,6 +89,14 @@ final class QueryExecutionStatistics
     private $dpuCount;
 
     /**
+     * The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds,
+     * that they were used).
+     *
+     * @var int|null
+     */
+    private $dpuConsumedInMillis;
+
+    /**
      * @param array{
      *   EngineExecutionTimeInMillis?: int|null,
      *   DataScannedInBytes?: int|null,
@@ -100,6 +108,7 @@ final class QueryExecutionStatistics
      *   ServiceProcessingTimeInMillis?: int|null,
      *   ResultReuseInformation?: ResultReuseInformation|array|null,
      *   DpuCount?: float|null,
+     *   DpuConsumedInMillis?: int|null,
      * } $input
      */
     public function __construct(array $input)
@@ -114,6 +123,7 @@ final class QueryExecutionStatistics
         $this->serviceProcessingTimeInMillis = $input['ServiceProcessingTimeInMillis'] ?? null;
         $this->resultReuseInformation = isset($input['ResultReuseInformation']) ? ResultReuseInformation::create($input['ResultReuseInformation']) : null;
         $this->dpuCount = $input['DpuCount'] ?? null;
+        $this->dpuConsumedInMillis = $input['DpuConsumedInMillis'] ?? null;
     }
 
     /**
@@ -128,6 +138,7 @@ final class QueryExecutionStatistics
      *   ServiceProcessingTimeInMillis?: int|null,
      *   ResultReuseInformation?: ResultReuseInformation|array|null,
      *   DpuCount?: float|null,
+     *   DpuConsumedInMillis?: int|null,
      * }|QueryExecutionStatistics $input
      */
     public static function create($input): self
@@ -143,6 +154,11 @@ final class QueryExecutionStatistics
     public function getDataScannedInBytes(): ?int
     {
         return $this->dataScannedInBytes;
+    }
+
+    public function getDpuConsumedInMillis(): ?int
+    {
+        return $this->dpuConsumedInMillis;
     }
 
     public function getDpuCount(): ?float

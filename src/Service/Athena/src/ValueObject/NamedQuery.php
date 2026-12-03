@@ -52,6 +52,13 @@ final class NamedQuery
     private $workGroup;
 
     /**
+     * The result of translating the named query to DuckDB, if a translation has been performed.
+     *
+     * @var NamedQueryCompatibilityResult|null
+     */
+    private $compatibilityResult;
+
+    /**
      * @param array{
      *   Name: string,
      *   Description?: string|null,
@@ -59,6 +66,7 @@ final class NamedQuery
      *   QueryString: string,
      *   NamedQueryId?: string|null,
      *   WorkGroup?: string|null,
+     *   CompatibilityResult?: NamedQueryCompatibilityResult|array|null,
      * } $input
      */
     public function __construct(array $input)
@@ -69,6 +77,7 @@ final class NamedQuery
         $this->queryString = $input['QueryString'] ?? $this->throwException(new InvalidArgument('Missing required field "QueryString".'));
         $this->namedQueryId = $input['NamedQueryId'] ?? null;
         $this->workGroup = $input['WorkGroup'] ?? null;
+        $this->compatibilityResult = isset($input['CompatibilityResult']) ? NamedQueryCompatibilityResult::create($input['CompatibilityResult']) : null;
     }
 
     /**
@@ -79,11 +88,17 @@ final class NamedQuery
      *   QueryString: string,
      *   NamedQueryId?: string|null,
      *   WorkGroup?: string|null,
+     *   CompatibilityResult?: NamedQueryCompatibilityResult|array|null,
      * }|NamedQuery $input
      */
     public static function create($input): self
     {
         return $input instanceof self ? $input : new self($input);
+    }
+
+    public function getCompatibilityResult(): ?NamedQueryCompatibilityResult
+    {
+        return $this->compatibilityResult;
     }
 
     public function getDatabase(): string

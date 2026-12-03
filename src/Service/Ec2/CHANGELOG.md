@@ -5,6 +5,7 @@
 ### Added
 
 - AWS api-change: EC2 AMIs can now show vulnerability data and be targeted directly for scanning.
+- AWS api-change: Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth.
 
 ## 1.3.0
 

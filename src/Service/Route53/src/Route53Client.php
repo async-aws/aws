@@ -38,6 +38,7 @@ use AsyncAws\Route53\Result\ListHostedZonesResponse;
 use AsyncAws\Route53\Result\ListResourceRecordSetsResponse;
 use AsyncAws\Route53\Result\ResourceRecordSetsChangedWaiter;
 use AsyncAws\Route53\ValueObject\ChangeBatch;
+use AsyncAws\Route53\ValueObject\ChangeGuardrail;
 use AsyncAws\Route53\ValueObject\HostedZoneConfig;
 use AsyncAws\Route53\ValueObject\VPC;
 
@@ -207,6 +208,8 @@ class Route53Client extends AbstractApi
      *   CallerReference: string,
      *   HostedZoneConfig?: HostedZoneConfig|array|null,
      *   DelegationSetId?: string|null,
+     *   EnablePublicDNSFallback?: bool|null,
+     *   ChangeGuardrails?: array<ChangeGuardrail|array>|null,
      *   '@region'?: string|null,
      * }|CreateHostedZoneRequest $input
      *

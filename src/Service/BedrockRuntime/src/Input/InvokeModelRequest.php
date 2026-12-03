@@ -119,6 +119,18 @@ final class InvokeModelRequest extends Input
     private $requestMetadata;
 
     /**
+     * The ID or Amazon Resource Name (ARN) of the project to use for this invocation. The project must be active and belong
+     * to your AWS account and the AWS Region to which you send the request. Specify `default` or omit this field to use the
+     * default project for your account.
+     *
+     * For a non-default project, the inference target must resolve to a foundation model or system-defined inference
+     * profile. Application inference profiles don't support non-default projects.
+     *
+     * @var string|null
+     */
+    private $projectIdentifier;
+
+    /**
      * @param array{
      *   body?: string|null,
      *   contentType?: string|null,
@@ -130,6 +142,7 @@ final class InvokeModelRequest extends Input
      *   performanceConfigLatency?: PerformanceConfigLatency::*|null,
      *   serviceTier?: ServiceTierType::*|null,
      *   requestMetadata?: string|null,
+     *   projectIdentifier?: string|null,
      *   '@region'?: string|null,
      * } $input
      */
@@ -145,6 +158,7 @@ final class InvokeModelRequest extends Input
         $this->performanceConfigLatency = $input['performanceConfigLatency'] ?? null;
         $this->serviceTier = $input['serviceTier'] ?? null;
         $this->requestMetadata = $input['requestMetadata'] ?? null;
+        $this->projectIdentifier = $input['projectIdentifier'] ?? null;
         parent::__construct($input);
     }
 
@@ -160,6 +174,7 @@ final class InvokeModelRequest extends Input
      *   performanceConfigLatency?: PerformanceConfigLatency::*|null,
      *   serviceTier?: ServiceTierType::*|null,
      *   requestMetadata?: string|null,
+     *   projectIdentifier?: string|null,
      *   '@region'?: string|null,
      * }|InvokeModelRequest $input
      */
@@ -204,6 +219,11 @@ final class InvokeModelRequest extends Input
     public function getPerformanceConfigLatency(): ?string
     {
         return $this->performanceConfigLatency;
+    }
+
+    public function getProjectIdentifier(): ?string
+    {
+        return $this->projectIdentifier;
     }
 
     public function getRequestMetadata(): ?string
@@ -273,6 +293,9 @@ final class InvokeModelRequest extends Input
         if (null !== $this->requestMetadata) {
             $headers['X-Amzn-Bedrock-Request-Metadata'] = $this->requestMetadata;
         }
+        if (null !== $this->projectIdentifier) {
+            $headers['X-Amzn-Bedrock-ProjectIdentifier'] = $this->projectIdentifier;
+        }
 
         // Prepare query
         $query = [];
@@ -340,6 +363,13 @@ final class InvokeModelRequest extends Input
     public function setPerformanceConfigLatency(?string $value): self
     {
         $this->performanceConfigLatency = $value;
+
+        return $this;
+    }
+
+    public function setProjectIdentifier(?string $value): self
+    {
+        $this->projectIdentifier = $value;
 
         return $this;
     }

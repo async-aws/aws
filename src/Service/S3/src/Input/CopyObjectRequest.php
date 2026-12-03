@@ -494,9 +494,12 @@ final class CopyObjectRequest extends Input
     private $serverSideEncryption;
 
     /**
-     * If the `x-amz-storage-class` header is not used, the copied object will be stored in the `STANDARD` Storage Class by
-     * default. The `STANDARD` storage class provides high durability and high availability. Depending on performance needs,
-     * you can specify a different Storage Class.
+     * If you don't specify a storage class, the copied object is stored in the destination bucket's default storage class,
+     * which is `STANDARD` unless you set a different default. The copy uses the destination bucket's default storage class
+     * and does not inherit the storage class of the source object. For more information, see Setting the default storage
+     * class for a bucket [^1] in the *Amazon S3 User Guide*. A storage class that you specify on the request takes
+     * precedence over the bucket default. The `STANDARD` storage class provides high durability and high availability.
+     * Depending on performance needs, you can specify a different Storage Class.
      *
      * > - **Directory buckets ** - Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One Zone storage class)
      * >   in Availability Zones and `ONEZONE_IA` (the S3 One Zone-Infrequent Access storage class) in Dedicated Local
@@ -506,21 +509,22 @@ final class CopyObjectRequest extends Input
      * >
      *
      * You can use the `CopyObject` action to change the storage class of an object that is already stored in Amazon S3 by
-     * using the `x-amz-storage-class` header. For more information, see Storage Classes [^1] in the *Amazon S3 User Guide*.
+     * using the `x-amz-storage-class` header. For more information, see Storage Classes [^2] in the *Amazon S3 User Guide*.
      *
      * Before using an object as a source object for the copy operation, you must restore a copy of it if it meets any of
      * the following conditions:
      *
      * - The storage class of the source object is `GLACIER` or `DEEP_ARCHIVE`.
-     * - The storage class of the source object is `INTELLIGENT_TIERING` and it's S3 Intelligent-Tiering access tier [^2] is
+     * - The storage class of the source object is `INTELLIGENT_TIERING` and it's S3 Intelligent-Tiering access tier [^3] is
      *   `Archive Access` or `Deep Archive Access`.
      *
-     * For more information, see RestoreObject [^3] and Copying Objects [^4] in the *Amazon S3 User Guide*.
+     * For more information, see RestoreObject [^4] and Copying Objects [^5] in the *Amazon S3 User Guide*.
      *
-     * [^1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
-     * [^2]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
-     * [^3]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
-     * [^4]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
+     * [^1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+     * [^2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+     * [^3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
+     * [^4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
+     * [^5]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
      *
      * @var StorageClass::*|null
      */

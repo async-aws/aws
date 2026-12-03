@@ -53,8 +53,7 @@ final class StopCalculationExecutionRequest extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.StopCalculationExecution',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -62,7 +61,12 @@ final class StopCalculationExecutionRequest extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->calculationExecutionId) {
+            throw new InvalidArgument(\sprintf('Missing parameter "CalculationExecutionId" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['CalculationExecutionId'] = $v;
+        $uriString = '/calculations/' . rawurlencode($uri['CalculationExecutionId']) . '/stop';
 
         // Prepare Body
         $bodyPayload = $this->requestBody();
@@ -82,10 +86,6 @@ final class StopCalculationExecutionRequest extends Input
     private function requestBody(): array
     {
         $payload = [];
-        if (null === $v = $this->calculationExecutionId) {
-            throw new InvalidArgument(\sprintf('Missing parameter "CalculationExecutionId" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['CalculationExecutionId'] = $v;
 
         return $payload;
     }

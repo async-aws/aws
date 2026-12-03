@@ -26,14 +26,12 @@ class StartSessionRequestTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_StartSession.html
         $expected = '
-POST / HTTP/1.0
-Content-Type: application/x-amz-json-1.1
-x-amz-target: AmazonAthena.StartSession
+POST /workgroups/iadinternational/sessions HTTP/1.0
+Content-Type: application/json
 Accept: application/json
 
 {
     "Description": "iad international asyncAws",
-    "WorkGroup": "iadinternational",
     "EngineConfiguration": {
        "CoordinatorDpuSize": 1337,
        "DefaultExecutorDpuSize": 1337,

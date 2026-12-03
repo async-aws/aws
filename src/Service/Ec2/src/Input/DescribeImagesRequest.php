@@ -100,8 +100,8 @@ final class DescribeImagesRequest extends Input
      *   or `xvdh`).
      * - `block-device-mapping.snapshot-id` - The ID of the snapshot used for the Amazon EBS volume.
      * - `block-device-mapping.volume-size` - The volume size of the Amazon EBS volume, in GiB.
-     * - `block-device-mapping.volume-type` - The volume type of the Amazon EBS volume (`io1` | `io2` | `gp2` | `gp3` | `sc1
-     *   `| `st1` | `standard`).
+     * - `block-device-mapping.volume-type` - The volume type of the Amazon EBS volume (`io1` | `io2` | `io2a` | `gp2` |
+     *   `gp3` | `gp3a` | `sc1 `| `st1` | `standard`).
      * - `block-device-mapping.encrypted` - A Boolean that indicates whether the Amazon EBS volume is encrypted.
      * - `boot-mode` – The boot mode of the image (`legacy-bios` | `uefi` | `uefi-preferred`).
      * - `creation-date` - The time when the image was created, in the ISO 8601 format in the UTC time zone

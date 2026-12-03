@@ -5,6 +5,7 @@
 ### Added
 
 - AWS api-change: For the S3 operations AbortMultipartUpload, CreateMultipartUpload, ListParts, UploadPart, UploadPartCopy, the Object Version ID is returned as a response header, if the bucket has versioning enabled. For ListMultipartUploads, it will be returned in the response body.
+- AWS api-change: Added the `s3:MultipartUpload:*`, `s3:MultipartUpload:Aborted`, `s3:MultipartUpload:PartCopied` and `s3:MultipartUpload:PartUploaded` event types.
 
 ### Changed
 

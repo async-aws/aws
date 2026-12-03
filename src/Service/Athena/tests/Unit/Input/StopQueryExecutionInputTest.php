@@ -15,14 +15,11 @@ class StopQueryExecutionInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_StopQueryExecution.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.StopQueryExecution
+            POST /query-executions/my-query-id-24563/stop HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
 
-            {
-               "QueryExecutionId": "my-query-id-24563"
-            }
+{}
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());
