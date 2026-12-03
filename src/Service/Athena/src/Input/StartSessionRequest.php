@@ -207,8 +207,7 @@ final class StartSessionRequest extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.StartSession',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -216,7 +215,12 @@ final class StartSessionRequest extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->workGroup) {
+            throw new InvalidArgument(\sprintf('Missing parameter "WorkGroup" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['WorkGroup'] = $v;
+        $uriString = '/workgroups/' . rawurlencode($uri['WorkGroup']) . '/sessions';
 
         // Prepare Body
         $bodyPayload = $this->requestBody();
@@ -305,10 +309,7 @@ final class StartSessionRequest extends Input
         if (null !== $v = $this->description) {
             $payload['Description'] = $v;
         }
-        if (null === $v = $this->workGroup) {
-            throw new InvalidArgument(\sprintf('Missing parameter "WorkGroup" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['WorkGroup'] = $v;
+
         if (null === $v = $this->engineConfiguration) {
             throw new InvalidArgument(\sprintf('Missing parameter "EngineConfiguration" for "%s". The value cannot be null.', __CLASS__));
         }

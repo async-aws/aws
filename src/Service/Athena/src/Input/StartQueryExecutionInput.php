@@ -94,6 +94,15 @@ final class StartQueryExecutionInput extends Input
     private $engineConfiguration;
 
     /**
+     * The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible
+     * values are determined by the output of `ListEngineVersions`. `AUTO` is not supported. If not specified, the query
+     * runs on the engine version of the workgroup.
+     *
+     * @var string|null
+     */
+    private $engineVersion;
+
+    /**
      * @param array{
      *   QueryString?: string,
      *   ClientRequestToken?: string|null,
@@ -103,6 +112,7 @@ final class StartQueryExecutionInput extends Input
      *   ExecutionParameters?: string[]|null,
      *   ResultReuseConfiguration?: ResultReuseConfiguration|array|null,
      *   EngineConfiguration?: EngineConfiguration|array|null,
+     *   EngineVersion?: string|null,
      *   '@region'?: string|null,
      * } $input
      */
@@ -116,6 +126,7 @@ final class StartQueryExecutionInput extends Input
         $this->executionParameters = $input['ExecutionParameters'] ?? null;
         $this->resultReuseConfiguration = isset($input['ResultReuseConfiguration']) ? ResultReuseConfiguration::create($input['ResultReuseConfiguration']) : null;
         $this->engineConfiguration = isset($input['EngineConfiguration']) ? EngineConfiguration::create($input['EngineConfiguration']) : null;
+        $this->engineVersion = $input['EngineVersion'] ?? null;
         parent::__construct($input);
     }
 
@@ -129,6 +140,7 @@ final class StartQueryExecutionInput extends Input
      *   ExecutionParameters?: string[]|null,
      *   ResultReuseConfiguration?: ResultReuseConfiguration|array|null,
      *   EngineConfiguration?: EngineConfiguration|array|null,
+     *   EngineVersion?: string|null,
      *   '@region'?: string|null,
      * }|StartQueryExecutionInput $input
      */
@@ -145,6 +157,11 @@ final class StartQueryExecutionInput extends Input
     public function getEngineConfiguration(): ?EngineConfiguration
     {
         return $this->engineConfiguration;
+    }
+
+    public function getEngineVersion(): ?string
+    {
+        return $this->engineVersion;
     }
 
     /**
@@ -187,8 +204,7 @@ final class StartQueryExecutionInput extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.StartQueryExecution',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -196,7 +212,7 @@ final class StartQueryExecutionInput extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uriString = '/query-executions';
 
         // Prepare Body
         $bodyPayload = $this->requestBody();
@@ -216,6 +232,13 @@ final class StartQueryExecutionInput extends Input
     public function setEngineConfiguration(?EngineConfiguration $value): self
     {
         $this->engineConfiguration = $value;
+
+        return $this;
+    }
+
+    public function setEngineVersion(?string $value): self
+    {
+        $this->engineVersion = $value;
 
         return $this;
     }
@@ -298,6 +321,9 @@ final class StartQueryExecutionInput extends Input
         }
         if (null !== $v = $this->engineConfiguration) {
             $payload['EngineConfiguration'] = $v->requestBody();
+        }
+        if (null !== $v = $this->engineVersion) {
+            $payload['EngineVersion'] = $v;
         }
 
         return $payload;

@@ -57,6 +57,20 @@ final class AudioCodecSettings
     private $codec;
 
     /**
+     * Required when you set Codec to the value DTSC.
+     *
+     * @var DtscSettings|null
+     */
+    private $dtscSettings;
+
+    /**
+     * Required when you set Codec to the value DTSX.
+     *
+     * @var DtsxSettings|null
+     */
+    private $dtsxSettings;
+
+    /**
      * Required when you set Codec to the value EAC3_ATMOS.
      *
      * @var Eac3AtmosSettings|null
@@ -119,6 +133,8 @@ final class AudioCodecSettings
      *   Ac4Settings?: Ac4Settings|array|null,
      *   AiffSettings?: AiffSettings|array|null,
      *   Codec?: AudioCodec::*|null,
+     *   DtscSettings?: DtscSettings|array|null,
+     *   DtsxSettings?: DtsxSettings|array|null,
      *   Eac3AtmosSettings?: Eac3AtmosSettings|array|null,
      *   Eac3Settings?: Eac3Settings|array|null,
      *   FlacSettings?: FlacSettings|array|null,
@@ -136,6 +152,8 @@ final class AudioCodecSettings
         $this->ac4Settings = isset($input['Ac4Settings']) ? Ac4Settings::create($input['Ac4Settings']) : null;
         $this->aiffSettings = isset($input['AiffSettings']) ? AiffSettings::create($input['AiffSettings']) : null;
         $this->codec = $input['Codec'] ?? null;
+        $this->dtscSettings = isset($input['DtscSettings']) ? DtscSettings::create($input['DtscSettings']) : null;
+        $this->dtsxSettings = isset($input['DtsxSettings']) ? DtsxSettings::create($input['DtsxSettings']) : null;
         $this->eac3AtmosSettings = isset($input['Eac3AtmosSettings']) ? Eac3AtmosSettings::create($input['Eac3AtmosSettings']) : null;
         $this->eac3Settings = isset($input['Eac3Settings']) ? Eac3Settings::create($input['Eac3Settings']) : null;
         $this->flacSettings = isset($input['FlacSettings']) ? FlacSettings::create($input['FlacSettings']) : null;
@@ -153,6 +171,8 @@ final class AudioCodecSettings
      *   Ac4Settings?: Ac4Settings|array|null,
      *   AiffSettings?: AiffSettings|array|null,
      *   Codec?: AudioCodec::*|null,
+     *   DtscSettings?: DtscSettings|array|null,
+     *   DtsxSettings?: DtsxSettings|array|null,
      *   Eac3AtmosSettings?: Eac3AtmosSettings|array|null,
      *   Eac3Settings?: Eac3Settings|array|null,
      *   FlacSettings?: FlacSettings|array|null,
@@ -194,6 +214,16 @@ final class AudioCodecSettings
     public function getCodec(): ?string
     {
         return $this->codec;
+    }
+
+    public function getDtscSettings(): ?DtscSettings
+    {
+        return $this->dtscSettings;
+    }
+
+    public function getDtsxSettings(): ?DtsxSettings
+    {
+        return $this->dtsxSettings;
     }
 
     public function getEac3AtmosSettings(): ?Eac3AtmosSettings
@@ -260,6 +290,12 @@ final class AudioCodecSettings
                 throw new InvalidArgument(\sprintf('Invalid parameter "codec" for "%s". The value "%s" is not a valid "AudioCodec".', __CLASS__, $v));
             }
             $payload['codec'] = $v;
+        }
+        if (null !== $v = $this->dtscSettings) {
+            $payload['dtscSettings'] = $v->requestBody();
+        }
+        if (null !== $v = $this->dtsxSettings) {
+            $payload['dtsxSettings'] = $v->requestBody();
         }
         if (null !== $v = $this->eac3AtmosSettings) {
             $payload['eac3AtmosSettings'] = $v->requestBody();

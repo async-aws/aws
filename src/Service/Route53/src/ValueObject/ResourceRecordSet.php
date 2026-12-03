@@ -411,6 +411,22 @@ final class ResourceRecordSet
     private $geoProximityLocation;
 
     /**
+     * *AZ-affinity resource record sets only:* The location that this resource record set answers DNS queries from, such as
+     * an Availability Zone (AZ) or an Amazon Web Services Region. For each query, Route 53 starts with the most specific
+     * location that the query matches and falls back to a less specific location when there's no record for that location
+     * or the record is unhealthy (its health check fails or, for an alias record that has `EvaluateTargetHealth` set to
+     * `true`, its target is unhealthy). You must also specify `SetIdentifier`, and you can't specify another routing policy
+     * element, such as `Weight`, in the same resource record set.
+     *
+     * For more information, see AZ-affinity routing [^1] in the *Amazon Route 53 Developer Guide*.
+     *
+     * [^1]: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-azaffinity.html
+     *
+     * @var AZAffinity|null
+     */
+    private $aZAffinity;
+
+    /**
      * @param array{
      *   Name: string,
      *   Type: RRType::*,
@@ -427,6 +443,7 @@ final class ResourceRecordSet
      *   TrafficPolicyInstanceId?: string|null,
      *   CidrRoutingConfig?: CidrRoutingConfig|array|null,
      *   GeoProximityLocation?: GeoProximityLocation|array|null,
+     *   AZAffinity?: AZAffinity|array|null,
      * } $input
      */
     public function __construct(array $input)
@@ -446,6 +463,7 @@ final class ResourceRecordSet
         $this->trafficPolicyInstanceId = $input['TrafficPolicyInstanceId'] ?? null;
         $this->cidrRoutingConfig = isset($input['CidrRoutingConfig']) ? CidrRoutingConfig::create($input['CidrRoutingConfig']) : null;
         $this->geoProximityLocation = isset($input['GeoProximityLocation']) ? GeoProximityLocation::create($input['GeoProximityLocation']) : null;
+        $this->aZAffinity = isset($input['AZAffinity']) ? AZAffinity::create($input['AZAffinity']) : null;
     }
 
     /**
@@ -465,11 +483,17 @@ final class ResourceRecordSet
      *   TrafficPolicyInstanceId?: string|null,
      *   CidrRoutingConfig?: CidrRoutingConfig|array|null,
      *   GeoProximityLocation?: GeoProximityLocation|array|null,
+     *   AZAffinity?: AZAffinity|array|null,
      * }|ResourceRecordSet $input
      */
     public static function create($input): self
     {
         return $input instanceof self ? $input : new self($input);
+    }
+
+    public function getAZAffinity(): ?AZAffinity
+    {
+        return $this->aZAffinity;
     }
 
     public function getAliasTarget(): ?AliasTarget
@@ -629,6 +653,11 @@ final class ResourceRecordSet
         }
         if (null !== $v = $this->geoProximityLocation) {
             $node->appendChild($child = $document->createElement('GeoProximityLocation'));
+
+            $v->requestBody($child, $document);
+        }
+        if (null !== $v = $this->aZAffinity) {
+            $node->appendChild($child = $document->createElement('AZAffinity'));
 
             $v->requestBody($child, $document);
         }

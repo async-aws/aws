@@ -18,6 +18,8 @@ final class AudioCodec
     public const AC3 = 'AC3';
     public const AC4 = 'AC4';
     public const AIFF = 'AIFF';
+    public const DTSC = 'DTSC';
+    public const DTSX = 'DTSX';
     public const EAC3 = 'EAC3';
     public const EAC3_ATMOS = 'EAC3_ATMOS';
     public const FLAC = 'FLAC';
@@ -39,6 +41,8 @@ final class AudioCodec
             self::AC3 => true,
             self::AC4 => true,
             self::AIFF => true,
+            self::DTSC => true,
+            self::DTSX => true,
             self::EAC3 => true,
             self::EAC3_ATMOS => true,
             self::FLAC => true,

@@ -20,20 +20,23 @@ final class EbsBlockDevice
     private $deleteOnTermination;
 
     /**
-     * The number of I/O operations per second (IOPS). For `gp3`, `io1`, and `io2` volumes, this represents the number of
-     * IOPS that are provisioned for the volume. For `gp2` volumes, this represents the baseline performance of the volume
-     * and the rate at which the volume accumulates I/O credits for bursting.
+     * The number of I/O operations per second (IOPS). For `gp3`, `gp3a`, `io1`, `io2`, and `io2a` volumes, this represents
+     * the number of IOPS that are provisioned for the volume. For `gp2` volumes, this represents the baseline performance
+     * of the volume and the rate at which the volume accumulates I/O credits for bursting.
      *
      * The following are the supported values for each volume type:
      *
      * - `gp3`: 3,000 - 80,000 IOPS
+     * - `gp3a`: 1,000 - 80,000 IOPS
      * - `io1`: 100 - 64,000 IOPS
      * - `io2`: 100 - 256,000 IOPS
+     * - `io2a`: 100 - 256,000 IOPS
      *
-     * For `io2` volumes, you can achieve up to 256,000 IOPS on instances built on the Nitro System [^1]. On other
-     * instances, you can achieve performance up to 32,000 IOPS.
+     * For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on instances built on the Nitro System [^1]. On
+     * other instances, you can achieve performance up to 32,000 IOPS.
      *
-     * This parameter is required for `io1` and `io2` volumes. The default for `gp3` volumes is 3,000 IOPS.
+     * This parameter is required for `io1`, `io2`, and `io2a` volumes. The default for `gp3` and `gp3a` volumes is 3,000
+     * IOPS.
      *
      * [^1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances
      *
@@ -56,8 +59,10 @@ final class EbsBlockDevice
      *
      * - `gp2`: 1 - 16,384 GiB
      * - `gp3`: 1 - 65,536 GiB
+     * - `gp3a`: 1 - 65,536 GiB
      * - `io1`: 4 - 16,384 GiB
      * - `io2`: 4 - 65,536 GiB
+     * - `io2a`: 4 - 65,536 GiB
      * - `st1` and `sc1`: 125 - 16,384 GiB
      * - `standard`: 1 - 1024 GiB
      *
@@ -91,7 +96,7 @@ final class EbsBlockDevice
     /**
      * The throughput that the volume supports, in MiB/s.
      *
-     * This parameter is valid only for `gp3` volumes.
+     * This parameter is valid only for `gp3` and `gp3a` volumes.
      *
      * Valid Range: Minimum value of 125. Maximum value of 2,000.
      *
@@ -129,6 +134,14 @@ final class EbsBlockDevice
      * @var string|null
      */
     private $availabilityZone;
+
+    /**
+     * The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the
+     * configuration type and the standby Availability Zone.
+     *
+     * @var MultiAvailabilityZoneVolumeConfiguration|null
+     */
+    private $multiAvailabilityZoneConfiguration;
 
     /**
      * Indicates whether the encryption state of an EBS volume is changed while being restored from a backing snapshot. The
@@ -231,6 +244,7 @@ final class EbsBlockDevice
      *   Throughput?: int|null,
      *   OutpostArn?: string|null,
      *   AvailabilityZone?: string|null,
+     *   MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration|array|null,
      *   Encrypted?: bool|null,
      *   VolumeInitializationRate?: int|null,
      *   AvailabilityZoneId?: string|null,
@@ -248,6 +262,7 @@ final class EbsBlockDevice
         $this->throughput = $input['Throughput'] ?? null;
         $this->outpostArn = $input['OutpostArn'] ?? null;
         $this->availabilityZone = $input['AvailabilityZone'] ?? null;
+        $this->multiAvailabilityZoneConfiguration = isset($input['MultiAvailabilityZoneConfiguration']) ? MultiAvailabilityZoneVolumeConfiguration::create($input['MultiAvailabilityZoneConfiguration']) : null;
         $this->encrypted = $input['Encrypted'] ?? null;
         $this->volumeInitializationRate = $input['VolumeInitializationRate'] ?? null;
         $this->availabilityZoneId = $input['AvailabilityZoneId'] ?? null;
@@ -265,6 +280,7 @@ final class EbsBlockDevice
      *   Throughput?: int|null,
      *   OutpostArn?: string|null,
      *   AvailabilityZone?: string|null,
+     *   MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration|array|null,
      *   Encrypted?: bool|null,
      *   VolumeInitializationRate?: int|null,
      *   AvailabilityZoneId?: string|null,
@@ -309,6 +325,11 @@ final class EbsBlockDevice
     public function getKmsKeyId(): ?string
     {
         return $this->kmsKeyId;
+    }
+
+    public function getMultiAvailabilityZoneConfiguration(): ?MultiAvailabilityZoneVolumeConfiguration
+    {
+        return $this->multiAvailabilityZoneConfiguration;
     }
 
     public function getOutpostArn(): ?string

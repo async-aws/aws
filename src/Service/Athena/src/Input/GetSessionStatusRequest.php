@@ -53,8 +53,7 @@ final class GetSessionStatusRequest extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.GetSessionStatus',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -62,14 +61,18 @@ final class GetSessionStatusRequest extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->sessionId) {
+            throw new InvalidArgument(\sprintf('Missing parameter "SessionId" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['SessionId'] = $v;
+        $uriString = '/sessions/' . rawurlencode($uri['SessionId']) . '/status';
 
         // Prepare Body
-        $bodyPayload = $this->requestBody();
-        $body = empty($bodyPayload) ? '{}' : json_encode($bodyPayload, 4194304);
+        $body = '';
 
         // Return the Request
-        return new Request('POST', $uriString, $query, $headers, StreamFactory::create($body));
+        return new Request('GET', $uriString, $query, $headers, StreamFactory::create($body));
     }
 
     public function setSessionId(?string $value): self
@@ -77,16 +80,5 @@ final class GetSessionStatusRequest extends Input
         $this->sessionId = $value;
 
         return $this;
-    }
-
-    private function requestBody(): array
-    {
-        $payload = [];
-        if (null === $v = $this->sessionId) {
-            throw new InvalidArgument(\sprintf('Missing parameter "SessionId" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['SessionId'] = $v;
-
-        return $payload;
     }
 }

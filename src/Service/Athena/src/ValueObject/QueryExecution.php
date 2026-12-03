@@ -116,6 +116,30 @@ final class QueryExecution
     private $queryResultsS3AccessGrantsConfiguration;
 
     /**
+     * The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used
+     * when the query runs in a capacity reservation.
+     *
+     * @var EngineConfiguration|null
+     */
+    private $engineConfiguration;
+
+    /**
+     * The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only
+     * for queries in the `SUCCEEDED` state.
+     *
+     * @var CompatibilityResult|null
+     */
+    private $compatibilityResult;
+
+    /**
+     * For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was
+     * translated from.
+     *
+     * @var CompatibilityContext|null
+     */
+    private $compatibilityContext;
+
+    /**
      * @param array{
      *   QueryExecutionId?: string|null,
      *   Query?: string|null,
@@ -131,6 +155,9 @@ final class QueryExecution
      *   ExecutionParameters?: string[]|null,
      *   SubstatementType?: string|null,
      *   QueryResultsS3AccessGrantsConfiguration?: QueryResultsS3AccessGrantsConfiguration|array|null,
+     *   EngineConfiguration?: EngineConfiguration|array|null,
+     *   CompatibilityResult?: CompatibilityResult|array|null,
+     *   CompatibilityContext?: CompatibilityContext|array|null,
      * } $input
      */
     public function __construct(array $input)
@@ -149,6 +176,9 @@ final class QueryExecution
         $this->executionParameters = $input['ExecutionParameters'] ?? null;
         $this->substatementType = $input['SubstatementType'] ?? null;
         $this->queryResultsS3AccessGrantsConfiguration = isset($input['QueryResultsS3AccessGrantsConfiguration']) ? QueryResultsS3AccessGrantsConfiguration::create($input['QueryResultsS3AccessGrantsConfiguration']) : null;
+        $this->engineConfiguration = isset($input['EngineConfiguration']) ? EngineConfiguration::create($input['EngineConfiguration']) : null;
+        $this->compatibilityResult = isset($input['CompatibilityResult']) ? CompatibilityResult::create($input['CompatibilityResult']) : null;
+        $this->compatibilityContext = isset($input['CompatibilityContext']) ? CompatibilityContext::create($input['CompatibilityContext']) : null;
     }
 
     /**
@@ -167,11 +197,29 @@ final class QueryExecution
      *   ExecutionParameters?: string[]|null,
      *   SubstatementType?: string|null,
      *   QueryResultsS3AccessGrantsConfiguration?: QueryResultsS3AccessGrantsConfiguration|array|null,
+     *   EngineConfiguration?: EngineConfiguration|array|null,
+     *   CompatibilityResult?: CompatibilityResult|array|null,
+     *   CompatibilityContext?: CompatibilityContext|array|null,
      * }|QueryExecution $input
      */
     public static function create($input): self
     {
         return $input instanceof self ? $input : new self($input);
+    }
+
+    public function getCompatibilityContext(): ?CompatibilityContext
+    {
+        return $this->compatibilityContext;
+    }
+
+    public function getCompatibilityResult(): ?CompatibilityResult
+    {
+        return $this->compatibilityResult;
+    }
+
+    public function getEngineConfiguration(): ?EngineConfiguration
+    {
+        return $this->engineConfiguration;
     }
 
     public function getEngineVersion(): ?EngineVersion

@@ -31,7 +31,9 @@ class BedrockRuntimeClient extends AbstractApi
      *
      * For example code, see *Invoke model code examples* in the *Amazon Bedrock User Guide*.
      *
-     * This operation requires permission for the `bedrock:InvokeModel` action.
+     * This operation requires permission for the `bedrock:InvokeModel` action on both the inference target and the project.
+     * If you omit `projectIdentifier` or specify `default`, this includes permission on the default project for your
+     * account.
      *
      * ! To deny all inference access to resources that you specify in the modelId field, you need to deny access to the
      * ! `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` actions. Doing this also denies access to the
@@ -60,6 +62,7 @@ class BedrockRuntimeClient extends AbstractApi
      *   performanceConfigLatency?: PerformanceConfigLatency::*|null,
      *   serviceTier?: ServiceTierType::*|null,
      *   requestMetadata?: string|null,
+     *   projectIdentifier?: string|null,
      *   '@region'?: string|null,
      * }|InvokeModelRequest $input
      *

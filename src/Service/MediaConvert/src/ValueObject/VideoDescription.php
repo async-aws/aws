@@ -83,6 +83,15 @@ final class VideoDescription
     private $dropFrameTimecode;
 
     /**
+     * Dynamic Multiview settings. Encodes this video output so that a downstream packager can combine it with other outputs
+     * in a Dynamic Multiview presentation, or replace parts of it. Available for H.264 and H.265 outputs. Enabling Dynamic
+     * Multiview reduces compression efficiency.
+     *
+     * @var DynamicMultiviewSettings|null
+     */
+    private $dynamicMultiviewSettings;
+
+    /**
      * Applies only if you set AFD Signaling to Fixed. Use Fixed to specify a four-bit AFD value which the service will
      * write on all frames of this video output.
      *
@@ -187,6 +196,7 @@ final class VideoDescription
      *   ColorMetadata?: ColorMetadata::*|null,
      *   Crop?: Rectangle|array|null,
      *   DropFrameTimecode?: DropFrameTimecode::*|null,
+     *   DynamicMultiviewSettings?: DynamicMultiviewSettings|array|null,
      *   FixedAfd?: int|null,
      *   Height?: int|null,
      *   Position?: Rectangle|array|null,
@@ -208,6 +218,7 @@ final class VideoDescription
         $this->colorMetadata = $input['ColorMetadata'] ?? null;
         $this->crop = isset($input['Crop']) ? Rectangle::create($input['Crop']) : null;
         $this->dropFrameTimecode = $input['DropFrameTimecode'] ?? null;
+        $this->dynamicMultiviewSettings = isset($input['DynamicMultiviewSettings']) ? DynamicMultiviewSettings::create($input['DynamicMultiviewSettings']) : null;
         $this->fixedAfd = $input['FixedAfd'] ?? null;
         $this->height = $input['Height'] ?? null;
         $this->position = isset($input['Position']) ? Rectangle::create($input['Position']) : null;
@@ -229,6 +240,7 @@ final class VideoDescription
      *   ColorMetadata?: ColorMetadata::*|null,
      *   Crop?: Rectangle|array|null,
      *   DropFrameTimecode?: DropFrameTimecode::*|null,
+     *   DynamicMultiviewSettings?: DynamicMultiviewSettings|array|null,
      *   FixedAfd?: int|null,
      *   Height?: int|null,
      *   Position?: Rectangle|array|null,
@@ -294,6 +306,11 @@ final class VideoDescription
     public function getDropFrameTimecode(): ?string
     {
         return $this->dropFrameTimecode;
+    }
+
+    public function getDynamicMultiviewSettings(): ?DynamicMultiviewSettings
+    {
+        return $this->dynamicMultiviewSettings;
     }
 
     public function getFixedAfd(): ?int
@@ -404,6 +421,9 @@ final class VideoDescription
                 throw new InvalidArgument(\sprintf('Invalid parameter "dropFrameTimecode" for "%s". The value "%s" is not a valid "DropFrameTimecode".', __CLASS__, $v));
             }
             $payload['dropFrameTimecode'] = $v;
+        }
+        if (null !== $v = $this->dynamicMultiviewSettings) {
+            $payload['dynamicMultiviewSettings'] = $v->requestBody();
         }
         if (null !== $v = $this->fixedAfd) {
             $payload['fixedAfd'] = $v;

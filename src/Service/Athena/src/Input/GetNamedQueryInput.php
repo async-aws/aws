@@ -53,8 +53,7 @@ final class GetNamedQueryInput extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.GetNamedQuery',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -62,14 +61,18 @@ final class GetNamedQueryInput extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->namedQueryId) {
+            throw new InvalidArgument(\sprintf('Missing parameter "NamedQueryId" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['NamedQueryId'] = $v;
+        $uriString = '/named-queries/' . rawurlencode($uri['NamedQueryId']);
 
         // Prepare Body
-        $bodyPayload = $this->requestBody();
-        $body = empty($bodyPayload) ? '{}' : json_encode($bodyPayload, 4194304);
+        $body = '';
 
         // Return the Request
-        return new Request('POST', $uriString, $query, $headers, StreamFactory::create($body));
+        return new Request('GET', $uriString, $query, $headers, StreamFactory::create($body));
     }
 
     public function setNamedQueryId(?string $value): self
@@ -77,16 +80,5 @@ final class GetNamedQueryInput extends Input
         $this->namedQueryId = $value;
 
         return $this;
-    }
-
-    private function requestBody(): array
-    {
-        $payload = [];
-        if (null === $v = $this->namedQueryId) {
-            throw new InvalidArgument(\sprintf('Missing parameter "NamedQueryId" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['NamedQueryId'] = $v;
-
-        return $payload;
     }
 }

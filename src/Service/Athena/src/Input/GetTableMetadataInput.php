@@ -103,23 +103,37 @@ final class GetTableMetadataInput extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.GetTableMetadata',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
         // Prepare query
         $query = [];
+        if (null !== $this->workGroup) {
+            $query['WorkGroup'] = $this->workGroup;
+        }
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->catalogName) {
+            throw new InvalidArgument(\sprintf('Missing parameter "CatalogName" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['CatalogName'] = $v;
+        if (null === $v = $this->databaseName) {
+            throw new InvalidArgument(\sprintf('Missing parameter "DatabaseName" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['DatabaseName'] = $v;
+        if (null === $v = $this->tableName) {
+            throw new InvalidArgument(\sprintf('Missing parameter "TableName" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['TableName'] = $v;
+        $uriString = '/data-catalogs/' . rawurlencode($uri['CatalogName']) . '/databases/' . rawurlencode($uri['DatabaseName']) . '/tables/' . rawurlencode($uri['TableName']);
 
         // Prepare Body
-        $bodyPayload = $this->requestBody();
-        $body = empty($bodyPayload) ? '{}' : json_encode($bodyPayload, 4194304);
+        $body = '';
 
         // Return the Request
-        return new Request('POST', $uriString, $query, $headers, StreamFactory::create($body));
+        return new Request('GET', $uriString, $query, $headers, StreamFactory::create($body));
     }
 
     public function setCatalogName(?string $value): self
@@ -148,27 +162,5 @@ final class GetTableMetadataInput extends Input
         $this->workGroup = $value;
 
         return $this;
-    }
-
-    private function requestBody(): array
-    {
-        $payload = [];
-        if (null === $v = $this->catalogName) {
-            throw new InvalidArgument(\sprintf('Missing parameter "CatalogName" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['CatalogName'] = $v;
-        if (null === $v = $this->databaseName) {
-            throw new InvalidArgument(\sprintf('Missing parameter "DatabaseName" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['DatabaseName'] = $v;
-        if (null === $v = $this->tableName) {
-            throw new InvalidArgument(\sprintf('Missing parameter "TableName" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['TableName'] = $v;
-        if (null !== $v = $this->workGroup) {
-            $payload['WorkGroup'] = $v;
-        }
-
-        return $payload;
     }
 }

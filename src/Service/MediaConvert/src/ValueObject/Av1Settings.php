@@ -5,12 +5,15 @@ namespace AsyncAws\MediaConvert\ValueObject;
 use AsyncAws\Core\Exception\InvalidArgument;
 use AsyncAws\MediaConvert\Enum\Av1AdaptiveQuantization;
 use AsyncAws\MediaConvert\Enum\Av1BitDepth;
+use AsyncAws\MediaConvert\Enum\Av1FastDecode;
 use AsyncAws\MediaConvert\Enum\Av1FilmGrainSynthesis;
 use AsyncAws\MediaConvert\Enum\Av1FramerateControl;
 use AsyncAws\MediaConvert\Enum\Av1FramerateConversionAlgorithm;
+use AsyncAws\MediaConvert\Enum\Av1GopSizeUnits;
 use AsyncAws\MediaConvert\Enum\Av1RateControlMode;
 use AsyncAws\MediaConvert\Enum\Av1SceneChangeDetect;
 use AsyncAws\MediaConvert\Enum\Av1SpatialAdaptiveQuantization;
+use AsyncAws\MediaConvert\Enum\Av1TemporalAdaptiveQuantization;
 use AsyncAws\MediaConvert\Enum\FrameMetricType;
 
 /**
@@ -19,8 +22,15 @@ use AsyncAws\MediaConvert\Enum\FrameMetricType;
 final class Av1Settings
 {
     /**
-     * Specify the strength of any adaptive quantization filters that you enable. The value that you choose here applies to
-     * Spatial adaptive quantization.
+     * Specify whether MediaConvert applies adaptive quantization in this output. With AV1, adaptive quantization is on or
+     * off; there is no strength to choose. Choose Auto to let MediaConvert manage adaptive quantization for you.
+     * MediaConvert enables both Spatial adaptive quantization and Temporal adaptive quantization, and you can't specify
+     * either one yourself. To choose the filters yourself, set Adaptive quantization to any of the strength values, Low,
+     * Medium, High, Higher or Max, and then use the related settings Spatial adaptive quantization and Temporal adaptive
+     * quantization. With AV1 these strength values all behave the same, because AV1 adaptive quantization has no strength.
+     * If you don't want MediaConvert to do any adaptive quantization in this transcode, set Adaptive quantization to Off.
+     * Related settings: The value that you choose here applies to the following settings: Av1SpatialAdaptiveQuantization
+     * and Av1TemporalAdaptiveQuantization.
      *
      * @var Av1AdaptiveQuantization::*|null
      */
@@ -39,6 +49,15 @@ final class Av1Settings
      * @var int|null
      */
     private $bitrate;
+
+    /**
+     * Choose Enabled to limit the AV1 feature set that MediaConvert uses, which reduces the complexity of decoding your
+     * output in software. Keep the default value, Disabled, unless your playback devices need the simpler bitstream.
+     * Encoding with Fast decode is slightly slower and gives comparable video quality.
+     *
+     * @var Av1FastDecode::*|null
+     */
+    private $fastDecode;
 
     /**
      * Film grain synthesis replaces film grain present in your content with similar quality synthesized AV1 film grain. We
@@ -98,13 +117,22 @@ final class Av1Settings
     private $framerateNumerator;
 
     /**
-     * Specify the GOP length (keyframe interval) in frames. With AV1, MediaConvert doesn't support GOP length in seconds.
-     * This value must be greater than zero and preferably equal to 1 + ((numberBFrames + 1) * x), where x is an integer
-     * value.
+     * Specify the GOP length (keyframe interval). Use GOP size units to say whether this value is in frames or in seconds.
+     * This value must be greater than zero. With AV1, MediaConvert can't choose the GOP length for you, so you must specify
+     * it.
      *
      * @var float|null
      */
     private $gopSize;
+
+    /**
+     * Specify the units for GOP size. If you don't specify a value, MediaConvert treats GOP size as a number of frames.
+     * With AV1, MediaConvert can't choose the GOP length for you, so there is no automatic option here: specify the GOP
+     * length in the related setting GOP size, in frames or in seconds.
+     *
+     * @var Av1GopSizeUnits::*|null
+     */
+    private $gopSizeUnits;
 
     /**
      * Maximum bitrate in bits/second. For example, enter five megabits per second as 5000000. Required when Rate control
@@ -115,8 +143,9 @@ final class Av1Settings
     private $maxBitrate;
 
     /**
-     * Specify from the number of B-frames, in the range of 0-15. For AV1 encoding, we recommend using 7 or 15. Choose a
-     * larger number for a lower bitrate and smaller file size; choose a smaller number for better video quality.
+     * Specify the number of B-frames between reference frames, in the range of 0-15. For AV1 encoding, we recommend the
+     * default value, 15, which gives the lowest bitrate and smallest file size. Choose a smaller number for better video
+     * quality at a higher bitrate.
      *
      * @var int|null
      */
@@ -157,11 +186,12 @@ final class Av1Settings
     private $rateControlMode;
 
     /**
-     * Optional. Use this setting to have the service insert I-frames at scene changes that it automatically detects. For
-     * AV1, scene change detection is disabled by default. Choose Enabled to insert I-frames at detected scene changes,
-     * which can improve video quality. If this output uses QVBR, you can instead choose Transition detection for further
-     * video quality improvement. For more information about QVBR, see
-     * https://docs.aws.amazon.com/console/mediaconvert/cbr-vbr-qvbr.
+     * Keep the default value, Enabled, to have MediaConvert insert I-frames at scene changes that it automatically detects,
+     * which improves video quality. Choose Disabled if you need a strictly fixed keyframe cadence instead. With AV1,
+     * MediaConvert doesn't support Transition detection. Transition detection is accepted for backward compatibility but
+     * behaves exactly the same as Enabled, so we recommend that you use Enabled instead. It also keeps the QVBR requirement
+     * it has for other codecs: if you choose Transition detection in an AV1 output, Rate control mode must be QVBR. Choose
+     * Enabled to get the same result with any rate control mode.
      *
      * @var Av1SceneChangeDetect::*|null
      */
@@ -194,32 +224,52 @@ final class Av1Settings
     private $slidingWindowPeakBitrate;
 
     /**
-     * Keep the default value, Enabled, to adjust quantization within each frame based on spatial variation of content
-     * complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with
-     * no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For
-     * example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits.
-     * Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take
-     * into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a
-     * part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you
-     * enable spatial adaptive quantization, set the value for Adaptive quantization depending on your content. For
-     * homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures,
-     * set it to High or Higher.
+     * Only use this setting when you set Adaptive quantization to one of the strength values, Low, Medium, High, Higher or
+     * Max. When you set Adaptive quantization to Auto, MediaConvert enables this feature for you and you can't specify it
+     * manually. When you enable adaptive quantization, the default value for Av1SpatialAdaptiveQuantization is Enabled.
+     * Keep this default value to adjust quantization within each frame based on spatial variation of content complexity.
+     * When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no
+     * noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example,
+     * complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling
+     * this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account
+     * where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the
+     * screen with a lot of complex texture, you might choose to disable this feature. Related setting: With AV1 this filter
+     * is on or off; the Adaptive quantization value does not change its strength.
      *
      * @var Av1SpatialAdaptiveQuantization::*|null
      */
     private $spatialAdaptiveQuantization;
 
     /**
+     * Only use this setting when you set Adaptive quantization to one of the strength values, Low, Medium, High, Higher or
+     * Max. When you set Adaptive quantization to Auto, MediaConvert enables this feature for you and you can't specify it
+     * manually. When you enable adaptive quantization, the default value for Av1TemporalAdaptiveQuantization is Enabled.
+     * Keep this default value to adjust quantization within each frame based on temporal variation of content complexity.
+     * When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits
+     * on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text
+     * tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video
+     * quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If
+     * viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp
+     * edges, such as sports athletes' faces, you might choose to set Av1TemporalAdaptiveQuantization to Disabled. Related
+     * setting: With AV1 this filter is on or off; the Adaptive quantization value does not change its strength.
+     *
+     * @var Av1TemporalAdaptiveQuantization::*|null
+     */
+    private $temporalAdaptiveQuantization;
+
+    /**
      * @param array{
      *   AdaptiveQuantization?: Av1AdaptiveQuantization::*|null,
      *   BitDepth?: Av1BitDepth::*|null,
      *   Bitrate?: int|null,
+     *   FastDecode?: Av1FastDecode::*|null,
      *   FilmGrainSynthesis?: Av1FilmGrainSynthesis::*|null,
      *   FramerateControl?: Av1FramerateControl::*|null,
      *   FramerateConversionAlgorithm?: Av1FramerateConversionAlgorithm::*|null,
      *   FramerateDenominator?: int|null,
      *   FramerateNumerator?: int|null,
      *   GopSize?: float|null,
+     *   GopSizeUnits?: Av1GopSizeUnits::*|null,
      *   MaxBitrate?: int|null,
      *   NumberBFramesBetweenReferenceFrames?: int|null,
      *   PerFrameMetrics?: array<FrameMetricType::*>|null,
@@ -230,6 +280,7 @@ final class Av1Settings
      *   SlidingWindowMs?: int|null,
      *   SlidingWindowPeakBitrate?: int|null,
      *   SpatialAdaptiveQuantization?: Av1SpatialAdaptiveQuantization::*|null,
+     *   TemporalAdaptiveQuantization?: Av1TemporalAdaptiveQuantization::*|null,
      * } $input
      */
     public function __construct(array $input)
@@ -237,12 +288,14 @@ final class Av1Settings
         $this->adaptiveQuantization = $input['AdaptiveQuantization'] ?? null;
         $this->bitDepth = $input['BitDepth'] ?? null;
         $this->bitrate = $input['Bitrate'] ?? null;
+        $this->fastDecode = $input['FastDecode'] ?? null;
         $this->filmGrainSynthesis = $input['FilmGrainSynthesis'] ?? null;
         $this->framerateControl = $input['FramerateControl'] ?? null;
         $this->framerateConversionAlgorithm = $input['FramerateConversionAlgorithm'] ?? null;
         $this->framerateDenominator = $input['FramerateDenominator'] ?? null;
         $this->framerateNumerator = $input['FramerateNumerator'] ?? null;
         $this->gopSize = $input['GopSize'] ?? null;
+        $this->gopSizeUnits = $input['GopSizeUnits'] ?? null;
         $this->maxBitrate = $input['MaxBitrate'] ?? null;
         $this->numberBFramesBetweenReferenceFrames = $input['NumberBFramesBetweenReferenceFrames'] ?? null;
         $this->perFrameMetrics = $input['PerFrameMetrics'] ?? null;
@@ -253,6 +306,7 @@ final class Av1Settings
         $this->slidingWindowMs = $input['SlidingWindowMs'] ?? null;
         $this->slidingWindowPeakBitrate = $input['SlidingWindowPeakBitrate'] ?? null;
         $this->spatialAdaptiveQuantization = $input['SpatialAdaptiveQuantization'] ?? null;
+        $this->temporalAdaptiveQuantization = $input['TemporalAdaptiveQuantization'] ?? null;
     }
 
     /**
@@ -260,12 +314,14 @@ final class Av1Settings
      *   AdaptiveQuantization?: Av1AdaptiveQuantization::*|null,
      *   BitDepth?: Av1BitDepth::*|null,
      *   Bitrate?: int|null,
+     *   FastDecode?: Av1FastDecode::*|null,
      *   FilmGrainSynthesis?: Av1FilmGrainSynthesis::*|null,
      *   FramerateControl?: Av1FramerateControl::*|null,
      *   FramerateConversionAlgorithm?: Av1FramerateConversionAlgorithm::*|null,
      *   FramerateDenominator?: int|null,
      *   FramerateNumerator?: int|null,
      *   GopSize?: float|null,
+     *   GopSizeUnits?: Av1GopSizeUnits::*|null,
      *   MaxBitrate?: int|null,
      *   NumberBFramesBetweenReferenceFrames?: int|null,
      *   PerFrameMetrics?: array<FrameMetricType::*>|null,
@@ -276,6 +332,7 @@ final class Av1Settings
      *   SlidingWindowMs?: int|null,
      *   SlidingWindowPeakBitrate?: int|null,
      *   SpatialAdaptiveQuantization?: Av1SpatialAdaptiveQuantization::*|null,
+     *   TemporalAdaptiveQuantization?: Av1TemporalAdaptiveQuantization::*|null,
      * }|Av1Settings $input
      */
     public static function create($input): self
@@ -302,6 +359,14 @@ final class Av1Settings
     public function getBitrate(): ?int
     {
         return $this->bitrate;
+    }
+
+    /**
+     * @return Av1FastDecode::*|null
+     */
+    public function getFastDecode(): ?string
+    {
+        return $this->fastDecode;
     }
 
     /**
@@ -341,6 +406,14 @@ final class Av1Settings
     public function getGopSize(): ?float
     {
         return $this->gopSize;
+    }
+
+    /**
+     * @return Av1GopSizeUnits::*|null
+     */
+    public function getGopSizeUnits(): ?string
+    {
+        return $this->gopSizeUnits;
     }
 
     public function getMaxBitrate(): ?int
@@ -406,6 +479,14 @@ final class Av1Settings
     }
 
     /**
+     * @return Av1TemporalAdaptiveQuantization::*|null
+     */
+    public function getTemporalAdaptiveQuantization(): ?string
+    {
+        return $this->temporalAdaptiveQuantization;
+    }
+
+    /**
      * @internal
      */
     public function requestBody(): array
@@ -427,6 +508,13 @@ final class Av1Settings
         }
         if (null !== $v = $this->bitrate) {
             $payload['bitrate'] = $v;
+        }
+        if (null !== $v = $this->fastDecode) {
+            if (!Av1FastDecode::exists($v)) {
+                /** @psalm-suppress NoValue */
+                throw new InvalidArgument(\sprintf('Invalid parameter "fastDecode" for "%s". The value "%s" is not a valid "Av1FastDecode".', __CLASS__, $v));
+            }
+            $payload['fastDecode'] = $v;
         }
         if (null !== $v = $this->filmGrainSynthesis) {
             if (!Av1FilmGrainSynthesis::exists($v)) {
@@ -457,6 +545,13 @@ final class Av1Settings
         }
         if (null !== $v = $this->gopSize) {
             $payload['gopSize'] = $v;
+        }
+        if (null !== $v = $this->gopSizeUnits) {
+            if (!Av1GopSizeUnits::exists($v)) {
+                /** @psalm-suppress NoValue */
+                throw new InvalidArgument(\sprintf('Invalid parameter "gopSizeUnits" for "%s". The value "%s" is not a valid "Av1GopSizeUnits".', __CLASS__, $v));
+            }
+            $payload['gopSizeUnits'] = $v;
         }
         if (null !== $v = $this->maxBitrate) {
             $payload['maxBitrate'] = $v;
@@ -508,6 +603,13 @@ final class Av1Settings
                 throw new InvalidArgument(\sprintf('Invalid parameter "spatialAdaptiveQuantization" for "%s". The value "%s" is not a valid "Av1SpatialAdaptiveQuantization".', __CLASS__, $v));
             }
             $payload['spatialAdaptiveQuantization'] = $v;
+        }
+        if (null !== $v = $this->temporalAdaptiveQuantization) {
+            if (!Av1TemporalAdaptiveQuantization::exists($v)) {
+                /** @psalm-suppress NoValue */
+                throw new InvalidArgument(\sprintf('Invalid parameter "temporalAdaptiveQuantization" for "%s". The value "%s" is not a valid "Av1TemporalAdaptiveQuantization".', __CLASS__, $v));
+            }
+            $payload['temporalAdaptiveQuantization'] = $v;
         }
 
         return $payload;

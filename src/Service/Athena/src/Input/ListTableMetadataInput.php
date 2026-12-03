@@ -158,23 +158,51 @@ final class ListTableMetadataInput extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.ListTableMetadata',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
         // Prepare query
         $query = [];
+        if (null !== $this->expression) {
+            $query['Expression'] = $this->expression;
+        }
+        if (null !== $this->nextToken) {
+            $query['NextToken'] = $this->nextToken;
+        }
+        if (null !== $this->maxResults) {
+            $query['MaxResults'] = (string) $this->maxResults;
+        }
+        if (null !== $this->workGroup) {
+            $query['WorkGroup'] = $this->workGroup;
+        }
+        if (null !== $this->attributesToGet) {
+            foreach ($this->attributesToGet as $value) {
+                if (!TableAttributes::exists($value)) {
+                    /** @psalm-suppress NoValue */
+                    throw new InvalidArgument(\sprintf('Invalid parameter "AttributesToGet" for "%s". The value "%s" is not a valid "TableAttributes".', __CLASS__, $value));
+                }
+                $query['AttributesToGet'][] = $value;
+            }
+        }
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->catalogName) {
+            throw new InvalidArgument(\sprintf('Missing parameter "CatalogName" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['CatalogName'] = $v;
+        if (null === $v = $this->databaseName) {
+            throw new InvalidArgument(\sprintf('Missing parameter "DatabaseName" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['DatabaseName'] = $v;
+        $uriString = '/data-catalogs/' . rawurlencode($uri['CatalogName']) . '/databases/' . rawurlencode($uri['DatabaseName']) . '/tables';
 
         // Prepare Body
-        $bodyPayload = $this->requestBody();
-        $body = empty($bodyPayload) ? '{}' : json_encode($bodyPayload, 4194304);
+        $body = '';
 
         // Return the Request
-        return new Request('POST', $uriString, $query, $headers, StreamFactory::create($body));
+        return new Request('GET', $uriString, $query, $headers, StreamFactory::create($body));
     }
 
     /**
@@ -227,44 +255,5 @@ final class ListTableMetadataInput extends Input
         $this->workGroup = $value;
 
         return $this;
-    }
-
-    private function requestBody(): array
-    {
-        $payload = [];
-        if (null === $v = $this->catalogName) {
-            throw new InvalidArgument(\sprintf('Missing parameter "CatalogName" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['CatalogName'] = $v;
-        if (null === $v = $this->databaseName) {
-            throw new InvalidArgument(\sprintf('Missing parameter "DatabaseName" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['DatabaseName'] = $v;
-        if (null !== $v = $this->expression) {
-            $payload['Expression'] = $v;
-        }
-        if (null !== $v = $this->nextToken) {
-            $payload['NextToken'] = $v;
-        }
-        if (null !== $v = $this->maxResults) {
-            $payload['MaxResults'] = $v;
-        }
-        if (null !== $v = $this->workGroup) {
-            $payload['WorkGroup'] = $v;
-        }
-        if (null !== $v = $this->attributesToGet) {
-            $index = -1;
-            $payload['AttributesToGet'] = [];
-            foreach ($v as $listValue) {
-                ++$index;
-                if (!TableAttributes::exists($listValue)) {
-                    /** @psalm-suppress NoValue */
-                    throw new InvalidArgument(\sprintf('Invalid parameter "AttributesToGet" for "%s". The value "%s" is not a valid "TableAttributes".', __CLASS__, $listValue));
-                }
-                $payload['AttributesToGet'][$index] = $listValue;
-            }
-        }
-
-        return $payload;
     }
 }

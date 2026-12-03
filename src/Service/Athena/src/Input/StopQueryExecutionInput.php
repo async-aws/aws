@@ -2,6 +2,7 @@
 
 namespace AsyncAws\Athena\Input;
 
+use AsyncAws\Core\Exception\InvalidArgument;
 use AsyncAws\Core\Input;
 use AsyncAws\Core\Request;
 use AsyncAws\Core\Stream\StreamFactory;
@@ -52,8 +53,7 @@ final class StopQueryExecutionInput extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.StopQueryExecution',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -61,7 +61,12 @@ final class StopQueryExecutionInput extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->queryExecutionId) {
+            throw new InvalidArgument(\sprintf('Missing parameter "QueryExecutionId" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['QueryExecutionId'] = $v;
+        $uriString = '/query-executions/' . rawurlencode($uri['QueryExecutionId']) . '/stop';
 
         // Prepare Body
         $bodyPayload = $this->requestBody();
@@ -81,10 +86,6 @@ final class StopQueryExecutionInput extends Input
     private function requestBody(): array
     {
         $payload = [];
-        if (null === $v = $this->queryExecutionId) {
-            $v = uuid_create(\UUID_TYPE_RANDOM);
-        }
-        $payload['QueryExecutionId'] = $v;
 
         return $payload;
     }

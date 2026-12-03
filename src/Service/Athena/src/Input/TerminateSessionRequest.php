@@ -53,8 +53,7 @@ final class TerminateSessionRequest extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.TerminateSession',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
@@ -62,7 +61,12 @@ final class TerminateSessionRequest extends Input
         $query = [];
 
         // Prepare URI
-        $uriString = '/';
+        $uri = [];
+        if (null === $v = $this->sessionId) {
+            throw new InvalidArgument(\sprintf('Missing parameter "SessionId" for "%s". The value cannot be null.', __CLASS__));
+        }
+        $uri['SessionId'] = $v;
+        $uriString = '/sessions/' . rawurlencode($uri['SessionId']) . '/terminate';
 
         // Prepare Body
         $bodyPayload = $this->requestBody();
@@ -82,10 +86,6 @@ final class TerminateSessionRequest extends Input
     private function requestBody(): array
     {
         $payload = [];
-        if (null === $v = $this->sessionId) {
-            throw new InvalidArgument(\sprintf('Missing parameter "SessionId" for "%s". The value cannot be null.', __CLASS__));
-        }
-        $payload['SessionId'] = $v;
 
         return $payload;
     }

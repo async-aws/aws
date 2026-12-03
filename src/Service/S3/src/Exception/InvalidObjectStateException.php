@@ -8,7 +8,7 @@ use AsyncAws\S3\Enum\StorageClass;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
- * Object is archived and inaccessible until restored.
+ * Object is archived and inaccessible until restored. Use `GetObject` to retrieve once restored.
  *
  * If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep
  * Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the S3 Intelligent-Tiering Deep Archive

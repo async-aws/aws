@@ -83,23 +83,30 @@ final class ListNamedQueriesInput extends Input
     {
         // Prepare headers
         $headers = [
-            'Content-Type' => 'application/x-amz-json-1.1',
-            'X-Amz-Target' => 'AmazonAthena.ListNamedQueries',
+            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
 
         // Prepare query
         $query = [];
+        if (null !== $this->nextToken) {
+            $query['NextToken'] = $this->nextToken;
+        }
+        if (null !== $this->maxResults) {
+            $query['MaxResults'] = (string) $this->maxResults;
+        }
+        if (null !== $this->workGroup) {
+            $query['WorkGroup'] = $this->workGroup;
+        }
 
         // Prepare URI
-        $uriString = '/';
+        $uriString = '/named-queries';
 
         // Prepare Body
-        $bodyPayload = $this->requestBody();
-        $body = empty($bodyPayload) ? '{}' : json_encode($bodyPayload, 4194304);
+        $body = '';
 
         // Return the Request
-        return new Request('POST', $uriString, $query, $headers, StreamFactory::create($body));
+        return new Request('GET', $uriString, $query, $headers, StreamFactory::create($body));
     }
 
     public function setMaxResults(?int $value): self
@@ -121,21 +128,5 @@ final class ListNamedQueriesInput extends Input
         $this->workGroup = $value;
 
         return $this;
-    }
-
-    private function requestBody(): array
-    {
-        $payload = [];
-        if (null !== $v = $this->nextToken) {
-            $payload['NextToken'] = $v;
-        }
-        if (null !== $v = $this->maxResults) {
-            $payload['MaxResults'] = $v;
-        }
-        if (null !== $v = $this->workGroup) {
-            $payload['WorkGroup'] = $v;
-        }
-
-        return $payload;
     }
 }

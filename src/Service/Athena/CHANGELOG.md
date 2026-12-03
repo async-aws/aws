@@ -6,6 +6,7 @@
 
 - AWS api-change: Added support for Athena System Tables which writes Athena usage data to AWS S3 managed tables in Apache Iceberg format.
 - AWS api-change: Adds an optional AttributesToGet parameter to ListDatabases and ListTableMetadata to return only requested database or table names (and table types) from the AWS Glue Data Catalog, reducing response time for large catalogs.
+- AWS api-change: Amazon Athena, powered by DuckDB, is now in preview. Applications can submit DuckDB queries to new or existing workgroups and get results in Apache Arrow format with the new GetQueryResultStream API. The AWS SDKs for Athena now use the REST-JSON format.
 
 ## 3.5.2
 

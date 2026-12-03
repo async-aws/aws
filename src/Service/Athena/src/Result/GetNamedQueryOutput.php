@@ -2,7 +2,10 @@
 
 namespace AsyncAws\Athena\Result;
 
+use AsyncAws\Athena\Enum\CompatibilityConfidence;
+use AsyncAws\Athena\Enum\CompatibilityStatus;
 use AsyncAws\Athena\ValueObject\NamedQuery;
+use AsyncAws\Athena\ValueObject\NamedQueryCompatibilityResult;
 use AsyncAws\Core\Response;
 use AsyncAws\Core\Result;
 
@@ -38,6 +41,18 @@ class GetNamedQueryOutput extends Result
             'QueryString' => (string) $json['QueryString'],
             'NamedQueryId' => isset($json['NamedQueryId']) ? (string) $json['NamedQueryId'] : null,
             'WorkGroup' => isset($json['WorkGroup']) ? (string) $json['WorkGroup'] : null,
+            'CompatibilityResult' => empty($json['CompatibilityResult']) ? null : $this->populateResultNamedQueryCompatibilityResult($json['CompatibilityResult']),
+        ]);
+    }
+
+    private function populateResultNamedQueryCompatibilityResult(array $json): NamedQueryCompatibilityResult
+    {
+        return new NamedQueryCompatibilityResult([
+            'Id' => isset($json['Id']) ? (string) $json['Id'] : null,
+            'TargetQuery' => isset($json['TargetQuery']) ? (string) $json['TargetQuery'] : null,
+            'Status' => isset($json['Status']) ? (!CompatibilityStatus::exists((string) $json['Status']) ? CompatibilityStatus::UNKNOWN_TO_SDK : (string) $json['Status']) : null,
+            'Confidence' => isset($json['Confidence']) ? (!CompatibilityConfidence::exists((string) $json['Confidence']) ? CompatibilityConfidence::UNKNOWN_TO_SDK : (string) $json['Confidence']) : null,
+            'ResultSummary' => isset($json['ResultSummary']) ? (string) $json['ResultSummary'] : null,
         ]);
     }
 }
