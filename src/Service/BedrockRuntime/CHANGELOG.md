@@ -4,7 +4,7 @@
 
 ### Added
 
-- AWS api-change: Amazon Bedrock Runtime adds an optional projectIdentifier parameter to InvokeModel, InvokeModelWithResponseStream, Converse, and ConverseStream, allowing requests to specify a project by ID or ARN.
+- AWS api-change: Amazon Bedrock Runtime adds an optional `projectIdentifier` parameter to `InvokeModel`, allowing requests to specify a project by ID or ARN.
 
 ## 1.3.0
 

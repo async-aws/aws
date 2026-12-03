@@ -5,7 +5,7 @@
 ### Added
 
 - AWS api-change: For the S3 operations AbortMultipartUpload, CreateMultipartUpload, ListParts, UploadPart, UploadPartCopy, the Object Version ID is returned as a response header, if the bucket has versioning enabled. For ListMultipartUploads, it will be returned in the response body.
-- AWS api-change: Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket.
+- AWS api-change: Added the `s3:MultipartUpload:*`, `s3:MultipartUpload:Aborted`, `s3:MultipartUpload:PartCopied` and `s3:MultipartUpload:PartUploaded` event types.
 
 ### Changed
 
