@@ -15,14 +15,9 @@ class GetSessionRequestTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_GetSession.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.GetSession
+            GET /sessions/iad-aws-Athena23669 HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
-
-            {
-            "SessionId": "iad-aws-Athena23669"
-        }
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

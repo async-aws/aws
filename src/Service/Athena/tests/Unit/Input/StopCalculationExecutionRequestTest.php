@@ -15,14 +15,11 @@ class StopCalculationExecutionRequestTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_StopCalculationExecution.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.StopCalculationExecution
+            POST /calculations/id14562/stop HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
 
-            {
-            "CalculationExecutionId": "id14562"
-        }
+{}
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

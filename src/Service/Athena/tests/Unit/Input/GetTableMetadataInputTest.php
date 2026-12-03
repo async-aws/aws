@@ -17,16 +17,9 @@ class GetTableMetadataInputTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_GetTableMetadata.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.GetTableMetadata
+            GET /data-catalogs/myCatalogIad/databases/myDatabaseIad/tables/myTableIad HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
-
-            {
-             "CatalogName": "myCatalogIad",
-             "DatabaseName": "myDatabaseIad",
-             "TableName": "myTableIad"
-        }
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());

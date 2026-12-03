@@ -15,14 +15,11 @@ class TerminateSessionRequestTest extends TestCase
 
         // see https://docs.aws.amazon.com/athena/latest/APIReference/API_TerminateSession.html
         $expected = '
-            POST / HTTP/1.0
-            Content-Type: application/x-amz-json-1.1
-            x-amz-target: AmazonAthena.TerminateSession
+            POST /sessions/my-iad-session/terminate HTTP/1.0
+            Content-Type: application/json
             Accept: application/json
 
-            {
-            "SessionId": "my-iad-session"
-        }
+{}
                 ';
 
         self::assertRequestEqualsHttpRequest($expected, $input->request());
