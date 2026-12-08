@@ -263,7 +263,7 @@ class StsClient extends AbstractApi
      *
      * @param array{
      *   RoleArn: string,
-     *   RoleSessionName: string,
+     *   RoleSessionName?: string|null,
      *   WebIdentityToken: string,
      *   ProviderId?: string|null,
      *   PolicyArns?: array<PolicyDescriptorType|array>|null,

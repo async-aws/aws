@@ -485,6 +485,13 @@ class CodeCommitClient extends AbstractApi
                     'signService' => 'codecommit',
                     'signVersions' => ['v4'],
                 ];
+            case 'eusc-de-east-1':
+                return [
+                    'endpoint' => 'https://codecommit.eusc-de-east-1.amazonaws.eu',
+                    'signRegion' => 'eusc-de-east-1',
+                    'signService' => 'codecommit',
+                    'signVersions' => ['v4'],
+                ];
             case 'ca-central-1-fips':
                 return [
                     'endpoint' => 'https://codecommit-fips.ca-central-1.amazonaws.com',
