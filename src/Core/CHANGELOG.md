@@ -8,6 +8,7 @@
 - Added the `responseBufferMaxSize` option to read large response bodies once instead of buffering them
 - AWS api-change: AWS STS expands Trusted Identity Propagation (TIP) to IAM federation and IAM Roles Anywhere. TIP carries verified user or workload identity for authorization and CloudTrail auditing.
 - Added the `containerAuthorizationToken` option and support for the `AWS_CONTAINER_AUTHORIZATION_TOKEN` environment variable, used by AWS Lambda SnapStart
+- AWS api-change: AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
 
 ### Fixed
 
