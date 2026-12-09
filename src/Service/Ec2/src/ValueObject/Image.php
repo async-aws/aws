@@ -268,6 +268,21 @@ final class Image
     private $instanceTypeSpecification;
 
     /**
+     * The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the
+     * `aws:PrincipalOrgPaths` condition key. When present, the list contains one path. Amazon EC2 records the path when the
+     * owning account creates the AMI, if the account's organization has image organization path stamping enabled in that
+     * Amazon Web Services Region. The path doesn't change if the account later moves to another organizational unit or
+     * organization, and Amazon EC2 doesn't add it to AMIs that already exist.
+     *
+     * For more information, see Organization path on AMIs [^1] in the *Amazon EC2 User Guide*.
+     *
+     * [^1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html
+     *
+     * @var OwnerOrganizationPath[]|null
+     */
+    private $ownerOrganizationPaths;
+
+    /**
      * The ID of the AMI.
      *
      * @var string|null
@@ -384,6 +399,7 @@ final class Image
      *   ImageWatermarks?: array<ImageWatermark|array>|null,
      *   ScanResults?: ScanResults|array|null,
      *   InstanceTypeSpecification?: InstanceTypeSpecification|array|null,
+     *   OwnerOrganizationPaths?: array<OwnerOrganizationPath|array>|null,
      *   ImageId?: string|null,
      *   ImageLocation?: string|null,
      *   State?: ImageState::*|null,
@@ -429,6 +445,7 @@ final class Image
         $this->imageWatermarks = isset($input['ImageWatermarks']) ? array_map([ImageWatermark::class, 'create'], $input['ImageWatermarks']) : null;
         $this->scanResults = isset($input['ScanResults']) ? ScanResults::create($input['ScanResults']) : null;
         $this->instanceTypeSpecification = isset($input['InstanceTypeSpecification']) ? InstanceTypeSpecification::create($input['InstanceTypeSpecification']) : null;
+        $this->ownerOrganizationPaths = isset($input['OwnerOrganizationPaths']) ? array_map([OwnerOrganizationPath::class, 'create'], $input['OwnerOrganizationPaths']) : null;
         $this->imageId = $input['ImageId'] ?? null;
         $this->imageLocation = $input['ImageLocation'] ?? null;
         $this->state = $input['State'] ?? null;
@@ -474,6 +491,7 @@ final class Image
      *   ImageWatermarks?: array<ImageWatermark|array>|null,
      *   ScanResults?: ScanResults|array|null,
      *   InstanceTypeSpecification?: InstanceTypeSpecification|array|null,
+     *   OwnerOrganizationPaths?: array<OwnerOrganizationPath|array>|null,
      *   ImageId?: string|null,
      *   ImageLocation?: string|null,
      *   State?: ImageState::*|null,
@@ -622,6 +640,14 @@ final class Image
     public function getOwnerId(): ?string
     {
         return $this->ownerId;
+    }
+
+    /**
+     * @return OwnerOrganizationPath[]
+     */
+    public function getOwnerOrganizationPaths(): array
+    {
+        return $this->ownerOrganizationPaths ?? [];
     }
 
     /**

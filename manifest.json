@@ -1,6 +1,6 @@
 {
     "variables": {
-        "${LATEST}": "3.412.1"
+        "${LATEST}": "3.413.1"
     },
     "endpoints": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/endpoints.json",
     "services": {
