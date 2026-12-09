@@ -28,6 +28,7 @@ use AsyncAws\Ec2\ValueObject\ImageWatermark;
 use AsyncAws\Ec2\ValueObject\InstanceTypeItem;
 use AsyncAws\Ec2\ValueObject\InstanceTypeSpecification;
 use AsyncAws\Ec2\ValueObject\MultiAvailabilityZoneVolumeConfiguration;
+use AsyncAws\Ec2\ValueObject\OwnerOrganizationPath;
 use AsyncAws\Ec2\ValueObject\ProductCode;
 use AsyncAws\Ec2\ValueObject\ScanResults;
 use AsyncAws\Ec2\ValueObject\StandbyVolumeAvailabilityZone;
@@ -197,6 +198,7 @@ class DescribeImagesResult extends Result implements \IteratorAggregate
             'ImageWatermarks' => (0 === ($v = $xml->imageWatermarkSet)->count()) ? null : $this->populateResultImageWatermarkList($v),
             'ScanResults' => 0 === $xml->scanResults->count() ? null : $this->populateResultScanResults($xml->scanResults),
             'InstanceTypeSpecification' => 0 === $xml->instanceTypeSpecification->count() ? null : $this->populateResultInstanceTypeSpecification($xml->instanceTypeSpecification),
+            'OwnerOrganizationPaths' => (0 === ($v = $xml->ownerOrganizationPathSet)->count()) ? null : $this->populateResultOwnerOrganizationPathList($v),
             'ImageId' => (null !== $v = $xml->imageId[0]) ? (string) $v : null,
             'ImageLocation' => (null !== $v = $xml->imageLocation[0]) ? (string) $v : null,
             'State' => (null !== $v = $xml->imageState[0]) ? (!ImageState::exists((string) $xml->imageState) ? ImageState::UNKNOWN_TO_SDK : (string) $xml->imageState) : null,
@@ -270,6 +272,26 @@ class DescribeImagesResult extends Result implements \IteratorAggregate
             'ConfigurationType' => (null !== $v = $xml->configurationType[0]) ? (!MultiAzConfigurationType::exists((string) $xml->configurationType) ? MultiAzConfigurationType::UNKNOWN_TO_SDK : (string) $xml->configurationType) : null,
             'StandbyAvailabilityZones' => (0 === ($v = $xml->standbyAvailabilityZoneSet)->count()) ? null : $this->populateResultStandbyVolumeAvailabilityZoneList($v),
         ]);
+    }
+
+    private function populateResultOwnerOrganizationPath(\SimpleXMLElement $xml): OwnerOrganizationPath
+    {
+        return new OwnerOrganizationPath([
+            'Path' => (null !== $v = $xml->path[0]) ? (string) $v : null,
+        ]);
+    }
+
+    /**
+     * @return OwnerOrganizationPath[]
+     */
+    private function populateResultOwnerOrganizationPathList(\SimpleXMLElement $xml): array
+    {
+        $items = [];
+        foreach ($xml->item as $item) {
+            $items[] = $this->populateResultOwnerOrganizationPath($item);
+        }
+
+        return $items;
     }
 
     private function populateResultProductCode(\SimpleXMLElement $xml): ProductCode
