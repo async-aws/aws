@@ -10,6 +10,7 @@
 ### Changed
 
 - Throw `UnparsableResponse` instead of a `TypeError` when a required timestamp cannot be parsed
+- AWS enhancement: Documentation updates.
 
 ## 2.1.0
 

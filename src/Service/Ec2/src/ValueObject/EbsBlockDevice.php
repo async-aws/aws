@@ -234,6 +234,13 @@ final class EbsBlockDevice
     private $ebsCardIndex;
 
     /**
+     * Reserved for future use.
+     *
+     * @var VolumePlacement|null
+     */
+    private $volumePlacement;
+
+    /**
      * @param array{
      *   DeleteOnTermination?: bool|null,
      *   Iops?: int|null,
@@ -249,6 +256,7 @@ final class EbsBlockDevice
      *   VolumeInitializationRate?: int|null,
      *   AvailabilityZoneId?: string|null,
      *   EbsCardIndex?: int|null,
+     *   VolumePlacement?: VolumePlacement|array|null,
      * } $input
      */
     public function __construct(array $input)
@@ -267,6 +275,7 @@ final class EbsBlockDevice
         $this->volumeInitializationRate = $input['VolumeInitializationRate'] ?? null;
         $this->availabilityZoneId = $input['AvailabilityZoneId'] ?? null;
         $this->ebsCardIndex = $input['EbsCardIndex'] ?? null;
+        $this->volumePlacement = isset($input['VolumePlacement']) ? VolumePlacement::create($input['VolumePlacement']) : null;
     }
 
     /**
@@ -285,6 +294,7 @@ final class EbsBlockDevice
      *   VolumeInitializationRate?: int|null,
      *   AvailabilityZoneId?: string|null,
      *   EbsCardIndex?: int|null,
+     *   VolumePlacement?: VolumePlacement|array|null,
      * }|EbsBlockDevice $input
      */
     public static function create($input): self
@@ -350,6 +360,11 @@ final class EbsBlockDevice
     public function getVolumeInitializationRate(): ?int
     {
         return $this->volumeInitializationRate;
+    }
+
+    public function getVolumePlacement(): ?VolumePlacement
+    {
+        return $this->volumePlacement;
     }
 
     public function getVolumeSize(): ?int

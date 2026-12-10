@@ -34,6 +34,7 @@ use AsyncAws\Ec2\ValueObject\ScanResults;
 use AsyncAws\Ec2\ValueObject\StandbyVolumeAvailabilityZone;
 use AsyncAws\Ec2\ValueObject\StateReason;
 use AsyncAws\Ec2\ValueObject\Tag;
+use AsyncAws\Ec2\ValueObject\VolumePlacement;
 
 /**
  * @implements \IteratorAggregate<Image>
@@ -163,6 +164,7 @@ class DescribeImagesResult extends Result implements \IteratorAggregate
             'VolumeInitializationRate' => (null !== $v = $xml->VolumeInitializationRate[0]) ? (int) (string) $v : null,
             'AvailabilityZoneId' => (null !== $v = $xml->AvailabilityZoneId[0]) ? (string) $v : null,
             'EbsCardIndex' => (null !== $v = $xml->EbsCardIndex[0]) ? (int) (string) $v : null,
+            'VolumePlacement' => 0 === $xml->VolumePlacement->count() ? null : $this->populateResultVolumePlacement($xml->VolumePlacement),
         ]);
     }
 
@@ -402,5 +404,13 @@ class DescribeImagesResult extends Result implements \IteratorAggregate
         }
 
         return $items;
+    }
+
+    private function populateResultVolumePlacement(\SimpleXMLElement $xml): VolumePlacement
+    {
+        return new VolumePlacement([
+            'GroupId' => (null !== $v = $xml->GroupId[0]) ? (string) $v : null,
+            'PartitionNumber' => (null !== $v = $xml->PartitionNumber[0]) ? (int) (string) $v : null,
+        ]);
     }
 }
