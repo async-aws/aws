@@ -5,6 +5,7 @@
 ### Added
 
 - AWS api-change: Added `eusc-de-east-1` region
+- AWS api-change: Adding Lambda MicroVM as a new compute Option in AWS CodeBuild
 
 ## 2.13.0
 
