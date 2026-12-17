@@ -69,6 +69,16 @@ final class ProjectEnvironment
      *   and `ARM_LAMBDA_CONTAINER`.
      * - `BUILD_LAMBDA_10GB`: Use up to 10 GiB memory for builds. Only available for environment type
      *   `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.
+     * - `BUILD_MICROVM_BASE_512MB`: Use a baseline of 512 MiB memory for builds. Only available for environment type
+     *   `ARM_LAMBDA_MICROVM`.
+     * - `BUILD_MICROVM_BASE_1GB`: Use a baseline of 1 GiB memory for builds. Only available for environment type
+     *   `ARM_LAMBDA_MICROVM`.
+     * - `BUILD_MICROVM_BASE_2GB`: Use a baseline of 2 GiB memory for builds. Only available for environment type
+     *   `ARM_LAMBDA_MICROVM`.
+     * - `BUILD_MICROVM_BASE_4GB`: Use a baseline of 4 GiB memory for builds. Only available for environment type
+     *   `ARM_LAMBDA_MICROVM`.
+     * - `BUILD_MICROVM_BASE_8GB`: Use a baseline of 8 GiB memory for builds. Only available for environment type
+     *   `ARM_LAMBDA_MICROVM`.
      *
      * If you use `BUILD_GENERAL1_SMALL`:
      *

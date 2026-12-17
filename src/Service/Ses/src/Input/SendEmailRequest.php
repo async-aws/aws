@@ -131,7 +131,8 @@ final class SendEmailRequest extends Input
 
     /**
      * An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to
-     * unsubscribe.
+     * unsubscribe. If the configuration set that the email uses specifies `ContactListOptions`, this value overrides it for
+     * this email.
      *
      * @var ListManagementOptions|null
      */

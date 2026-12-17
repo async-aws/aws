@@ -38,6 +38,7 @@ final class VPCRegion
     public const ME_SOUTH_1 = 'me-south-1';
     public const MX_CENTRAL_1 = 'mx-central-1';
     public const SA_EAST_1 = 'sa-east-1';
+    public const SA_WEST_1 = 'sa-west-1';
     public const US_EAST_1 = 'us-east-1';
     public const US_EAST_2 = 'us-east-2';
     public const US_GOV_EAST_1 = 'us-gov-east-1';
@@ -92,6 +93,7 @@ final class VPCRegion
             self::ME_SOUTH_1 => true,
             self::MX_CENTRAL_1 => true,
             self::SA_EAST_1 => true,
+            self::SA_WEST_1 => true,
             self::US_EAST_1 => true,
             self::US_EAST_2 => true,
             self::US_GOV_EAST_1 => true,
