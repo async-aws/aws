@@ -6,7 +6,6 @@
 
 - AWS api-change: Amazon Route 53 support for advanced hosted zones. Including change guardrails, public dns fallback, change history. Also support for AZAffinityRouting.
 - AWS api-change: Amazon Route 53 now supports the South America (Chile) Region (sa-west-1) for latency records, geoproximity records, and private DNS for Amazon VPCs in that region.
-- AWS api-change: Add paginator for ListHostedZonesByVPC API
 
 ### Changed
 
