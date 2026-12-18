@@ -3,6 +3,7 @@
 namespace AsyncAws\CodeDeploy;
 
 use AsyncAws\CodeDeploy\Enum\DeploymentMode;
+use AsyncAws\CodeDeploy\Enum\DeploymentPriority;
 use AsyncAws\CodeDeploy\Enum\FileExistsBehavior;
 use AsyncAws\CodeDeploy\Enum\LifecycleEventStatus;
 use AsyncAws\CodeDeploy\Exception\AlarmsLimitExceededException;
@@ -81,6 +82,7 @@ class CodeDeployClient extends AbstractApi
      *   deploymentMode?: DeploymentMode::*|null,
      *   overrideAlarmConfiguration?: AlarmConfiguration|array|null,
      *   ec2DeploymentOptions?: EC2DeploymentOptions|array|null,
+     *   priority?: DeploymentPriority::*|null,
      *   '@region'?: string|null,
      * }|CreateDeploymentInput $input
      *
