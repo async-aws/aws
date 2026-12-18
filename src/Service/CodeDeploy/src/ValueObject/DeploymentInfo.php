@@ -5,6 +5,7 @@ namespace AsyncAws\CodeDeploy\ValueObject;
 use AsyncAws\CodeDeploy\Enum\ComputePlatform;
 use AsyncAws\CodeDeploy\Enum\DeploymentCreator;
 use AsyncAws\CodeDeploy\Enum\DeploymentMode;
+use AsyncAws\CodeDeploy\Enum\DeploymentPriority;
 use AsyncAws\CodeDeploy\Enum\DeploymentStatus;
 use AsyncAws\CodeDeploy\Enum\FileExistsBehavior;
 
@@ -275,6 +276,25 @@ final class DeploymentInfo
     private $ec2DeploymentOptions;
 
     /**
+     * Information about why the deployment has not started yet and which deployment it is waiting behind. Present only
+     * while the deployment's status is `Queued` and it is waiting to start. It can also be absent for a waiting deployment,
+     * when its wait details could not be read.
+     *
+     * @var DeploymentWaitInfo|null
+     */
+    private $waitInfo;
+
+    /**
+     * The priority from the `CreateDeployment` request. Valid values are `NORMAL` and `EXPEDITED`. If the request didn't
+     * specify a priority, the value is `NORMAL`. This value isn't set for rollbacks, for 'auto-update outdated instances'
+     * deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation
+     * creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.
+     *
+     * @var DeploymentPriority::*|null
+     */
+    private $priority;
+
+    /**
      * @param array{
      *   applicationName?: string|null,
      *   deploymentGroupName?: string|null,
@@ -308,6 +328,8 @@ final class DeploymentInfo
      *   relatedDeployments?: RelatedDeployments|array|null,
      *   overrideAlarmConfiguration?: AlarmConfiguration|array|null,
      *   ec2DeploymentOptions?: EC2DeploymentOptions|array|null,
+     *   waitInfo?: DeploymentWaitInfo|array|null,
+     *   priority?: DeploymentPriority::*|null,
      * } $input
      */
     public function __construct(array $input)
@@ -344,6 +366,8 @@ final class DeploymentInfo
         $this->relatedDeployments = isset($input['relatedDeployments']) ? RelatedDeployments::create($input['relatedDeployments']) : null;
         $this->overrideAlarmConfiguration = isset($input['overrideAlarmConfiguration']) ? AlarmConfiguration::create($input['overrideAlarmConfiguration']) : null;
         $this->ec2DeploymentOptions = isset($input['ec2DeploymentOptions']) ? EC2DeploymentOptions::create($input['ec2DeploymentOptions']) : null;
+        $this->waitInfo = isset($input['waitInfo']) ? DeploymentWaitInfo::create($input['waitInfo']) : null;
+        $this->priority = $input['priority'] ?? null;
     }
 
     /**
@@ -380,6 +404,8 @@ final class DeploymentInfo
      *   relatedDeployments?: RelatedDeployments|array|null,
      *   overrideAlarmConfiguration?: AlarmConfiguration|array|null,
      *   ec2DeploymentOptions?: EC2DeploymentOptions|array|null,
+     *   waitInfo?: DeploymentWaitInfo|array|null,
+     *   priority?: DeploymentPriority::*|null,
      * }|DeploymentInfo $input
      */
     public static function create($input): self
@@ -527,6 +553,14 @@ final class DeploymentInfo
         return $this->previousRevision;
     }
 
+    /**
+     * @return DeploymentPriority::*|null
+     */
+    public function getPriority(): ?string
+    {
+        return $this->priority;
+    }
+
     public function getRelatedDeployments(): ?RelatedDeployments
     {
         return $this->relatedDeployments;
@@ -563,5 +597,10 @@ final class DeploymentInfo
     public function getUpdateOutdatedInstancesOnly(): ?bool
     {
         return $this->updateOutdatedInstancesOnly;
+    }
+
+    public function getWaitInfo(): ?DeploymentWaitInfo
+    {
+        return $this->waitInfo;
     }
 }

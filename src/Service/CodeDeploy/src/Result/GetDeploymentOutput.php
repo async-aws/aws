@@ -9,9 +9,11 @@ use AsyncAws\CodeDeploy\Enum\ComputePlatform;
 use AsyncAws\CodeDeploy\Enum\DeploymentCreator;
 use AsyncAws\CodeDeploy\Enum\DeploymentMode;
 use AsyncAws\CodeDeploy\Enum\DeploymentOption;
+use AsyncAws\CodeDeploy\Enum\DeploymentPriority;
 use AsyncAws\CodeDeploy\Enum\DeploymentReadyAction;
 use AsyncAws\CodeDeploy\Enum\DeploymentStatus;
 use AsyncAws\CodeDeploy\Enum\DeploymentType;
+use AsyncAws\CodeDeploy\Enum\DeploymentWaitReason;
 use AsyncAws\CodeDeploy\Enum\EC2TagFilterType;
 use AsyncAws\CodeDeploy\Enum\ErrorCode;
 use AsyncAws\CodeDeploy\Enum\FileExistsBehavior;
@@ -28,6 +30,7 @@ use AsyncAws\CodeDeploy\ValueObject\DeploymentInfo;
 use AsyncAws\CodeDeploy\ValueObject\DeploymentOverview;
 use AsyncAws\CodeDeploy\ValueObject\DeploymentReadyOption;
 use AsyncAws\CodeDeploy\ValueObject\DeploymentStyle;
+use AsyncAws\CodeDeploy\ValueObject\DeploymentWaitInfo;
 use AsyncAws\CodeDeploy\ValueObject\EC2DeploymentOptions;
 use AsyncAws\CodeDeploy\ValueObject\EC2TagFilter;
 use AsyncAws\CodeDeploy\ValueObject\EC2TagSet;
@@ -225,6 +228,8 @@ class GetDeploymentOutput extends Result
             'relatedDeployments' => empty($json['relatedDeployments']) ? null : $this->populateResultRelatedDeployments($json['relatedDeployments']),
             'overrideAlarmConfiguration' => empty($json['overrideAlarmConfiguration']) ? null : $this->populateResultAlarmConfiguration($json['overrideAlarmConfiguration']),
             'ec2DeploymentOptions' => empty($json['ec2DeploymentOptions']) ? null : $this->populateResultEC2DeploymentOptions($json['ec2DeploymentOptions']),
+            'waitInfo' => empty($json['waitInfo']) ? null : $this->populateResultDeploymentWaitInfo($json['waitInfo']),
+            'priority' => isset($json['priority']) ? (!DeploymentPriority::exists((string) $json['priority']) ? DeploymentPriority::UNKNOWN_TO_SDK : (string) $json['priority']) : null,
         ]);
     }
 
@@ -269,6 +274,14 @@ class GetDeploymentOutput extends Result
         return new DeploymentStyle([
             'deploymentType' => isset($json['deploymentType']) ? (!DeploymentType::exists((string) $json['deploymentType']) ? DeploymentType::UNKNOWN_TO_SDK : (string) $json['deploymentType']) : null,
             'deploymentOption' => isset($json['deploymentOption']) ? (!DeploymentOption::exists((string) $json['deploymentOption']) ? DeploymentOption::UNKNOWN_TO_SDK : (string) $json['deploymentOption']) : null,
+        ]);
+    }
+
+    private function populateResultDeploymentWaitInfo(array $json): DeploymentWaitInfo
+    {
+        return new DeploymentWaitInfo([
+            'reason' => !DeploymentWaitReason::exists((string) $json['reason']) ? DeploymentWaitReason::UNKNOWN_TO_SDK : (string) $json['reason'],
+            'waitingBehindDeploymentId' => isset($json['waitingBehindDeploymentId']) ? (string) $json['waitingBehindDeploymentId'] : null,
         ]);
     }
 

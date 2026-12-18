@@ -3,6 +3,7 @@
 namespace AsyncAws\CodeDeploy\Input;
 
 use AsyncAws\CodeDeploy\Enum\DeploymentMode;
+use AsyncAws\CodeDeploy\Enum\DeploymentPriority;
 use AsyncAws\CodeDeploy\Enum\FileExistsBehavior;
 use AsyncAws\CodeDeploy\ValueObject\AlarmConfiguration;
 use AsyncAws\CodeDeploy\ValueObject\AutoRollbackConfiguration;
@@ -160,6 +161,22 @@ final class CreateDeploymentInput extends Input
     private $ec2DeploymentOptions;
 
     /**
+     * The priority of the deployment. Valid values are `NORMAL` and `EXPEDITED`. Values are case-sensitive. If you don't
+     * specify a priority, `NORMAL` is used. Any other value is rejected with an `InvalidInputException`.
+     *
+     * To create an `EXPEDITED` deployment on any deployment group, you need permission for `codedeploy:StopDeployment` on
+     * that deployment group, because an expedited deployment can stop a waiting deployment. Without it, the request fails
+     * with an `AccessDeniedException`.
+     *
+     * On a deployment group that uses deployment queuing, an `EXPEDITED` deployment replaces the deployment that is
+     * waiting, regardless of who created it. The replaced deployment ends with status `Stopped` and error code
+     * `DEPLOYMENT_PREEMPTED`. Rollbacks are never replaced. On other deployment groups, the priority has no effect.
+     *
+     * @var DeploymentPriority::*|null
+     */
+    private $priority;
+
+    /**
      * @param array{
      *   applicationName?: string,
      *   deploymentGroupName?: string|null,
@@ -174,6 +191,7 @@ final class CreateDeploymentInput extends Input
      *   deploymentMode?: DeploymentMode::*|null,
      *   overrideAlarmConfiguration?: AlarmConfiguration|array|null,
      *   ec2DeploymentOptions?: EC2DeploymentOptions|array|null,
+     *   priority?: DeploymentPriority::*|null,
      *   '@region'?: string|null,
      * } $input
      */
@@ -192,6 +210,7 @@ final class CreateDeploymentInput extends Input
         $this->deploymentMode = $input['deploymentMode'] ?? null;
         $this->overrideAlarmConfiguration = isset($input['overrideAlarmConfiguration']) ? AlarmConfiguration::create($input['overrideAlarmConfiguration']) : null;
         $this->ec2DeploymentOptions = isset($input['ec2DeploymentOptions']) ? EC2DeploymentOptions::create($input['ec2DeploymentOptions']) : null;
+        $this->priority = $input['priority'] ?? null;
         parent::__construct($input);
     }
 
@@ -210,6 +229,7 @@ final class CreateDeploymentInput extends Input
      *   deploymentMode?: DeploymentMode::*|null,
      *   overrideAlarmConfiguration?: AlarmConfiguration|array|null,
      *   ec2DeploymentOptions?: EC2DeploymentOptions|array|null,
+     *   priority?: DeploymentPriority::*|null,
      *   '@region'?: string|null,
      * }|CreateDeploymentInput $input
      */
@@ -272,6 +292,14 @@ final class CreateDeploymentInput extends Input
     public function getOverrideAlarmConfiguration(): ?AlarmConfiguration
     {
         return $this->overrideAlarmConfiguration;
+    }
+
+    /**
+     * @return DeploymentPriority::*|null
+     */
+    public function getPriority(): ?string
+    {
+        return $this->priority;
     }
 
     public function getRevision(): ?RevisionLocation
@@ -391,6 +419,16 @@ final class CreateDeploymentInput extends Input
         return $this;
     }
 
+    /**
+     * @param DeploymentPriority::*|null $value
+     */
+    public function setPriority(?string $value): self
+    {
+        $this->priority = $value;
+
+        return $this;
+    }
+
     public function setRevision(?RevisionLocation $value): self
     {
         $this->revision = $value;
@@ -462,6 +500,13 @@ final class CreateDeploymentInput extends Input
         }
         if (null !== $v = $this->ec2DeploymentOptions) {
             $payload['ec2DeploymentOptions'] = $v->requestBody();
+        }
+        if (null !== $v = $this->priority) {
+            if (!DeploymentPriority::exists($v)) {
+                /** @psalm-suppress NoValue */
+                throw new InvalidArgument(\sprintf('Invalid parameter "priority" for "%s". The value "%s" is not a valid "DeploymentPriority".', __CLASS__, $v));
+            }
+            $payload['priority'] = $v;
         }
 
         return $payload;
