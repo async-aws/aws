@@ -12,6 +12,7 @@
 
 ### Fixed
 
+- Reject non-positive chunk sizes in `FixedSizeStream` to prevent endless iteration.
 - Sign `Content-Type` on requests using header-based Signature V4 authentication, fixing compatibility with Ceph RGW 19.2.6. Preserve its exclusion from presigned URLs.
 - Fix `Result::wait()` with `$downloadBody` skipping error responses from plain clients, or throwing a `LogicException` for 400 and 403 through `RetryableHttpClient`.
 - Do not write the container authorization token to the logs when it contains CR, LF or NUL characters
