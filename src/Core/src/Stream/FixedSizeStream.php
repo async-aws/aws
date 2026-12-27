@@ -23,6 +23,10 @@ final class FixedSizeStream implements RequestStream
 
     private function __construct(RequestStream $content, int $chunkSize = 64 * 1024)
     {
+        if ($chunkSize <= 0) {
+            throw new InvalidArgument('The chunk size must be greater than zero.');
+        }
+
         $this->content = $content;
         $this->chunkSize = $chunkSize;
     }
