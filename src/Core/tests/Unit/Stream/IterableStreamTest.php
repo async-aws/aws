@@ -58,6 +58,14 @@ class IterableStreamTest extends TestCase
             yield '';
             yield 'world';
         })(), 'Hello world'];
+        yield [(function () {
+            yield from ['Hello', ' '];
+            yield from ['world'];
+        })(), 'Hello world'];
+        yield [(function () {
+            yield 'chunk' => 'Hello ';
+            yield 'chunk' => 'world';
+        })(), 'Hello world'];
     }
 
     public static function provideChunks(): iterable
