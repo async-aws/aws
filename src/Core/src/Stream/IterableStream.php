@@ -47,7 +47,7 @@ final class IterableStream implements ReadOnceResultStream, RequestStream
     public function stringify(): string
     {
         if ($this->content instanceof \Traversable) {
-            return implode('', iterator_to_array($this->content));
+            return implode('', iterator_to_array($this->content, false));
         }
 
         return implode('', iterator_to_array((function () {yield from $this->content; })()));
