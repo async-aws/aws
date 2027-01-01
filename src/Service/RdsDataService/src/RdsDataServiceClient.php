@@ -5,7 +5,6 @@ namespace AsyncAws\RdsDataService;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\RdsDataService\Enum\RecordsFormatType;
 use AsyncAws\RdsDataService\Exception\AccessDeniedException;
@@ -353,48 +352,8 @@ class RdsDataServiceClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'fips-us-east-1':
-                return [
-                    'endpoint' => 'https://rds-data-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'rds-data',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-2':
-                return [
-                    'endpoint' => 'https://rds-data-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'rds-data',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-1':
-                return [
-                    'endpoint' => 'https://rds-data-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 'rds-data',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-2':
-                return [
-                    'endpoint' => 'https://rds-data-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'rds-data',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://rds-data.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'rds-data',
-            'signVersions' => ['v4'],
-        ];
+        return 'rds-data';
     }
 }

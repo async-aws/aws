@@ -2,6 +2,19 @@
 
 ## NOT RELEASED
 
+### Added
+
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Fixed
+
+- Fix signature in FIPS regions.
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
+
 ## 1.2.0
 
 ### Dependency bumped

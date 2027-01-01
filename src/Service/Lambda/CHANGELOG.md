@@ -9,6 +9,11 @@
 - AWS api-change: Adds support for customer-managed runtimes in the CreateFunction and UpdateFunctionConfiguration APIs. Functions can now use a customer-managed runtime and receive its updates automatically, or pin to a specific runtime version using the existing runtime controls.
 - AWS api-change: Adds support for GPU instances on Lambda Managed Instances in the CreateFunction and UpdateFunctionConfiguration APIs. Lambda Event Functions on Lambda Managed Instances can now set the accelerator memory using the new AcceleratorConfig parameter and run on capacity providers with GPU instances.
 - AWS api-change: added new `ConcurrentJobLimitExceeded` exception reason.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
 
 ### Changed
 

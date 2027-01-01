@@ -5,7 +5,6 @@ namespace AsyncAws\Kms;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRpcAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Core\Result;
 use AsyncAws\Kms\Enum\CustomerMasterKeySpec;
@@ -178,7 +177,6 @@ class KmsClient extends AbstractApi
      *   never leaves KMS unencrypted. You can use a symmetric encryption KMS key to encrypt and decrypt data up to 4,096
      *   bytes, but they are typically used to generate data keys and data keys pairs. For details, see GenerateDataKey and
      *   GenerateDataKeyPair.
-     *
      * - `Asymmetric KMS keys`:
      *
      *   To create an asymmetric KMS key, use the `KeySpec` parameter to specify the type of key material in the KMS key.
@@ -195,7 +193,6 @@ class KmsClient extends AbstractApi
      *   used to either encrypt and decrypt data, sign and verify messages, or derive shared secrets (you must choose one
      *   key usage type). For information about asymmetric KMS keys, see Asymmetric KMS keys [^2] in the *Key Management
      *   Service Developer Guide*.
-     *
      * - `HMAC KMS key`:
      *
      *   To create an HMAC KMS key, set the `KeySpec` parameter to a key spec value for HMAC KMS keys. Then set the
@@ -204,7 +201,6 @@ class KmsClient extends AbstractApi
      *
      *   HMAC KMS keys are symmetric keys that never leave KMS unencrypted. You can use HMAC keys to generate (GenerateMac)
      *   and verify (VerifyMac) HMAC codes for messages up to 4096 bytes.
-     *
      * - `Multi-Region primary keys`:
      *
      *   To create a multi-Region *primary key* in the local Amazon Web Services Region, use the `MultiRegion` parameter
@@ -222,7 +218,6 @@ class KmsClient extends AbstractApi
      *   different Amazon Web Services Region without re-encrypting the data or making a cross-Region call. For more
      *   information about multi-Region keys, see Multi-Region keys in KMS [^3] in the *Key Management Service Developer
      *   Guide*.
-     *
      * - `Imported key material`:
      *
      *   To import your own key material into a KMS key, begin by creating a KMS key with no key material. To do this, use
@@ -240,7 +235,6 @@ class KmsClient extends AbstractApi
      *   primary key, use the ReplicateKey operation. For instructions, see Importing key material step 1 [^5]. For more
      *   information about multi-Region keys, see Multi-Region keys in KMS [^6] in the *Key Management Service Developer
      *   Guide*.
-     *
      * - `Custom key store`:
      *
      *   A custom key store [^7] lets you protect your Amazon Web Services resources using keys in a backing key store that
@@ -1065,347 +1059,8 @@ class KmsClient extends AbstractApi
         return new JsonRpcAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'ProdFips':
-            case 'us-isof-east-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-isof-east-1.csp.hci.ic.gov',
-                    'signRegion' => 'us-isof-east-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://kms.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://kms.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'af-south-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.af-south-1.amazonaws.com',
-                    'signRegion' => 'af-south-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-east-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-east-1.amazonaws.com',
-                    'signRegion' => 'ap-east-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-northeast-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-northeast-1.amazonaws.com',
-                    'signRegion' => 'ap-northeast-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-northeast-2-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-northeast-2.amazonaws.com',
-                    'signRegion' => 'ap-northeast-2',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-northeast-3-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-northeast-3.amazonaws.com',
-                    'signRegion' => 'ap-northeast-3',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-south-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-south-1.amazonaws.com',
-                    'signRegion' => 'ap-south-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-south-2-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-south-2.amazonaws.com',
-                    'signRegion' => 'ap-south-2',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-southeast-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-southeast-1.amazonaws.com',
-                    'signRegion' => 'ap-southeast-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-southeast-2-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-southeast-2.amazonaws.com',
-                    'signRegion' => 'ap-southeast-2',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-southeast-3-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-southeast-3.amazonaws.com',
-                    'signRegion' => 'ap-southeast-3',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-southeast-4-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-southeast-4.amazonaws.com',
-                    'signRegion' => 'ap-southeast-4',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-southeast-5-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-southeast-5.amazonaws.com',
-                    'signRegion' => 'ap-southeast-5',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ap-southeast-7-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ap-southeast-7.amazonaws.com',
-                    'signRegion' => 'ap-southeast-7',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ca-central-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ca-central-1.amazonaws.com',
-                    'signRegion' => 'ca-central-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ca-west-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.ca-west-1.amazonaws.com',
-                    'signRegion' => 'ca-west-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-central-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-central-1.amazonaws.com',
-                    'signRegion' => 'eu-central-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-central-2-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-central-2.amazonaws.com',
-                    'signRegion' => 'eu-central-2',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-north-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-north-1.amazonaws.com',
-                    'signRegion' => 'eu-north-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-south-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-south-1.amazonaws.com',
-                    'signRegion' => 'eu-south-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-south-2-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-south-2.amazonaws.com',
-                    'signRegion' => 'eu-south-2',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-west-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-west-1.amazonaws.com',
-                    'signRegion' => 'eu-west-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-west-2-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-west-2.amazonaws.com',
-                    'signRegion' => 'eu-west-2',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-west-3-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-west-3.amazonaws.com',
-                    'signRegion' => 'eu-west-3',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'il-central-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.il-central-1.amazonaws.com',
-                    'signRegion' => 'il-central-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'me-central-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.me-central-1.amazonaws.com',
-                    'signRegion' => 'me-central-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'me-south-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.me-south-1.amazonaws.com',
-                    'signRegion' => 'me-south-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'mx-central-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.mx-central-1.amazonaws.com',
-                    'signRegion' => 'mx-central-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'sa-east-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.sa-east-1.amazonaws.com',
-                    'signRegion' => 'sa-east-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-east-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-east-2-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-west-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-west-2-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-gov-east-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-gov-east-1.amazonaws.com',
-                    'signRegion' => 'us-gov-east-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-gov-west-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-isoe-west-1':
-                return [
-                    'endpoint' => 'https://kms.eu-isoe-west-1.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1':
-            case 'us-iso-west-1':
-                return [
-                    'endpoint' => "https://kms.$region.c2s.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isob-east-1':
-            case 'us-isob-west-1':
-                return [
-                    'endpoint' => "https://kms.$region.sc2s.sgov.gov",
-                    'signRegion' => $region,
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => "https://kms.$region.csp.hci.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-isoe-west-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.eu-isoe-west-1.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-iso-east-1.c2s.ic.gov',
-                    'signRegion' => 'us-iso-east-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-west-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-iso-west-1.c2s.ic.gov',
-                    'signRegion' => 'us-iso-west-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isob-east-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-isob-east-1.sc2s.sgov.gov',
-                    'signRegion' => 'us-isob-east-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-south-1-fips':
-                return [
-                    'endpoint' => 'https://kms-fips.us-isof-south-1.csp.hci.ic.gov',
-                    'signRegion' => 'us-isof-south-1',
-                    'signService' => 'kms',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://kms.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'kms',
-            'signVersions' => ['v4'],
-        ];
+        return 'kms';
     }
 }

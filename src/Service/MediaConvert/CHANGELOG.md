@@ -9,6 +9,19 @@
 - AWS api-change: Smart subtitling uses AWS Elemental Inference to generate captions from your content's audio, in embedded, burn-in, DVB-Sub, IMSC, SMI, SRT, teletext, TTML, or WebVTT outputs. Also fixes HEVC passthrough writing an incomplete codecs string to DASH and HLS manifests.
 - AWS api-change: This release adds support for the DTS-X and DTS audio codecs, AV1 encoding improvements including Fast decode, GOP size in seconds, and temporal adaptive quantization, and Dynamic Multiview for H.264 and H.265 outputs.
 - AWS api-change: This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Changed
+
+- Use the endpoint `subscribe.mediaconvert.cn-northwest-1.amazonaws.com.cn` in region `cn-northwest-1`.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
 
 ## 1.17.0
 

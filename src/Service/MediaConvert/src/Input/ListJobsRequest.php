@@ -9,11 +9,6 @@ use AsyncAws\Core\Stream\StreamFactory;
 use AsyncAws\MediaConvert\Enum\JobStatus;
 use AsyncAws\MediaConvert\Enum\Order;
 
-/**
- * You can send list jobs requests with an empty body. Optionally, you can filter the response by queue and/or job
- * status by specifying them in your request body. You can also optionally specify the maximum number, up to twenty, of
- * jobs to be returned.
- */
 final class ListJobsRequest extends Input
 {
     /**

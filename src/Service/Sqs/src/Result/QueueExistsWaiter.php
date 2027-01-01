@@ -11,7 +11,7 @@ use AsyncAws\Sqs\SqsClient;
 
 class QueueExistsWaiter extends Waiter
 {
-    protected const WAIT_TIMEOUT = 200.0;
+    protected const WAIT_TIMEOUT = 300.0;
     protected const WAIT_DELAY = 5.0;
 
     protected function extractState(Response $response, ?HttpException $exception): string

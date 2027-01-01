@@ -95,7 +95,7 @@ class ListUsersResponse extends Result implements \IteratorAggregate
         $page = $this;
         while (true) {
             $page->initialize();
-            if ($page->isTruncated) {
+            if (null !== $page->marker) {
                 $input->setMarker($page->marker);
 
                 $this->registerPrefetch($nextPage = $client->listUsers($input));

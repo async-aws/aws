@@ -5,7 +5,6 @@ namespace AsyncAws\TimestreamQuery;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRpcAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\TimestreamQuery\Exception\AccessDeniedException;
 use AsyncAws\TimestreamQuery\Exception\ConflictException;
@@ -210,17 +209,22 @@ class TimestreamQueryClient extends AbstractApi
         return new JsonRpcAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getFipsServiceCode(string $region): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
+        if (str_starts_with($region, 'us-gov-')) {
+            return 'query.timestream';
         }
 
-        return [
-            'endpoint' => "https://query.timestream.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'timestream',
-            'signVersions' => ['v4'],
-        ];
+        return parent::getFipsServiceCode($region);
+    }
+
+    protected function getServiceCode(): string
+    {
+        return 'query.timestream';
+    }
+
+    protected function getSignatureScopeName(): string
+    {
+        return 'timestream';
     }
 }

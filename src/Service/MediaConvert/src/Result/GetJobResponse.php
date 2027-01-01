@@ -667,9 +667,6 @@ use AsyncAws\MediaConvert\ValueObject\XavcHdIntraCbgProfileSettings;
 use AsyncAws\MediaConvert\ValueObject\XavcHdProfileSettings;
 use AsyncAws\MediaConvert\ValueObject\XavcSettings;
 
-/**
- * Successful get job requests will return an OK message and the job JSON.
- */
 class GetJobResponse extends Result
 {
     /**

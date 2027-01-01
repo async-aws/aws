@@ -6,10 +6,22 @@
 
 - AWS api-change: For the S3 operations AbortMultipartUpload, CreateMultipartUpload, ListParts, UploadPart, UploadPartCopy, the Object Version ID is returned as a response header, if the bucket has versioning enabled. For ListMultipartUploads, it will be returned in the response body.
 - AWS api-change: Added the `s3:MultipartUpload:*`, `s3:MultipartUpload:Aborted`, `s3:MultipartUpload:PartCopied` and `s3:MultipartUpload:PartUploaded` event types.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
 
 ### Changed
 
 - AWS enhancement: Documentation updates.
+- Drop support for the pseudo region `s3-external-1`, use the option `endpoint` instead.
+- The waiter `bucketExists` fails on 301 and 403 responses, instead of succeeding.
+- Change default timeout of waiters `bucketExists`, `bucketNotExists`, `objectExists` and `objectNotExists` from 100 to 300 seconds.
+
+### Fixed
+
+- Fix signature version in region `eusc-de-east-1`.
 
 ## 3.5.0
 

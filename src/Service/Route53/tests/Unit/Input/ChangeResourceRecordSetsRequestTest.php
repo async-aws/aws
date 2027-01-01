@@ -45,7 +45,7 @@ class ChangeResourceRecordSetsRequestTest extends TestCase
 
         // see example-1.json from SDK
         $expected = '
-POST /2013-04-01/hostedzone/Z1D633PEXAMPLE/rrset/ HTTP/1.0
+POST /2013-04-01/hostedzone/Z1D633PEXAMPLE/rrset HTTP/1.0
 Content-Type: application/xml
 
 <ChangeResourceRecordSetsRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">

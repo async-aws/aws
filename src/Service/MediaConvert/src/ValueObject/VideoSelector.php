@@ -36,12 +36,9 @@ final class VideoSelector
      * if that metadata is present but not accurate: Choose Force HDR 10. Specify correct values in the input HDR 10
      * metadata settings. For more information about HDR jobs, see https://docs.aws.amazon.com/console/mediaconvert/hdr.
      * When you specify an input color space, MediaConvert uses the following color space metadata, which includes color
-     * primaries, transfer characteristics, and matrix coefficients:
-     * * HDR 10: BT.2020, PQ, BT.2020 non-constant
-     * * HLG 2020: BT.2020, HLG, BT.2020 non-constant
-     * * P3DCI (Theater): DCIP3, SMPTE 428M, BT.709
-     * * P3D65 (SDR): Display P3, sRGB, BT.709
-     * * P3D65 (HDR): Display P3, PQ, BT.709.
+     * primaries, transfer characteristics, and matrix coefficients: * HDR 10: BT.2020, PQ, BT.2020 non-constant * HLG 2020:
+     * BT.2020, HLG, BT.2020 non-constant * P3DCI (Theater): DCIP3, SMPTE 428M, BT.709 * P3D65 (SDR): Display P3, sRGB,
+     * BT.709 * P3D65 (HDR): Display P3, PQ, BT.709.
      *
      * @var ColorSpace::*|null
      */

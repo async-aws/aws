@@ -6,6 +6,15 @@
 
 - AWS api-change: Added `eusc-de-east-1` region
 - AWS api-change: Adding Lambda MicroVM as a new compute Option in AWS CodeBuild
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
 
 ## 2.13.0
 

@@ -36,6 +36,7 @@ use AsyncAws\S3\Exception\InvalidWriteOffsetException;
 use AsyncAws\S3\Exception\NoSuchBucketException;
 use AsyncAws\S3\Exception\NoSuchKeyException;
 use AsyncAws\S3\Exception\NoSuchUploadException;
+use AsyncAws\S3\Exception\NotFoundException;
 use AsyncAws\S3\Exception\ObjectNotInActiveTierErrorException;
 use AsyncAws\S3\Exception\TooManyPartsException;
 use AsyncAws\S3\Input\AbortMultipartUploadRequest;
@@ -220,7 +221,7 @@ class S3Client extends AbstractApi
     {
         $input = HeadBucketRequest::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'HeadBucket', 'region' => $input->getRegion(), 'exceptionMapping' => [
-            'NoSuchBucket' => NoSuchBucketException::class,
+            'NotFound' => NotFoundException::class,
         ]]));
 
         return new BucketExistsWaiter($response, $this, $input);
@@ -239,7 +240,7 @@ class S3Client extends AbstractApi
     {
         $input = HeadBucketRequest::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'HeadBucket', 'region' => $input->getRegion(), 'exceptionMapping' => [
-            'NoSuchBucket' => NoSuchBucketException::class,
+            'NotFound' => NotFoundException::class,
         ]]));
 
         return new BucketNotExistsWaiter($response, $this, $input);
@@ -3171,8 +3172,7 @@ class S3Client extends AbstractApi
      *   - By the person's ID:
      *
      *     `<Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-     *     xsi:type="CanonicalUser"><ID><>ID<></ID><DisplayName><>GranteesEmail<></DisplayName>
-     *     </Grantee>`
+     *     xsi:type="CanonicalUser"><ID><>ID<></ID><DisplayName><>GranteesEmail<></DisplayName></Grantee>`
      *
      *     DisplayName is optional and ignored in the request.
      *   - By URI:
@@ -3789,164 +3789,33 @@ class S3Client extends AbstractApi
         }
 
         switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
+            case 'aws-global':
                 return [
-                    'endpoint' => "https://s3.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://s3.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 's3',
-                    'signVersions' => ['v4'],
-                ];
-            case 's3-external-1':
-                return [
-                    'endpoint' => 'https://s3-external-1.amazonaws.com',
+                    'endpoint' => 'https://s3.amazonaws.com',
                     'signRegion' => 'us-east-1',
                     'signService' => 's3',
                     'signVersions' => ['s3v4'],
                 ];
-            case 'fips-ca-central-1':
-                return [
-                    'endpoint' => 'https://s3-fips.ca-central-1.amazonaws.com',
-                    'signRegion' => 'ca-central-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-ca-west-1':
-                return [
-                    'endpoint' => 'https://s3-fips.ca-west-1.amazonaws.com',
-                    'signRegion' => 'ca-west-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-us-east-1':
+            case 'aws-global-fips':
+            case 'fips-aws-global':
                 return [
                     'endpoint' => 'https://s3-fips.us-east-1.amazonaws.com',
                     'signRegion' => 'us-east-1',
                     'signService' => 's3',
                     'signVersions' => ['s3v4'],
                 ];
-            case 'fips-us-east-2':
-                return [
-                    'endpoint' => 'https://s3-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-us-west-1':
-                return [
-                    'endpoint' => 'https://s3-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-us-west-2':
-                return [
-                    'endpoint' => 'https://s3-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-us-gov-east-1':
-                return [
-                    'endpoint' => 'https://s3-fips.us-gov-east-1.amazonaws.com',
-                    'signRegion' => 'us-gov-east-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-us-gov-west-1':
-                return [
-                    'endpoint' => 'https://s3-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'eu-isoe-west-1':
-                return [
-                    'endpoint' => 'https://s3.eu-isoe-west-1.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'us-iso-east-1':
-            case 'us-iso-west-1':
-                return [
-                    'endpoint' => "https://s3.$region.c2s.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'us-isob-east-1':
-            case 'us-isob-west-1':
-                return [
-                    'endpoint' => "https://s3.$region.sc2s.sgov.gov",
-                    'signRegion' => $region,
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => "https://s3.$region.csp.hci.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-us-iso-east-1':
-                return [
-                    'endpoint' => 'https://s3-fips.us-iso-east-1.c2s.ic.gov',
-                    'signRegion' => 'us-iso-east-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-us-iso-west-1':
-                return [
-                    'endpoint' => 'https://s3-fips.us-iso-west-1.c2s.ic.gov',
-                    'signRegion' => 'us-iso-west-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
-            case 'fips-us-isob-east-1':
-                return [
-                    'endpoint' => 'https://s3-fips.us-isob-east-1.sc2s.sgov.gov',
-                    'signRegion' => 'us-isob-east-1',
-                    'signService' => 's3',
-                    'signVersions' => ['s3v4'],
-                ];
         }
 
-        return [
-            'endpoint' => "https://s3.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 's3',
-            'signVersions' => ['s3v4'],
-        ];
+        return parent::getEndpointMetadata($region);
     }
 
     protected function getServiceCode(): string
     {
-        @trigger_error('Using the client with an old version of Core is deprecated. Run "composer update async-aws/core".', \E_USER_DEPRECATED);
-
-        return 's3';
-    }
-
-    protected function getSignatureScopeName(): string
-    {
-        @trigger_error('Using the client with an old version of Core is deprecated. Run "composer update async-aws/core".', \E_USER_DEPRECATED);
-
         return 's3';
     }
 
     protected function getSignatureVersion(): string
     {
-        @trigger_error('Using the client with an old version of Core is deprecated. Run "composer update async-aws/core".', \E_USER_DEPRECATED);
-
         return 's3v4';
     }
 

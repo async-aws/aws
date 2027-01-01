@@ -5,7 +5,6 @@ namespace AsyncAws\ImageBuilder;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\ImageBuilder\Enum\Ownership;
 use AsyncAws\ImageBuilder\Exception\CallRateLimitExceededException;
@@ -241,17 +240,17 @@ class ImageBuilderClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getFipsServiceCode(string $region): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
+        if (str_starts_with($region, 'us-gov-')) {
+            return 'imagebuilder';
         }
 
-        return [
-            'endpoint' => "https://imagebuilder.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'imagebuilder',
-            'signVersions' => ['v4'],
-        ];
+        return parent::getFipsServiceCode($region);
+    }
+
+    protected function getServiceCode(): string
+    {
+        return 'imagebuilder';
     }
 }

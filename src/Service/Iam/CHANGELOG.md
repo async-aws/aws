@@ -2,6 +2,16 @@
 
 ## NOT RELEASED
 
+### Changed
+
+- Drop support for the pseudo region `iam-govcloud`, use the option `endpoint` instead.
+- Drop support for the pseudo regions `iam-fips` and `iam-govcloud-fips`, use `aws-global-fips` and `aws-us-gov-global-fips` instead.
+- Use `Marker` instead of `IsTruncated` to find the last page of `ListUsers`.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
+
 ## 1.8.2
 
 ### Changed

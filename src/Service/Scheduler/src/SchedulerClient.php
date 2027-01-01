@@ -5,7 +5,6 @@ namespace AsyncAws\Scheduler;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Scheduler\Enum\ActionAfterCompletion;
 use AsyncAws\Scheduler\Enum\ScheduleState;
@@ -368,66 +367,8 @@ class SchedulerClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://scheduler.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'scheduler',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://scheduler.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'scheduler',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-isoe-west-1':
-                return [
-                    'endpoint' => 'https://scheduler.eu-isoe-west-1.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
-                    'signService' => 'scheduler',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1':
-            case 'us-iso-west-1':
-                return [
-                    'endpoint' => "https://scheduler.$region.c2s.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'scheduler',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isob-east-1':
-            case 'us-isob-west-1':
-                return [
-                    'endpoint' => "https://scheduler.$region.sc2s.sgov.gov",
-                    'signRegion' => $region,
-                    'signService' => 'scheduler',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => "https://scheduler.$region.csp.hci.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'scheduler',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://scheduler.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'scheduler',
-            'signVersions' => ['v4'],
-        ];
+        return 'scheduler';
     }
 }

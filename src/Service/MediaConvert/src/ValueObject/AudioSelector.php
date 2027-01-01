@@ -79,9 +79,8 @@ final class AudioSelector
     private $languageCode;
 
     /**
-     * Specify a time delta, in milliseconds, to offset the audio from the input video.
-     * To specify no offset: Keep the default value, 0.
-     * To specify an offset: Enter an integer from -2147483648 to 2147483647.
+     * Specify a time delta, in milliseconds, to offset the audio from the input video. To specify no offset: Keep the
+     * default value, 0. To specify an offset: Enter an integer from -2147483648 to 2147483647.
      *
      * @var int|null
      */

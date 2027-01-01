@@ -5,6 +5,15 @@
 ### Added
 
 - AWS api-change: Amazon Bedrock Runtime adds an optional `projectIdentifier` parameter to `InvokeModel`, allowing requests to specify a project by ID or ARN.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
 
 ## 1.3.0
 

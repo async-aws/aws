@@ -11,7 +11,7 @@ use AsyncAws\Kinesis\KinesisClient;
 
 class StreamNotExistsWaiter extends Waiter
 {
-    protected const WAIT_TIMEOUT = 180.0;
+    protected const WAIT_TIMEOUT = 300.0;
     protected const WAIT_DELAY = 10.0;
 
     protected function extractState(Response $response, ?HttpException $exception): string

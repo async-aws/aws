@@ -11,12 +11,13 @@ use AsyncAws\CodeGenerator\File\ComposerWriter;
 use AsyncAws\CodeGenerator\File\UnusedClassCleaner;
 use AsyncAws\CodeGenerator\Generator\ApiGenerator;
 use AsyncAws\CodeGenerator\Generator\Naming\ClassName;
+use AsyncAws\CodeGenerator\Smithy\EndpointResolver;
+use AsyncAws\CodeGenerator\Smithy\ModelConverter;
 use PhpCsFixer\Config;
 use PhpCsFixer\Console\ConfigurationResolver;
 use PhpCsFixer\Error\ErrorsManager;
 use PhpCsFixer\Runner\Runner;
 use PhpCsFixer\ToolInfo;
-use Swaggest\JsonDiff\JsonPatch;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -103,16 +104,15 @@ class GenerateCommand extends Command
 
         /** @var ConsoleOutputInterface $output */
         $manifest = $this->loadManifest();
-        $endpoints = $this->loadFile($manifest['endpoints'], 'endpoints');
         $serviceNames = $this->getServiceNames($input->getArgument('service'), $input->getOption('all'), $io, $manifest['services']);
         if (\is_int($serviceNames)) {
             return $serviceNames;
         }
 
         if (\count($serviceNames) > 1 && $input->getOption('all') && \extension_loaded('pcntl')) {
-            $manifest = $this->generateServicesParallel($io, $input, $output, $manifest, $endpoints, $serviceNames);
+            $manifest = $this->generateServicesParallel($io, $input, $output, $manifest, $serviceNames);
         } else {
-            $manifest = $this->generateServicesSequential($io, $input, $output, $manifest, $endpoints, $serviceNames);
+            $manifest = $this->generateServicesSequential($io, $input, $output, $manifest, $serviceNames);
         }
 
         if (\is_int($manifest)) {
@@ -128,7 +128,7 @@ class GenerateCommand extends Command
     /**
      * @return array|int
      */
-    private function generateServicesParallel(SymfonyStyle $io, InputInterface $input, ConsoleOutputInterface $output, array $manifest, array $endpoints, array $serviceNames)
+    private function generateServicesParallel(SymfonyStyle $io, InputInterface $input, ConsoleOutputInterface $output, array $manifest, array $serviceNames)
     {
         $progress = (new SymfonyStyle($input, $output->section()))->createProgressBar();
         $progress->setFormat(' [%bar%] %message%');
@@ -142,7 +142,7 @@ class GenerateCommand extends Command
                 throw new \RuntimeException('Failed to fork');
             }
             if (!$pid) {
-                $code = $this->generateService($io, $input, $manifest, $endpoints, $serviceName);
+                $code = $this->generateService($io, $input, $manifest, $serviceName);
                 if (\is_int($code)) {
                     exit($code);
                 }
@@ -173,7 +173,7 @@ class GenerateCommand extends Command
      *
      * @return array|int
      */
-    private function generateServicesSequential(SymfonyStyle $io, InputInterface $input, ConsoleOutputInterface $output, array $manifest, array $endpoints, array $serviceNames)
+    private function generateServicesSequential(SymfonyStyle $io, InputInterface $input, ConsoleOutputInterface $output, array $manifest, array $serviceNames)
     {
         if (\count($serviceNames) > 1) {
             $progress = (new SymfonyStyle($input, $output->section()))->createProgressBar();
@@ -183,7 +183,7 @@ class GenerateCommand extends Command
         }
 
         foreach ($serviceNames as $serviceName) {
-            $manifest = $this->generateService($io, $input, $manifest, $endpoints, $serviceName);
+            $manifest = $this->generateService($io, $input, $manifest, $serviceName);
             if (\is_int($manifest)) {
                 return $manifest;
             }
@@ -202,98 +202,24 @@ class GenerateCommand extends Command
         return $manifest;
     }
 
-    private function extractEndpointsForService(array $endpoints, string $prefix, string $signingServiceFallback, string $signingVersionFallback): array
-    {
-        $serviceEndpoints = [];
-        foreach ($endpoints['partitions'] as $partition) {
-            $suffix = $partition['dnsSuffix'];
-            $service = $partition['services'][$prefix] ?? [];
-            foreach ($service['endpoints'] ?? [] as $region => $config) {
-                $hostname = $config['hostname'] ?? $service['defaults']['hostname'] ?? $partition['defaults']['hostname'];
-                $protocols = $config['protocols'] ?? $service['defaults']['protocols'] ?? $partition['defaults']['protocols'] ?? [];
-                $signRegion = $config['credentialScope']['region'] ?? $service['defaults']['credentialScope']['region'] ?? $partition['defaults']['credentialScope']['region'] ?? $region;
-                $signService = $config['credentialScope']['service'] ?? $service['defaults']['credentialScope']['service'] ?? $partition['defaults']['credentialScope']['service'] ?? $signingServiceFallback;
-                $signVersions = array_unique($config['signatureVersions'] ?? $service['defaults']['signatureVersions'] ?? $partition['defaults']['signatureVersions'] ?? [$signingVersionFallback]);
-
-                if (empty($config)) {
-                    if (!isset($serviceEndpoints['_default'][$partition['partition']])) {
-                        $endpoint = strtr(\sprintf('http%s://%s', \in_array('https', $protocols) ? 's' : '', $hostname), [
-                            '{service}' => $prefix,
-                            '{region}' => '%region%',
-                            '{dnsSuffix}' => $suffix,
-                        ]);
-                        $serviceEndpoints['_default'][$partition['partition']] = [
-                            'endpoint' => $endpoint,
-                            'regions' => [$region],
-                            'signService' => $signService,
-                            'signVersions' => $signVersions,
-                        ];
-                    } else {
-                        $serviceEndpoints['_default'][$partition['partition']]['regions'][] = $region;
-                    }
-                } else {
-                    $endpoint = strtr(\sprintf('http%s://%s', \in_array('https', $protocols) ? 's' : '', $hostname), [
-                        '{service}' => $prefix,
-                        '{region}' => $region,
-                        '{dnsSuffix}' => $suffix,
-                    ]);
-
-                    $serviceEndpoints[$region] = [
-                        'endpoint' => $endpoint,
-                        'signRegion' => $signRegion,
-                        'signService' => $signService,
-                        'signVersions' => $signVersions,
-                    ];
-                }
-            }
-            if (isset($service['partitionEndpoint'])) {
-                if (!isset($serviceEndpoints[$service['partitionEndpoint']])) {
-                    throw new \RuntimeException('Missing global region config');
-                }
-                $serviceEndpoints['_global'][$partition['partition']] = $serviceEndpoints[$service['partitionEndpoint']];
-                unset($serviceEndpoints[$service['partitionEndpoint']]);
-                unset($serviceEndpoints['_global'][$partition['partition']]['region']);
-                $serviceEndpoints['_global'][$partition['partition']]['regions'] = [];
-                if (!($service['isRegionalized'] ?? true)) {
-                    foreach ($partition['regions'] as $region => $_) {
-                        if (isset($serviceEndpoints[$region])) {
-                            continue;
-                        }
-                        if (\in_array($region, $serviceEndpoints['_default'][$partition['partition']]['regions'] ?? [])) {
-                            continue;
-                        }
-                        $serviceEndpoints['_global'][$partition['partition']]['regions'][] = $region;
-                    }
-                }
-            }
-        }
-
-        if (empty($serviceEndpoints)) {
-            foreach ($endpoints['partitions'] as $partition) {
-                $serviceEndpoints['_default'][$partition['partition']] = [
-                    'endpoint' => "https://$prefix.%region%.amazonaws.com",
-                    'regions' => array_keys($partition['regions']),
-                    'signService' => $partition['defaults']['credentialScope']['service'] ?? $signingServiceFallback,
-                    'signVersions' => $partition['defaults']['signatureVersions'] ?? [$signingVersionFallback],
-                ];
-            }
-        }
-
-        return $serviceEndpoints;
-    }
-
     /**
      * @return array|int
      */
-    private function generateService(SymfonyStyle $io, InputInterface $input, array $manifest, array $endpoints, string $serviceName)
+    private function generateService(SymfonyStyle $io, InputInterface $input, array $manifest, string $serviceName)
     {
-        $definitionArray = $this->loadFile($manifest['services'][$serviceName]['source'], "$serviceName-source", $manifest['services'][$serviceName]['patches']['source'] ?? []);
-        $endpoints = $this->extractEndpointsForService($endpoints, $definitionArray['metadata']['endpointPrefix'], $definitionArray['metadata']['signingName'] ?? $definitionArray['metadata']['endpointPrefix'], $definitionArray['metadata']['signatureVersion']);
+        [
+            'source' => $definitionArray,
+            'documentation' => $documentationArray,
+            'pagination' => $paginationArray,
+            'waiter' => $waiterArray,
+            'example' => $exampleArray,
+            'endpoint-rules' => $endpointRules,
+        ] = (new ModelConverter())->convert(
+            $this->loadFile($manifest['services'][$serviceName]['model'], "$serviceName-model"),
+            $manifest['services'][$serviceName]['patches'] ?? []
+        );
+        $endpoints = (new EndpointResolver())->resolve($endpointRules, $definitionArray['metadata']);
 
-        $documentationArray = $this->loadFile($manifest['services'][$serviceName]['documentation'], "$serviceName-documentation", $manifest['services'][$serviceName]['patches']['documentation'] ?? []);
-        $paginationArray = $this->loadFile($manifest['services'][$serviceName]['pagination'], "$serviceName-pagination", $manifest['services'][$serviceName]['patches']['pagination'] ?? []);
-        $waiterArray = isset($manifest['services'][$serviceName]['waiter']) ? $this->loadFile($manifest['services'][$serviceName]['waiter'], "$serviceName-waiter", $manifest['services'][$serviceName]['patches']['waiter'] ?? []) : ['waiters' => []];
-        $exampleArray = isset($manifest['services'][$serviceName]['example']) ? $this->loadFile($manifest['services'][$serviceName]['example'], "$serviceName-example", $manifest['services'][$serviceName]['patches']['example'] ?? []) : ['examples' => []];
         $customErrorFactory = $manifest['services'][$serviceName]['error-factory'] ?? null;
 
         $operationNames = $this->getOperationNames($input->getArgument('operation'), $input->getOption('all'), $io, $definitionArray, $waiterArray, $manifest['services'][$serviceName]);
@@ -487,7 +413,7 @@ class GenerateCommand extends Command
         }
     }
 
-    private function loadFile(string $path, string $cacheKey, array $patch = []): array
+    private function loadFile(string $path, string $cacheKey): array
     {
         $path = strtr($path, $this->loadManifest()['variables'] ?? []);
 
@@ -495,22 +421,14 @@ class GenerateCommand extends Command
         $needsCaching = false !== strpos($path, '://');
 
         $data = $needsCaching ? $this->cache->get(__CLASS__ . ':' . $cacheKey) : null;
-        if (null === $data || $path !== ($data['path'] ?? null) || $patch !== ($data['patch'] ?? [])) {
-            if (empty($patch)) {
-                $content = json_decode(file_get_contents($path), true);
-            } else {
-                // use a non associative object to apply patch
-                $content = json_decode(file_get_contents($path), false);
-                $jsonPatch = JsonPatch::import($patch);
-                $jsonPatch->apply($content);
-                // convert to associative array
-                $content = json_decode(json_encode($content), true);
+        if (null === $data || $path !== ($data['path'] ?? null)) {
+            $content = json_decode((string) @file_get_contents($path), true);
+            if (!\is_array($content)) {
+                throw new \RuntimeException(\sprintf('Unable to load "%s": the file is missing, or is not valid JSON.', $path));
             }
-
             $data = [
                 'path' => $path,
                 'content' => $content,
-                'patch' => $patch,
             ];
 
             if ($needsCaching) {

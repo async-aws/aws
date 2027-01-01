@@ -5,7 +5,6 @@ namespace AsyncAws\SsoOidc;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\SsoOidc\Exception\AccessDeniedException;
 use AsyncAws\SsoOidc\Exception\AuthorizationPendingException;
@@ -162,35 +161,22 @@ class SsoOidcClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getFipsServiceCode(string $region): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
+        if (str_starts_with($region, 'us-gov-')) {
+            return 'oidc';
         }
 
-        switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://oidc.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'sso-oauth',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://oidc.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'sso-oauth',
-                    'signVersions' => ['v4'],
-                ];
-        }
+        return parent::getFipsServiceCode($region);
+    }
 
-        return [
-            'endpoint' => "https://oidc.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'sso-oauth',
-            'signVersions' => ['v4'],
-        ];
+    protected function getServiceCode(): string
+    {
+        return 'oidc';
+    }
+
+    protected function getSignatureScopeName(): string
+    {
+        return 'sso-oauth';
     }
 }

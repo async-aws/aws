@@ -10,8 +10,8 @@ use AsyncAws\Core\Exception\InvalidArgument;
 final class InvalidationBatch
 {
     /**
-     * A complex type that contains information about the objects that you want to invalidate. For more information, see
-     * Specifying the Objects to Invalidate [^1] in the *Amazon CloudFront Developer Guide*.
+     * A complex type that contains information about the objects that you want to invalidate using paths and tags. For more
+     * information, see Specifying the Objects to Invalidate [^1] in the *Amazon CloudFront Developer Guide*.
      *
      * [^1]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects
      *

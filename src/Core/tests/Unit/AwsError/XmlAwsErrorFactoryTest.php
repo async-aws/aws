@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace AsyncAws\Core\Tests\Unit\AwsError;
 
 use AsyncAws\Core\AwsError\XmlAwsErrorFactory;
+use AsyncAws\Core\Exception\UnparsableResponse;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 class XmlAwsErrorFactoryTest extends TestCase
 {
@@ -47,5 +50,21 @@ XML;
         self::assertSame('Sender', $awsError->getType());
         self::assertSame('ValidationError', $awsError->getCode());
         self::assertSame('Stack [foo-dev] does not exist', $awsError->getMessage());
+    }
+
+    public function testNotFoundWithoutBody()
+    {
+        $client = new MockHttpClient(new MockResponse('', ['http_code' => 404]));
+        $awsError = (new XmlAwsErrorFactory())->createFromResponse($client->request('HEAD', 'http://localhost'));
+
+        self::assertSame('NotFound', $awsError->getCode());
+    }
+
+    public function testOtherStatusWithoutBody()
+    {
+        $client = new MockHttpClient(new MockResponse('', ['http_code' => 403]));
+
+        $this->expectException(UnparsableResponse::class);
+        (new XmlAwsErrorFactory())->createFromResponse($client->request('HEAD', 'http://localhost'));
     }
 }

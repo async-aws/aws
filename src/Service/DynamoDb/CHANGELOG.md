@@ -5,6 +5,16 @@
 ### Added
 
 - AWS api-change: Adds support for disassociating a replica from an Amazon DynamoDB multi-Region eventual consistency global table, so you can keep it as a single-Region table with its existing data. Also adds disassociation protection, on by default, to help prevent accidental disassociation.
+- Added exception `InvalidEndpointException`.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Changed
+
+- Change default timeout of waiters `tableExists` and `tableNotExists` from 500 to 300 seconds.
 
 ## 3.12.0
 

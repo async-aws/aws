@@ -45,7 +45,6 @@ use AsyncAws\AppSync\ValueObject\SyncConfig;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 
 class AppSyncClient extends AbstractApi
@@ -388,28 +387,8 @@ class AppSyncClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://appsync.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'appsync',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://appsync.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'appsync',
-            'signVersions' => ['v4'],
-        ];
+        return 'appsync';
     }
 }

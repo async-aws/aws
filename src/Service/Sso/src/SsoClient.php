@@ -5,7 +5,6 @@ namespace AsyncAws\Sso;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Sso\Exception\InvalidRequestException;
 use AsyncAws\Sso\Exception\ResourceNotFoundException;
@@ -123,35 +122,22 @@ class SsoClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getFipsServiceCode(string $region): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
+        if (str_starts_with($region, 'us-gov-')) {
+            return 'portal.sso';
         }
 
-        switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://portal.sso.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'awsssoportal',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://portal.sso.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'awsssoportal',
-                    'signVersions' => ['v4'],
-                ];
-        }
+        return parent::getFipsServiceCode($region);
+    }
 
-        return [
-            'endpoint' => "https://portal.sso.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'awsssoportal',
-            'signVersions' => ['v4'],
-        ];
+    protected function getServiceCode(): string
+    {
+        return 'portal.sso';
+    }
+
+    protected function getSignatureScopeName(): string
+    {
+        return 'awsssoportal';
     }
 }

@@ -2,6 +2,22 @@
 
 ## NOT RELEASED
 
+### Added
+
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Changed
+
+- Drop support for the pseudo region `rekognition-fips.*`, use `*-fips` instead.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
+
 ## 1.9.0
 
 ### Added

@@ -8,10 +8,19 @@
 - AWS api-change: Adds an optional AttributesToGet parameter to ListDatabases and ListTableMetadata to return only requested database or table names (and table types) from the AWS Glue Data Catalog, reducing response time for large catalogs.
 - AWS api-change: Added the `EngineVersion` parameter to `StartQueryExecution` to override the workgroup engine version for a single query.
 - AWS api-change: Added DuckDB compatibility information to `QueryExecution` (`CompatibilityResult`, `CompatibilityContext`, `EngineConfiguration`) and to `NamedQuery` (`CompatibilityResult`), and `DpuConsumedInMillis` to `QueryExecutionStatistics`.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
 
 ### Changed
 
 - AWS api-change: Athena now uses the REST-JSON protocol instead of JSON-RPC. This requires `async-aws/core` 1.28 or later.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
 
 ## 3.5.2
 

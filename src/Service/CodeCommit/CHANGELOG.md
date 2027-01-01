@@ -5,10 +5,20 @@
 ### Added
 
 - AWS api-change: Added `eusc-de-east-1` region
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
 
 ### Changed
 
 - AWS enhancement: Documentation updates.
+- Drop support for the pseudo region `fips`, use `fips-us-gov-west-1` instead.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
 
 ## 1.3.2
 

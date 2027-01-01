@@ -5,7 +5,6 @@ namespace AsyncAws\IotData;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\IotData\Exception\ConflictException;
 use AsyncAws\IotData\Exception\InternalFailureException;
@@ -124,81 +123,35 @@ class IotDataClient extends AbstractApi
 
     protected function getEndpointMetadata(?string $region): array
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
         switch ($region) {
             case 'cn-north-1':
                 return [
-                    'endpoint' => 'https://data.ats.iot.cn-north-1.amazonaws.com.cn',
-                    'signRegion' => 'cn-north-1',
-                    'signService' => 'iotdata',
-                    'signVersions' => ['v4'],
-                ];
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => 'https://data-ats.iot.cn-northwest-1.amazonaws.com.cn',
-                    'signRegion' => 'cn-northwest-1',
-                    'signService' => 'iotdata',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-ca-central-1':
-                return [
-                    'endpoint' => 'https://data.iot-fips.ca-central-1.amazonaws.com',
-                    'signRegion' => 'fips-ca-central-1',
-                    'signService' => 'iotdata',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-1':
-                return [
-                    'endpoint' => 'https://data.iot-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'fips-us-east-1',
-                    'signService' => 'iotdata',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-2':
-                return [
-                    'endpoint' => 'https://data.iot-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'fips-us-east-2',
-                    'signService' => 'iotdata',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-1':
-                return [
-                    'endpoint' => 'https://data.iot-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'fips-us-west-1',
-                    'signService' => 'iotdata',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-2':
-                return [
-                    'endpoint' => 'https://data.iot-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'fips-us-west-2',
-                    'signService' => 'iotdata',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-east-1':
-                return [
-                    'endpoint' => 'https://data.iot-fips.us-gov-east-1.amazonaws.com',
-                    'signRegion' => 'fips-us-gov-east-1',
-                    'signService' => 'iotdata',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-west-1':
-                return [
-                    'endpoint' => 'https://data.iot-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'fips-us-gov-west-1',
+                    'endpoint' => "https://data.ats.iot.$region.amazonaws.com.cn",
+                    'signRegion' => $region,
                     'signService' => 'iotdata',
                     'signVersions' => ['v4'],
                 ];
         }
 
-        return [
-            'endpoint' => "https://data-ats.iot.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'iotdata',
-            'signVersions' => ['v4'],
-        ];
+        return parent::getEndpointMetadata($region);
+    }
+
+    protected function getFipsServiceCode(string $region): string
+    {
+        if ('ca-central-1' === $region || 'us-east-1' === $region || 'us-east-2' === $region || 'us-gov-east-1' === $region || 'us-gov-west-1' === $region || 'us-west-1' === $region || 'us-west-2' === $region) {
+            return 'data.iot-fips';
+        }
+
+        return parent::getFipsServiceCode($region);
+    }
+
+    protected function getServiceCode(): string
+    {
+        return 'data-ats.iot';
+    }
+
+    protected function getSignatureScopeName(): string
+    {
+        return 'iotdata';
     }
 }

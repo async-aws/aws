@@ -6,6 +6,16 @@
 
 - AWS api-change: Amazon Kinesis Data Streams now supports service managed record distribution for on demand streams. Set the record distribution strategy to AUTO to evenly distribute records across shards. Configure it at stream creation with CreateStream or update anytime with UpdateStreamRecordDistributionStrategy
 - AWS api-change: Adds `queueCount` property to Streams.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Changed
+
+- Use `NextToken` instead of `HasMoreStreams` to find the last page of `ListStreams`.
+- Change default timeout of waiters `streamExists` and `streamNotExists` from 180 to 300 seconds.
 
 ## 3.6.0
 

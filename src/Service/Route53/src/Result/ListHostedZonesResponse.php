@@ -62,9 +62,6 @@ class ListHostedZonesResponse extends Result implements \IteratorAggregate
     private $nextMarker;
 
     /**
-     * The value that you specified for the `maxitems` parameter in the call to `ListHostedZones` that produced the current
-     * response.
-     *
      * @var string
      */
     private $maxItems;
@@ -94,7 +91,7 @@ class ListHostedZonesResponse extends Result implements \IteratorAggregate
         $page = $this;
         while (true) {
             $page->initialize();
-            if ($page->isTruncated) {
+            if (null !== $page->nextMarker) {
                 $input->setMarker($page->nextMarker);
 
                 $this->registerPrefetch($nextPage = $client->listHostedZones($input));

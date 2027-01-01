@@ -59,11 +59,10 @@ final class UploadPartCopyRequest extends Input
      *   `awsexamplebucket`, use `awsexamplebucket/reports/january.pdf`. The value must be URL-encoded.
      * - For objects accessed through access points, specify the Amazon Resource Name (ARN) of the object as accessed
      *   through the access point, in the format
-     *   `arn:aws:s3:<Region>:<account-id>:accesspoint/<access-point-name>/object/<key>`. For
-     *   example, to copy the object `reports/january.pdf` through access point `my-access-point` owned by account
-     *   `123456789012` in Region `us-west-2`, use the URL encoding of
-     *   `arn:aws:s3:us-west-2:123456789012:accesspoint/my-access-point/object/reports/january.pdf`. The value must be URL
-     *   encoded.
+     *   `arn:aws:s3:<Region>:<account-id>:accesspoint/<access-point-name>/object/<key>`. For example, to copy the object
+     *   `reports/january.pdf` through access point `my-access-point` owned by account `123456789012` in Region `us-west-2`,
+     *   use the URL encoding of `arn:aws:s3:us-west-2:123456789012:accesspoint/my-access-point/object/reports/january.pdf`.
+     *   The value must be URL encoded.
      *
      *   > - Amazon S3 supports copy operations using Access points only when the source and destination buckets are in the
      *   >   same Amazon Web Services Region.
@@ -71,11 +70,10 @@ final class UploadPartCopyRequest extends Input
      *   >
      *
      *   Alternatively, for objects accessed through Amazon S3 on Outposts, specify the ARN of the object as accessed in the
-     *   format `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/object/<key>`. For
-     *   example, to copy the object `reports/january.pdf` through outpost `my-outpost` owned by account `123456789012` in
-     *   Region `us-west-2`, use the URL encoding of
-     *   `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/object/reports/january.pdf`. The value must be
-     *   URL-encoded.
+     *   format `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/object/<key>`. For example, to copy the
+     *   object `reports/january.pdf` through outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`,
+     *   use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/object/reports/january.pdf`.
+     *   The value must be URL-encoded.
      *
      * If your bucket has versioning enabled, you could have multiple versions of the same object. By default,
      * `x-amz-copy-source` identifies the current version of the source object to copy. To copy a specific version of the

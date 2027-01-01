@@ -64,11 +64,11 @@ class PutEmailIdentityDkimSigningAttributesResponse extends Result
      * When configuring DKIM for your domain, create CNAME records in your DNS that point to the selectors in this hosted
      * zone. For example:
      *
-     * ` selector1._domainkey.yourdomain.com CNAME selector1.<SigningHostedZone> `
+     * ` selector1._domainkey.yourdomain.com CNAME selector1.<SigningHostedZone>`
      *
-     * ` selector2._domainkey.yourdomain.com CNAME selector2.<SigningHostedZone> `
+     * ` selector2._domainkey.yourdomain.com CNAME selector2.<SigningHostedZone>`
      *
-     * ` selector3._domainkey.yourdomain.com CNAME selector3.<SigningHostedZone> `
+     * ` selector3._domainkey.yourdomain.com CNAME selector3.<SigningHostedZone>`
      *
      * @var string|null
      */

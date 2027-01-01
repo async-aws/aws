@@ -24,8 +24,8 @@ final class VideoOverlayInput
     private $audioSelectors;
 
     /**
-     * Specify the input file S3, HTTP, or HTTPS URL for your video overlay.
-     * To specify one or more Transitions for your base input video instead: Leave blank.
+     * Specify the input file S3, HTTP, or HTTPS URL for your video overlay. To specify one or more Transitions for your
+     * base input video instead: Leave blank.
      *
      * @var string|null
      */

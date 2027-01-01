@@ -84,7 +84,7 @@ final class CreateInvalidationRequest extends Input
             throw new InvalidArgument(\sprintf('Missing parameter "DistributionId" for "%s". The value cannot be null.', __CLASS__));
         }
         $uri['DistributionId'] = $v;
-        $uriString = '/2019-03-26/distribution/' . rawurlencode($uri['DistributionId']) . '/invalidation';
+        $uriString = '/2020-05-31/distribution/' . rawurlencode($uri['DistributionId']) . '/invalidation';
 
         // Prepare Body
 
@@ -118,7 +118,7 @@ final class CreateInvalidationRequest extends Input
         }
 
         $node->appendChild($child = $document->createElement('InvalidationBatch'));
-        $child->setAttribute('xmlns', 'http://cloudfront.amazonaws.com/doc/2019-03-26/');
+        $child->setAttribute('xmlns', 'http://cloudfront.amazonaws.com/doc/2020-05-31/');
         $v->requestBody($child, $document);
     }
 }

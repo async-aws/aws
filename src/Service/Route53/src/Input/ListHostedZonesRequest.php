@@ -28,10 +28,6 @@ final class ListHostedZonesRequest extends Input
     private $marker;
 
     /**
-     * (Optional) The maximum number of hosted zones that you want Amazon Route 53 to return. If you have more than
-     * `maxitems` hosted zones, the value of `IsTruncated` in the response is `true`, and the value of `NextMarker` is the
-     * hosted zone ID of the first hosted zone that Route 53 will return if you submit another request.
-     *
      * @var string|null
      */
     private $maxItems;

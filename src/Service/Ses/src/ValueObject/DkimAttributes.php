@@ -69,11 +69,11 @@ final class DkimAttributes
      * When configuring DKIM for your domain, create CNAME records in your DNS that point to the selectors in this hosted
      * zone. For example:
      *
-     * ` selector1._domainkey.yourdomain.com CNAME selector1.<SigningHostedZone> `
+     * ` selector1._domainkey.yourdomain.com CNAME selector1.<SigningHostedZone>`
      *
-     * ` selector2._domainkey.yourdomain.com CNAME selector2.<SigningHostedZone> `
+     * ` selector2._domainkey.yourdomain.com CNAME selector2.<SigningHostedZone>`
      *
-     * ` selector3._domainkey.yourdomain.com CNAME selector3.<SigningHostedZone> `
+     * ` selector3._domainkey.yourdomain.com CNAME selector3.<SigningHostedZone>`
      *
      * @var string|null
      */
@@ -84,11 +84,11 @@ final class DkimAttributes
      *
      * - `AWS_SES` – Indicates that DKIM was configured for the identity by using Easy DKIM [^1].
      * - `EXTERNAL` – Indicates that DKIM was configured for the identity by using Bring Your Own DKIM (BYODKIM).
-     * - `AWS_SES_<REGION>` – Indicates that DKIM was configured for the identity by replicating the signing
-     *   attributes of a parent identity in another Amazon Web Services Region, using Deterministic Easy-DKIM (DEED) [^2].
-     *   `<REGION>` is the Amazon Web Services Region of the parent identity, in uppercase with each hyphen replaced
-     *   by an underscore. Amazon SES uses this format for every Amazon Web Services Region in which it supports DEED. For
-     *   example, a parent identity in `us-east-1` is reported as `AWS_SES_US_EAST_1`.
+     * - `AWS_SES_<REGION>` – Indicates that DKIM was configured for the identity by replicating the signing attributes of
+     *   a parent identity in another Amazon Web Services Region, using Deterministic Easy-DKIM (DEED) [^2]. `<REGION>` is
+     *   the Amazon Web Services Region of the parent identity, in uppercase with each hyphen replaced by an underscore.
+     *   Amazon SES uses this format for every Amazon Web Services Region in which it supports DEED. For example, a parent
+     *   identity in `us-east-1` is reported as `AWS_SES_US_EAST_1`.
      *
      * [^1]: https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html
      * [^2]: https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-deed.html

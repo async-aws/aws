@@ -2,6 +2,14 @@
 
 ## NOT RELEASED
 
+### Added
+
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
 ## 1.5.1
 
 ### Changed

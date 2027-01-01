@@ -5,6 +5,15 @@
 ### Added
 
 - AWS api-change: This release adds Smithy RPC v2 CBOR as an additional protocol alongside the existing AWS JSON 1.1. The SDK will prioritize its most performant protocol.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Changed
+
+- Stop throwing `UnsupportedRegion` for unknown regions.
 
 ## 1.3.1
 

@@ -1,0 +1,27 @@
+#!/usr/bin/env php
+<?php
+
+/*
+ * Fails when AWS opens a region in an unknown partition.
+ */
+
+use AsyncAws\CodeGenerator\Smithy\Partitions;
+
+require __DIR__ . '/../../../vendor/autoload.php';
+
+$ranges = json_decode((string) file_get_contents('https://ip-ranges.amazonaws.com/ip-ranges.json'), true);
+if (empty($ranges['prefixes'])) {
+    echo "Unable to find the list of AWS regions.\n";
+    exit(1);
+}
+
+$regions = array_values(array_diff(array_unique(array_column($ranges['prefixes'], 'region')), ['GLOBAL']));
+
+try {
+    Partitions::assertKnown($regions);
+} catch (\RuntimeException $e) {
+    echo $e->getMessage() . "\n";
+    exit(1);
+}
+
+echo count($regions) . " regions checked.\n";

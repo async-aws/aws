@@ -5,7 +5,6 @@ namespace AsyncAws\DynamoDb;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRpcAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\DynamoDb\Enum\BillingMode;
 use AsyncAws\DynamoDb\Enum\ConditionalOperator;
@@ -21,6 +20,7 @@ use AsyncAws\DynamoDb\Exception\ConditionalCheckFailedException;
 use AsyncAws\DynamoDb\Exception\DuplicateItemException;
 use AsyncAws\DynamoDb\Exception\IdempotentParameterMismatchException;
 use AsyncAws\DynamoDb\Exception\InternalServerErrorException;
+use AsyncAws\DynamoDb\Exception\InvalidEndpointException;
 use AsyncAws\DynamoDb\Exception\ItemCollectionSizeLimitExceededException;
 use AsyncAws\DynamoDb\Exception\LimitExceededException;
 use AsyncAws\DynamoDb\Exception\ProvisionedThroughputExceededException;
@@ -151,6 +151,7 @@ class DynamoDbClient extends AbstractApi
      * }|BatchGetItemInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ProvisionedThroughputExceededException
      * @throws RequestLimitExceededException
      * @throws ResourceNotFoundException
@@ -161,6 +162,7 @@ class DynamoDbClient extends AbstractApi
         $input = BatchGetItemInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'BatchGetItem', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'RequestLimitExceeded' => RequestLimitExceededException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
@@ -245,6 +247,7 @@ class DynamoDbClient extends AbstractApi
      * }|BatchWriteItemInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ItemCollectionSizeLimitExceededException
      * @throws ProvisionedThroughputExceededException
      * @throws ReplicatedWriteConflictException
@@ -257,6 +260,7 @@ class DynamoDbClient extends AbstractApi
         $input = BatchWriteItemInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'BatchWriteItem', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ItemCollectionSizeLimitExceededException' => ItemCollectionSizeLimitExceededException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'ReplicatedWriteConflictException' => ReplicatedWriteConflictException::class,
@@ -309,6 +313,7 @@ class DynamoDbClient extends AbstractApi
      * }|CreateTableInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws LimitExceededException
      * @throws ResourceInUseException
      */
@@ -317,6 +322,7 @@ class DynamoDbClient extends AbstractApi
         $input = CreateTableInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'CreateTable', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'LimitExceededException' => LimitExceededException::class,
             'ResourceInUseException' => ResourceInUseException::class,
         ], 'usesEndpointDiscovery' => true]));
@@ -357,6 +363,7 @@ class DynamoDbClient extends AbstractApi
      *
      * @throws ConditionalCheckFailedException
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ItemCollectionSizeLimitExceededException
      * @throws ProvisionedThroughputExceededException
      * @throws ReplicatedWriteConflictException
@@ -371,6 +378,7 @@ class DynamoDbClient extends AbstractApi
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'DeleteItem', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'ConditionalCheckFailedException' => ConditionalCheckFailedException::class,
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ItemCollectionSizeLimitExceededException' => ItemCollectionSizeLimitExceededException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'ReplicatedWriteConflictException' => ReplicatedWriteConflictException::class,
@@ -411,6 +419,7 @@ class DynamoDbClient extends AbstractApi
      * }|DeleteTableInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws LimitExceededException
      * @throws ResourceInUseException
      * @throws ResourceNotFoundException
@@ -420,6 +429,7 @@ class DynamoDbClient extends AbstractApi
         $input = DeleteTableInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'DeleteTable', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'LimitExceededException' => LimitExceededException::class,
             'ResourceInUseException' => ResourceInUseException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
@@ -467,6 +477,7 @@ class DynamoDbClient extends AbstractApi
      * }|DescribeTableInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ResourceNotFoundException
      */
     public function describeTable($input): DescribeTableOutput
@@ -474,6 +485,7 @@ class DynamoDbClient extends AbstractApi
         $input = DescribeTableInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'DescribeTable', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
         ], 'usesEndpointDiscovery' => true]));
 
@@ -558,6 +570,7 @@ class DynamoDbClient extends AbstractApi
      * }|GetItemInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ProvisionedThroughputExceededException
      * @throws RequestLimitExceededException
      * @throws ResourceNotFoundException
@@ -568,6 +581,7 @@ class DynamoDbClient extends AbstractApi
         $input = GetItemInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'GetItem', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'RequestLimitExceeded' => RequestLimitExceededException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
@@ -591,12 +605,14 @@ class DynamoDbClient extends AbstractApi
      * }|ListTablesInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      */
     public function listTables($input = []): ListTablesOutput
     {
         $input = ListTablesInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'ListTables', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
         ], 'usesEndpointDiscovery' => true]));
 
         return new ListTablesOutput($response, $this, $input);
@@ -649,6 +665,7 @@ class DynamoDbClient extends AbstractApi
      *
      * @throws ConditionalCheckFailedException
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ItemCollectionSizeLimitExceededException
      * @throws ProvisionedThroughputExceededException
      * @throws ReplicatedWriteConflictException
@@ -663,6 +680,7 @@ class DynamoDbClient extends AbstractApi
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'PutItem', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'ConditionalCheckFailedException' => ConditionalCheckFailedException::class,
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ItemCollectionSizeLimitExceededException' => ItemCollectionSizeLimitExceededException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'ReplicatedWriteConflictException' => ReplicatedWriteConflictException::class,
@@ -742,6 +760,7 @@ class DynamoDbClient extends AbstractApi
      * }|QueryInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ProvisionedThroughputExceededException
      * @throws RequestLimitExceededException
      * @throws ResourceNotFoundException
@@ -752,6 +771,7 @@ class DynamoDbClient extends AbstractApi
         $input = QueryInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'Query', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'RequestLimitExceeded' => RequestLimitExceededException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
@@ -821,6 +841,7 @@ class DynamoDbClient extends AbstractApi
      * }|ScanInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ProvisionedThroughputExceededException
      * @throws RequestLimitExceededException
      * @throws ResourceNotFoundException
@@ -831,6 +852,7 @@ class DynamoDbClient extends AbstractApi
         $input = ScanInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'Scan', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'RequestLimitExceeded' => RequestLimitExceededException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
@@ -853,6 +875,7 @@ class DynamoDbClient extends AbstractApi
         $input = DescribeTableInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'DescribeTable', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
         ]]));
 
@@ -872,6 +895,7 @@ class DynamoDbClient extends AbstractApi
         $input = DescribeTableInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'DescribeTable', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
         ]]));
 
@@ -927,6 +951,7 @@ class DynamoDbClient extends AbstractApi
      *
      * @throws IdempotentParameterMismatchException
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ProvisionedThroughputExceededException
      * @throws RequestLimitExceededException
      * @throws ResourceNotFoundException
@@ -940,6 +965,7 @@ class DynamoDbClient extends AbstractApi
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'TransactWriteItems', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'IdempotentParameterMismatchException' => IdempotentParameterMismatchException::class,
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'RequestLimitExceeded' => RequestLimitExceededException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
@@ -982,6 +1008,7 @@ class DynamoDbClient extends AbstractApi
      *
      * @throws ConditionalCheckFailedException
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws ItemCollectionSizeLimitExceededException
      * @throws ProvisionedThroughputExceededException
      * @throws ReplicatedWriteConflictException
@@ -996,6 +1023,7 @@ class DynamoDbClient extends AbstractApi
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'UpdateItem', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'ConditionalCheckFailedException' => ConditionalCheckFailedException::class,
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'ItemCollectionSizeLimitExceededException' => ItemCollectionSizeLimitExceededException::class,
             'ProvisionedThroughputExceededException' => ProvisionedThroughputExceededException::class,
             'ReplicatedWriteConflictException' => ReplicatedWriteConflictException::class,
@@ -1065,6 +1093,7 @@ class DynamoDbClient extends AbstractApi
      * }|UpdateTableInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws LimitExceededException
      * @throws ResourceInUseException
      * @throws ResourceNotFoundException
@@ -1074,6 +1103,7 @@ class DynamoDbClient extends AbstractApi
         $input = UpdateTableInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'UpdateTable', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'LimitExceededException' => LimitExceededException::class,
             'ResourceInUseException' => ResourceInUseException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
@@ -1117,6 +1147,7 @@ class DynamoDbClient extends AbstractApi
      * }|UpdateTimeToLiveInput $input
      *
      * @throws InternalServerErrorException
+     * @throws InvalidEndpointException
      * @throws LimitExceededException
      * @throws ResourceInUseException
      * @throws ResourceNotFoundException
@@ -1126,6 +1157,7 @@ class DynamoDbClient extends AbstractApi
         $input = UpdateTimeToLiveInput::create($input);
         $response = $this->getResponse($input->request(), new RequestContext(['operation' => 'UpdateTimeToLive', 'region' => $input->getRegion(), 'exceptionMapping' => [
             'InternalServerError' => InternalServerErrorException::class,
+            'InvalidEndpointException' => InvalidEndpointException::class,
             'LimitExceededException' => LimitExceededException::class,
             'ResourceInUseException' => ResourceInUseException::class,
             'ResourceNotFoundException' => ResourceNotFoundException::class,
@@ -1146,26 +1178,7 @@ class DynamoDbClient extends AbstractApi
 
     protected function getEndpointMetadata(?string $region): array
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
         switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://dynamodb.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://dynamodb.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
             case 'local':
                 return [
                     'endpoint' => 'http://localhost:8000',
@@ -1173,100 +1186,22 @@ class DynamoDbClient extends AbstractApi
                     'signService' => 'dynamodb',
                     'signVersions' => ['v4'],
                 ];
-            case 'ca-central-1-fips':
-                return [
-                    'endpoint' => 'https://dynamodb-fips.ca-central-1.amazonaws.com',
-                    'signRegion' => 'ca-central-1',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ca-west-1-fips':
-                return [
-                    'endpoint' => 'https://dynamodb-fips.ca-west-1.amazonaws.com',
-                    'signRegion' => 'ca-west-1',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-east-1-fips':
-                return [
-                    'endpoint' => 'https://dynamodb-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-east-2-fips':
-                return [
-                    'endpoint' => 'https://dynamodb-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-west-1-fips':
-                return [
-                    'endpoint' => 'https://dynamodb-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-west-2-fips':
-                return [
-                    'endpoint' => 'https://dynamodb-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-gov-east-1-fips':
-                return [
-                    'endpoint' => 'https://dynamodb-fips.us-gov-east-1.amazonaws.com',
-                    'signRegion' => 'us-gov-east-1',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-gov-west-1-fips':
-                return [
-                    'endpoint' => 'https://dynamodb-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-isoe-west-1':
-                return [
-                    'endpoint' => 'https://dynamodb.eu-isoe-west-1.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1':
-            case 'us-iso-west-1':
-                return [
-                    'endpoint' => "https://dynamodb.$region.c2s.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isob-east-1':
-            case 'us-isob-west-1':
-                return [
-                    'endpoint' => "https://dynamodb.$region.sc2s.sgov.gov",
-                    'signRegion' => $region,
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => "https://dynamodb.$region.csp.hci.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'dynamodb',
-                    'signVersions' => ['v4'],
-                ];
         }
 
-        return [
-            'endpoint' => "https://dynamodb.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'dynamodb',
-            'signVersions' => ['v4'],
-        ];
+        return parent::getEndpointMetadata($region);
+    }
+
+    protected function getFipsServiceCode(string $region): string
+    {
+        if (str_starts_with($region, 'us-gov-')) {
+            return 'dynamodb';
+        }
+
+        return parent::getFipsServiceCode($region);
+    }
+
+    protected function getServiceCode(): string
+    {
+        return 'dynamodb';
     }
 }

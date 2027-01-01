@@ -30,8 +30,9 @@ is an example for DynamoDB.
 1. Rename `FoobarClient` into `DynamoDbClient`
 1. Add `dynamoDb` method to the client factory `src/Core/src/AwsClientFactory.php`
 1. Register the service in the `services` section of the `./manifest.json` file.
-   1. Look at the official SDK for resources in `./src/data`. ([DynamoDB example](https://github.com/aws/aws-sdk-php/tree/3.133.23/src/data/dynamodb/2012-08-10))
-   1. Add a link to `source`, and, if the files exists, links to `documentation`, `example`, `pagination`, `waiter` etc.
+   1. Find the model of the service in the repository [aws/api-models-aws](https://github.com/aws/api-models-aws/tree/main/models). ([DynamoDB example](https://github.com/aws/api-models-aws/tree/main/models/dynamodb/service/2012-08-10))
+   1. Add the raw link of the JSON file to `model`, with the variable `${MODELS}` in place of the branch. (`"model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json"`)
+   1. If the model is wrong or incomplete, fix it with `patches` ([JSON Patch](https://jsonpatch.com/) format, applied on the output of `ModelConverter`).
    1. Leave the `methods` key empty. (`"methods": []`)
    1. Provide the base URL to the AWS API reference (use [AWS](https://docs.aws.amazon.com/) or [Google](https://www.google.com/search?q=dynamodb+api+reference))
 1. Configure the autoload section of `./composer.json` to include the new service (`"AsyncAws\\DynamoDb\\": "src/Service/DynamoDb/src"`)
@@ -42,7 +43,7 @@ is an example for DynamoDB.
 1. Create a `./docs/clients/dynamodb.md` file documenting the client
 1. Update the `./docs/clients/index.md` and `./couscous.yml` files to point to the new client documentation
 1. Add the new client in `./src/Integration/Symfony/Bundle/src/DependencyInjection/AwsPackagesProvider.php`
-1. Update the `./CHANGELOG.md`
+1. Add the new method of the client factory to `./src/Core/CHANGELOG.md`
 
 If you started working on a new client, please submit a "Draft PR" to show your
 progress. Don't hesitate asking for help.

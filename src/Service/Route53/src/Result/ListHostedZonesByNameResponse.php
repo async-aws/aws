@@ -77,9 +77,6 @@ class ListHostedZonesByNameResponse extends Result
     private $nextHostedZoneId;
 
     /**
-     * The value that you specified for the `maxitems` parameter in the call to `ListHostedZonesByName` that produced the
-     * current response.
-     *
      * @var string
      */
     private $maxItems;

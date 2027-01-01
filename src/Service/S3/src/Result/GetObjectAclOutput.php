@@ -84,8 +84,8 @@ class GetObjectAclOutput extends Result
             'DisplayName' => (null !== $v = $xml->DisplayName[0]) ? (string) $v : null,
             'EmailAddress' => (null !== $v = $xml->EmailAddress[0]) ? (string) $v : null,
             'ID' => (null !== $v = $xml->ID[0]) ? (string) $v : null,
-            'Type' => !Type::exists((string) ($xml->attributes('xsi', true)['type'][0] ?? null)) ? Type::UNKNOWN_TO_SDK : (string) ($xml->attributes('xsi', true)['type'][0] ?? null),
             'URI' => (null !== $v = $xml->URI[0]) ? (string) $v : null,
+            'Type' => !Type::exists((string) ($xml->attributes('xsi', true)['type'][0] ?? null)) ? Type::UNKNOWN_TO_SDK : (string) ($xml->attributes('xsi', true)['type'][0] ?? null),
         ]);
     }
 

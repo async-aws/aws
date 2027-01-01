@@ -7,9 +7,6 @@ use AsyncAws\Core\Input;
 use AsyncAws\Core\Request;
 use AsyncAws\Core\Stream\StreamFactory;
 
-/**
- * Query a job by sending a request with the job ID.
- */
 final class GetJobRequest extends Input
 {
     /**
@@ -68,8 +65,8 @@ final class GetJobRequest extends Input
         if (null === $v = $this->id) {
             throw new InvalidArgument(\sprintf('Missing parameter "Id" for "%s". The value cannot be null.', __CLASS__));
         }
-        $uri['id'] = $v;
-        $uriString = '/2017-08-29/jobs/' . rawurlencode($uri['id']);
+        $uri['Id'] = $v;
+        $uriString = '/2017-08-29/jobs/' . rawurlencode($uri['Id']);
 
         // Prepare Body
         $body = '';

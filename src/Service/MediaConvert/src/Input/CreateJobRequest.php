@@ -14,10 +14,6 @@ use AsyncAws\MediaConvert\ValueObject\ElementalInferenceSettings;
 use AsyncAws\MediaConvert\ValueObject\HopDestination;
 use AsyncAws\MediaConvert\ValueObject\JobSettings;
 
-/**
- * Send your create job request with your job settings and IAM role. Optionally, include user metadata and the ARN for
- * the queue.
- */
 final class CreateJobRequest extends Input
 {
     /**
