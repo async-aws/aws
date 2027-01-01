@@ -83,7 +83,10 @@ function format_added_regions(array $regions): string
  */
 console_log('Fetching last SDK version');
 $package = json_decode(file_get_contents('https://repo.packagist.org/p2/aws/aws-sdk-php.json'), true);
-$versions = $package['packages']['aws/aws-sdk-php'];
+// SDK v4 no longer ships the JSON definitions used by the generator: stick to the 3.x releases
+$versions = array_filter($package['packages']['aws/aws-sdk-php'], static function (array $version) {
+    return str_starts_with($version['version_normalized'], '3.');
+});
 usort($versions, static function(array $a, array $b) {
     return version_compare($b['version_normalized'], $a['version_normalized']);
 });
