@@ -1,14 +1,10 @@
 {
     "variables": {
-        "${LATEST}": "3.416.2"
+        "${MODELS}": "88ab1a994561feb7bb5b19a15c159646b392e552"
     },
-    "endpoints": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/endpoints.json",
     "services": {
         "AppSync": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/appsync/2017-07-25/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/appsync/2017-07-25/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/appsync/2017-07-25/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/appsync/2017-07-25/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/appsync/service/2017-07-25/appsync-2017-07-25.json",
             "api-reference": "https://docs.aws.amazon.com/appsync/latest/APIReference",
             "methods": [
                 "CreateResolver",
@@ -23,13 +19,7 @@
             ]
         },
         "Athena": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/athena/2017-05-18/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/athena/2017-05-18/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/athena/2017-05-18/paginators-1.json",
-            "endpoint-rule-set": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/athena/2017-05-18/endpoint-rule-set-1.json",
-            "endpoint-tests": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/athena/2017-05-18/endpoint-tests-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/athena/2017-05-18/examples-1.json",
-            "smoke": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/athena/2017-05-18/smoke.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/athena/service/2017-05-18/athena-2017-05-18.json",
             "api-reference": "https://docs.aws.amazon.com/athena/latest/APIReference",
             "methods": [
                 "GetCalculationExecution",
@@ -65,11 +55,7 @@
             }
         },
         "BedrockAgent": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agent/2023-06-05/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agent/2023-06-05/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agent/2023-06-05/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agent/2023-06-05/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agent/2023-06-05/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json",
             "api-reference": "https://docs.aws.amazon.com/bedrock/latest/APIReference",
             "methods": [
                 "DeleteKnowledgeBaseDocuments",
@@ -79,33 +65,29 @@
             ]
         },
         "BedrockAgentCore": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agentcore/2024-02-28/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agentcore/2024-02-28/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agentcore/2024-02-28/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agentcore/2024-02-28/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agentcore/2024-02-28/examples-1.json",
-            "endpoint-rule-set": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-agentcore/2024-02-28/endpoint-rule-set-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json",
             "api-reference": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference",
             "methods": [
                 "InvokeAgentRuntime"
-            ]
+            ],
+            "patches": {
+                "source": [
+                    {
+                        "op": "remove",
+                        "path": "/shapes/InvokeAgentRuntimeResponse/members/response/streaming"
+                    }
+                ]
+            }
         },
         "BedrockRuntime": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-runtime/2023-09-30/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-runtime/2023-09-30/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-runtime/2023-09-30/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/bedrock-runtime/2023-09-30/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/bedrock-runtime/service/2023-09-30/bedrock-runtime-2023-09-30.json",
             "api-reference": "https://docs.aws.amazon.com/bedrock/latest/APIReference",
             "methods": [
                 "InvokeModel"
             ]
         },
         "CloudFormation": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudformation/2010-05-15/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudformation/2010-05-15/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudformation/2010-05-15/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudformation/2010-05-15/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudformation/2010-05-15/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json",
             "api-reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference",
             "methods": [
                 "DescribeStackDriftDetectionStatus",
@@ -115,22 +97,14 @@
             ]
         },
         "CloudFront": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudfront/2019-03-26/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudfront/2019-03-26/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudfront/2019-03-26/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudfront/2019-03-26/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cloudfront/2019-03-26/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json",
             "api-reference": "https://docs.aws.amazon.com/cloudfront/latest/APIReference",
             "methods": [
                 "CreateInvalidation"
             ]
         },
         "CloudWatch": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/monitoring/2010-08-01/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/monitoring/2010-08-01/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/monitoring/2010-08-01/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/monitoring/2010-08-01/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/monitoring/2010-08-01/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json",
             "api-reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference",
             "methods": [
                 "GetMetricData",
@@ -140,10 +114,7 @@
             ]
         },
         "CloudWatchLogs": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/logs/2014-03-28/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/logs/2014-03-28/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/logs/2014-03-28/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/logs/2014-03-28/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json",
             "api-reference": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference",
             "methods": [
                 "CreateLogGroup",
@@ -155,10 +126,7 @@
             ]
         },
         "CodeBuild": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codebuild/2016-10-06/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codebuild/2016-10-06/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codebuild/2016-10-06/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codebuild/2016-10-06/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json",
             "api-reference": "https://docs.aws.amazon.com/codebuild/latest/APIReference",
             "methods": [
                 "BatchGetBuilds",
@@ -167,10 +135,7 @@
             ]
         },
         "CodeCommit": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codecommit/2015-04-13/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codecommit/2015-04-13/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codecommit/2015-04-13/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codecommit/2015-04-13/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/codecommit/service/2015-04-13/codecommit-2015-04-13.json",
             "api-reference": "https://docs.aws.amazon.com/codecommit/latest/APIReference",
             "methods": [
                 "CreateRepository",
@@ -184,11 +149,7 @@
             ]
         },
         "CodeDeploy": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codedeploy/2014-10-06/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codedeploy/2014-10-06/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codedeploy/2014-10-06/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codedeploy/2014-10-06/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/codedeploy/2014-10-06/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json",
             "api-reference": "https://docs.aws.amazon.com/codedeploy/latest/APIReference",
             "methods": [
                 "CreateDeployment",
@@ -197,10 +158,7 @@
             ]
         },
         "CognitoIdentityProvider": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cognito-idp/2016-04-18/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cognito-idp/2016-04-18/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cognito-idp/2016-04-18/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/cognito-idp/2016-04-18/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json",
             "api-reference": "https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference",
             "methods": [
                 "AdminAddUserToGroup",
@@ -235,21 +193,14 @@
             ]
         },
         "Comprehend": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/comprehend/2017-11-27/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/comprehend/2017-11-27/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/comprehend/2017-11-27/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/comprehend/2017-11-27/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/comprehend/service/2017-11-27/comprehend-2017-11-27.json",
             "api-reference": "https://docs.aws.amazon.com/comprehend/latest/dg",
             "methods": [
                 "DetectDominantLanguage"
             ]
         },
         "DynamoDb": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/dynamodb/2012-08-10/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/dynamodb/2012-08-10/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/dynamodb/2012-08-10/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/dynamodb/2012-08-10/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/dynamodb/2012-08-10/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json",
             "api-reference": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference",
             "methods": [
                 "BatchGetItem",
@@ -270,14 +221,28 @@
                 "UpdateItem",
                 "UpdateTable",
                 "UpdateTimeToLive"
-            ]
+            ],
+            "patches": {
+                "pagination": [
+                    {
+                        "op": "add",
+                        "path": "/pagination/BatchGetItem",
+                        "value": {
+                            "input_token": "RequestItems",
+                            "output_token": "UnprocessedKeys"
+                        }
+                    }
+                ],
+                "source": [
+                    {
+                        "op": "remove",
+                        "path": "/shapes/AttributeValue/union"
+                    }
+                ]
+            }
         },
         "Ec2": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ec2/2016-11-15/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ec2/2016-11-15/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ec2/2016-11-15/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ec2/2016-11-15/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ec2/2016-11-15/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/ec2/service/2016-11-15/ec2-2016-11-15.json",
             "api-reference": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference",
             "methods": [
                 "DeleteSnapshot",
@@ -286,42 +251,28 @@
             ]
         },
         "Ecr": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ecr/2015-09-21/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ecr/2015-09-21/docs-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ecr/2015-09-21/examples-1.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ecr/2015-09-21/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ecr/2015-09-21/waiters-2.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/ecr/service/2015-09-21/ecr-2015-09-21.json",
             "api-reference": "https://docs.aws.amazon.com/AmazonECR/latest/APIReference",
             "methods": [
                 "GetAuthorizationToken"
             ]
         },
         "ElastiCache": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/elasticache/2015-02-02/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/elasticache/2015-02-02/docs-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/elasticache/2015-02-02/examples-1.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/elasticache/2015-02-02/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/elasticache/2015-02-02/waiters-2.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/elasticache/service/2015-02-02/elasticache-2015-02-02.json",
             "api-reference": "https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference",
             "methods": [
                 "DescribeCacheClusters"
             ]
         },
         "EventBridge": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/eventbridge/2015-10-07/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/eventbridge/2015-10-07/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/eventbridge/2015-10-07/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/eventbridge/2015-10-07/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json",
             "api-reference": "https://docs.aws.amazon.com/eventbridge/latest/APIReference",
             "methods": [
                 "PutEvents"
             ]
         },
         "Firehose": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/firehose/2015-08-04/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/firehose/2015-08-04/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/firehose/2015-08-04/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/firehose/2015-08-04/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/firehose/service/2015-08-04/firehose-2015-08-04.json",
             "api-reference": "https://docs.aws.amazon.com/firehose/latest/APIReference",
             "methods": [
                 "PutRecord",
@@ -329,11 +280,7 @@
             ]
         },
         "Iam": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iam/2010-05-08/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iam/2010-05-08/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iam/2010-05-08/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iam/2010-05-08/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iam/2010-05-08/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/iam/service/2010-05-08/iam-2010-05-08.json",
             "api-reference": "https://docs.aws.amazon.com/IAM/latest/APIReference",
             "methods": [
                 "AddUserToGroup",
@@ -352,10 +299,7 @@
             ]
         },
         "ImageBuilder": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/imagebuilder/2019-12-02/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/imagebuilder/2019-12-02/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/imagebuilder/2019-12-02/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/imagebuilder/2019-12-02/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/imagebuilder/service/2019-12-02/imagebuilder-2019-12-02.json",
             "api-reference": "https://docs.aws.amazon.com/imagebuilder/latest/APIReference",
             "methods": [
                 "DeleteImage",
@@ -366,10 +310,7 @@
             ]
         },
         "Iot": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iot/2015-05-28/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iot/2015-05-28/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iot/2015-05-28/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/iot/2015-05-28/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/iot/service/2015-05-28/iot-2015-05-28.json",
             "api-reference": "https://docs.aws.amazon.com/iot/latest/apireference",
             "methods": [
                 "AddThingToThingGroup",
@@ -387,10 +328,7 @@
             ]
         },
         "IotData": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/data.iot/2015-05-28/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/data.iot/2015-05-28/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/data.iot/2015-05-28/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/data.iot/2015-05-28/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/iot-data-plane/service/2015-05-28/iot-data-plane-2015-05-28.json",
             "api-reference": "https://docs.aws.amazon.com/iot/latest/apireference/API_Operations_AWS_IoT_Data_Plane.html",
             "methods": [
                 "GetThingShadow",
@@ -398,11 +336,7 @@
             ]
         },
         "Kinesis": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kinesis/2013-12-02/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kinesis/2013-12-02/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kinesis/2013-12-02/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kinesis/2013-12-02/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kinesis/2013-12-02/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/kinesis/service/2013-12-02/kinesis-2013-12-02.json",
             "api-reference": "https://docs.aws.amazon.com/kinesis/latest/APIReference",
             "methods": [
                 "AddTagsToStream",
@@ -434,13 +368,25 @@
                 "StreamExists",
                 "StreamNotExists",
                 "UpdateShardCount"
-            ]
+            ],
+            "patches": {
+                "pagination": [
+                    {
+                        "op": "add",
+                        "path": "/pagination/DescribeStream",
+                        "value": {
+                            "input_token": "ExclusiveStartShardId",
+                            "limit_key": "Limit",
+                            "more_results": "StreamDescription.HasMoreShards",
+                            "output_token": "StreamDescription.Shards[-1].ShardId",
+                            "result_key": "StreamDescription.Shards"
+                        }
+                    }
+                ]
+            }
         },
         "Kms": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kms/2014-11-01/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kms/2014-11-01/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kms/2014-11-01/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/kms/2014-11-01/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/kms/service/2014-11-01/kms-2014-11-01.json",
             "api-reference": "https://docs.aws.amazon.com/kms/latest/APIReference",
             "methods": [
                 "CreateAlias",
@@ -455,11 +401,7 @@
             ]
         },
         "Lambda": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/lambda/2015-03-31/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/lambda/2015-03-31/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/lambda/2015-03-31/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/lambda/2015-03-31/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/lambda/2015-03-31/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/lambda/service/2015-03-31/lambda-2015-03-31.json",
             "api-reference": "https://docs.aws.amazon.com/lambda/latest/APIReference",
             "methods": [
                 "AddLayerVersionPermission",
@@ -478,12 +420,7 @@
             ]
         },
         "LocationService": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/location/2020-11-19/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/location/2020-11-19/docs-2.json",
-            "endpoint-rule-set": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/location/2020-11-19/endpoint-rule-set-1.json",
-            "endpoint-tests": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/location/2020-11-19/endpoint-tests-1.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/location/2020-11-19/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/location/2020-11-19/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/location/service/2020-11-19/location-2020-11-19.json",
             "api-reference": "https://docs.aws.amazon.com/location/latest/APIReference",
             "methods": [
                 "CalculateRoute",
@@ -493,9 +430,7 @@
             ]
         },
         "MediaConvert": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/mediaconvert/2017-08-29/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/mediaconvert/2017-08-29/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/mediaconvert/2017-08-29/paginators-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/mediaconvert/service/2017-08-29/mediaconvert-2017-08-29.json",
             "api-reference": "https://docs.aws.amazon.com/mediaconvert/latest/apireference",
             "methods": [
                 "CancelJob",
@@ -506,10 +441,7 @@
             ]
         },
         "RdsDataService": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/rds-data/2018-08-01/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/rds-data/2018-08-01/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/rds-data/2018-08-01/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/rds-data/2018-08-01/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/rds-data/service/2018-08-01/rds-data-2018-08-01.json",
             "api-reference": "https://docs.aws.amazon.com/rdsdataservice/latest/APIReference",
             "methods": [
                 "BatchExecuteStatement",
@@ -520,10 +452,7 @@
             ]
         },
         "Rekognition": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/rekognition/2016-06-27/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/rekognition/2016-06-27/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/rekognition/2016-06-27/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/rekognition/2016-06-27/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/rekognition/service/2016-06-27/rekognition-2016-06-27.json",
             "api-reference": "https://docs.aws.amazon.com/rekognition/latest/dg",
             "methods": [
                 "CompareFaces",
@@ -541,11 +470,7 @@
             ]
         },
         "Route53": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/route53/2013-04-01/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/route53/2013-04-01/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/route53/2013-04-01/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/route53/2013-04-01/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/route53/2013-04-01/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/route-53/service/2013-04-01/route-53-2013-04-01.json",
             "api-reference": "https://docs.aws.amazon.com/Route53/latest/APIReference",
             "methods": [
                 "ChangeResourceRecordSets",
@@ -577,14 +502,72 @@
                         }
                     }
                 }
-            ]
+            ],
+            "patches": {
+                "pagination": [
+                    {
+                        "op": "add",
+                        "path": "/pagination/ListResourceRecordSets",
+                        "value": {
+                            "input_token": [
+                                "StartRecordName",
+                                "StartRecordType",
+                                "StartRecordIdentifier"
+                            ],
+                            "limit_key": "MaxItems",
+                            "more_results": "IsTruncated",
+                            "output_token": [
+                                "NextRecordName",
+                                "NextRecordType",
+                                "NextRecordIdentifier"
+                            ],
+                            "result_key": "ResourceRecordSets"
+                        }
+                    }
+                ],
+                "source": [
+                    {
+                        "op": "add",
+                        "path": "/shapes/PageMaxItems",
+                        "value": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/shapes/ListHostedZonesByNameRequest/members/MaxItems/shape",
+                        "value": "PageMaxItems"
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/shapes/ListHostedZonesByNameResponse/members/MaxItems/shape",
+                        "value": "PageMaxItems"
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/shapes/ListHostedZonesRequest/members/MaxItems/shape",
+                        "value": "PageMaxItems"
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/shapes/ListHostedZonesResponse/members/MaxItems/shape",
+                        "value": "PageMaxItems"
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/shapes/ListResourceRecordSetsRequest/members/MaxItems/shape",
+                        "value": "PageMaxItems"
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/shapes/ListResourceRecordSetsResponse/members/MaxItems/shape",
+                        "value": "PageMaxItems"
+                    }
+                ]
+            }
         },
         "S3": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3/2006-03-01/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3/2006-03-01/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3/2006-03-01/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3/2006-03-01/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3/2006-03-01/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/s3/service/2006-03-01/s3-2006-03-01.json",
             "api-reference": "https://docs.aws.amazon.com/AmazonS3/latest/API",
             "methods": [
                 "AbortMultipartUpload",
@@ -625,14 +608,83 @@
                 "PutPublicAccessBlock",
                 "UploadPart",
                 "UploadPartCopy"
-            ]
+            ],
+            "patches": {
+                "pagination": [
+                    {
+                        "op": "add",
+                        "path": "/pagination/ListMultipartUploads",
+                        "value": {
+                            "input_token": [
+                                "KeyMarker",
+                                "UploadIdMarker"
+                            ],
+                            "limit_key": "MaxUploads",
+                            "more_results": "IsTruncated",
+                            "output_token": [
+                                "NextKeyMarker",
+                                "NextUploadIdMarker"
+                            ],
+                            "result_key": [
+                                "Uploads",
+                                "CommonPrefixes"
+                            ]
+                        }
+                    },
+                    {
+                        "op": "add",
+                        "path": "/pagination/ListObjectVersions",
+                        "value": {
+                            "input_token": [
+                                "KeyMarker",
+                                "VersionIdMarker"
+                            ],
+                            "limit_key": "MaxKeys",
+                            "more_results": "IsTruncated",
+                            "output_token": [
+                                "NextKeyMarker",
+                                "NextVersionIdMarker"
+                            ],
+                            "result_key": [
+                                "Versions",
+                                "DeleteMarkers",
+                                "CommonPrefixes"
+                            ]
+                        }
+                    },
+                    {
+                        "op": "add",
+                        "path": "/pagination/ListParts",
+                        "value": {
+                            "input_token": "PartNumberMarker",
+                            "limit_key": "MaxParts",
+                            "more_results": "IsTruncated",
+                            "output_token": "NextPartNumberMarker",
+                            "result_key": "Parts"
+                        }
+                    }
+                ],
+                "source": [
+                    {
+                        "op": "replace",
+                        "path": "/shapes/NextPartNumberMarker/type",
+                        "value": "integer"
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/shapes/PartNumberMarker/type",
+                        "value": "integer"
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/operations/HeadObject/errors/0/shape",
+                        "value": "NoSuchKey"
+                    }
+                ]
+            }
         },
         "S3Vectors": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3vectors/2025-07-15/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3vectors/2025-07-15/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3vectors/2025-07-15/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3vectors/2025-07-15/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/s3vectors/2025-07-15/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json",
             "api-reference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_Operations_Amazon_S3_Vectors.html",
             "methods": [
                 "CreateVectorBucket",
@@ -651,10 +703,7 @@
             ]
         },
         "Scheduler": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/scheduler/2021-06-30/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/scheduler/2021-06-30/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/scheduler/2021-06-30/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/scheduler/2021-06-30/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/scheduler/service/2021-06-30/scheduler-2021-06-30.json",
             "api-reference": "https://docs.aws.amazon.com/scheduler/latest/APIReference",
             "methods": [
                 "CreateSchedule",
@@ -669,10 +718,7 @@
             ]
         },
         "SecretsManager": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/secretsmanager/2017-10-17/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/secretsmanager/2017-10-17/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/secretsmanager/2017-10-17/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/secretsmanager/2017-10-17/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/secrets-manager/service/2017-10-17/secrets-manager-2017-10-17.json",
             "api-reference": "https://docs.aws.amazon.com/secretsmanager/latest/apireference",
             "methods": [
                 "CreateSecret",
@@ -684,10 +730,7 @@
             ]
         },
         "Ses": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sesv2/2019-09-27/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sesv2/2019-09-27/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sesv2/2019-09-27/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/email/2010-12-01/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json",
             "api-reference": "https://docs.aws.amazon.com/ses/latest/APIReference-V2",
             "methods": [
                 "CreateEmailIdentity",
@@ -696,16 +739,10 @@
                 "GetSuppressedDestination",
                 "PutEmailIdentityDkimSigningAttributes",
                 "SendEmail"
-            ],
-            "alternative-names": [
-                "SesV2"
             ]
         },
         "Sns": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sns/2010-03-31/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sns/2010-03-31/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sns/2010-03-31/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sns/2010-03-31/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/sns/service/2010-03-31/sns-2010-03-31.json",
             "api-reference": "https://docs.aws.amazon.com/sns/latest/api",
             "methods": [
                 "CreatePlatformEndpoint",
@@ -721,11 +758,7 @@
             ]
         },
         "Sqs": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sqs/2012-11-05/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sqs/2012-11-05/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sqs/2012-11-05/paginators-1.json",
-            "waiter": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sqs/2012-11-05/waiters-2.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sqs/2012-11-05/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/sqs/service/2012-11-05/sqs-2012-11-05.json",
             "api-reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference",
             "methods": [
                 "AddPermission",
@@ -751,11 +784,6 @@
             "patches": {
                 "source": [
                     {
-                        "value": "All",
-                        "op": "add",
-                        "path": "/shapes/MessageSystemAttributeName/enum/8"
-                    },
-                    {
                         "value": "AttributeNameList",
                         "op": "test",
                         "path": "/shapes/ReceiveMessageRequest/members/AttributeNames/shape"
@@ -777,14 +805,33 @@
                         "op": "add",
                         "path": "/shapes/MessageSystemAttributeNameList"
                     }
+                ],
+                "waiter": [
+                    {
+                        "op": "add",
+                        "path": "/waiters/QueueExists",
+                        "value": {
+                            "acceptors": [
+                                {
+                                    "expected": 200,
+                                    "matcher": "status",
+                                    "state": "success"
+                                },
+                                {
+                                    "expected": "QueueDoesNotExist",
+                                    "matcher": "error",
+                                    "state": "retry"
+                                }
+                            ],
+                            "delay": 5,
+                            "operation": "GetQueueUrl"
+                        }
+                    }
                 ]
             }
         },
         "Ssm": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ssm/2014-11-06/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ssm/2014-11-06/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ssm/2014-11-06/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/ssm/2014-11-06/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/ssm/service/2014-11-06/ssm-2014-11-06.json",
             "api-reference": "https://docs.aws.amazon.com/systems-manager/latest/APIReference",
             "methods": [
                 "DeleteParameter",
@@ -796,10 +843,7 @@
             ]
         },
         "Sso": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sso/2019-06-10/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sso/2019-06-10/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sso/2019-06-10/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sso/2019-06-10/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/sso/service/2019-06-10/sso-2019-06-10.json",
             "api-reference": "https://docs.aws.amazon.com/singlesignon/latest/PortalAPIReference",
             "methods": [
                 "GetRoleCredentials",
@@ -808,10 +852,7 @@
             ]
         },
         "SsoOidc": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sso-oidc/2019-06-10/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sso-oidc/2019-06-10/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sso-oidc/2019-06-10/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sso-oidc/2019-06-10/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/sso-oidc/service/2019-06-10/sso-oidc-2019-06-10.json",
             "api-reference": "https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference",
             "methods": [
                 "CreateToken",
@@ -820,9 +861,7 @@
             ]
         },
         "Sts": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sts/2011-06-15/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sts/2011-06-15/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/sts/2011-06-15/paginators-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/sts/service/2011-06-15/sts-2011-06-15.json",
             "namespace": "AsyncAws\\Core\\Sts",
             "api-reference": "https://docs.aws.amazon.com/STS/latest/APIReference",
             "methods": [
@@ -832,9 +871,7 @@
             ]
         },
         "StepFunctions": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/states/2016-11-23/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/states/2016-11-23/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/states/2016-11-23/paginators-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/sfn/service/2016-11-23/sfn-2016-11-23.json",
             "namespace": "AsyncAws\\StepFunctions",
             "api-reference": "https://docs.aws.amazon.com/step-functions/latest/apireference",
             "methods": [
@@ -846,9 +883,7 @@
             ]
         },
         "TimestreamQuery": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/timestream-query/2018-11-01/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/timestream-query/2018-11-01/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/timestream-query/2018-11-01/paginators-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/timestream-query/service/2018-11-01/timestream-query-2018-11-01.json",
             "namespace": "AsyncAws\\TimestreamQuery",
             "api-reference": "https://docs.aws.amazon.com/timestream/latest/developerguide",
             "methods": [
@@ -858,9 +893,7 @@
             ]
         },
         "TimestreamWrite": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/timestream-write/2018-11-01/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/timestream-write/2018-11-01/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/timestream-write/2018-11-01/paginators-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/timestream-write/service/2018-11-01/timestream-write-2018-11-01.json",
             "namespace": "AsyncAws\\TimestreamWrite",
             "api-reference": "https://docs.aws.amazon.com/timestream/latest/developerguide",
             "methods": [
@@ -868,9 +901,7 @@
             ]
         },
         "Translate": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/translate/2017-07-01/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/translate/2017-07-01/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/translate/2017-07-01/paginators-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/translate/service/2017-07-01/translate-2017-07-01.json",
             "namespace": "AsyncAws\\Translate",
             "api-reference": "https://docs.aws.amazon.com/translate/latest/dg",
             "methods": [
@@ -878,10 +909,7 @@
             ]
         },
         "XRay": {
-            "source": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/xray/2016-04-12/api-2.json",
-            "documentation": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/xray/2016-04-12/docs-2.json",
-            "pagination": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/xray/2016-04-12/paginators-1.json",
-            "example": "https://raw.githubusercontent.com/aws/aws-sdk-php/${LATEST}/src/data/xray/2016-04-12/examples-1.json",
+            "model": "https://raw.githubusercontent.com/aws/api-models-aws/${MODELS}/models/xray/service/2016-04-12/xray-2016-04-12.json",
             "namespace": "AsyncAws\\XRay",
             "api-reference": "https://docs.aws.amazon.com/xray/latest/api",
             "methods": [

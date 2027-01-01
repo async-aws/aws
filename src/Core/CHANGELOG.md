@@ -9,6 +9,13 @@
 - AWS api-change: AWS STS expands Trusted Identity Propagation (TIP) to IAM federation and IAM Roles Anywhere. TIP carries verified user or workload identity for authorization and CloudTrail auditing.
 - Added the `containerAuthorizationToken` option and support for the `AWS_CONTAINER_AUTHORIZATION_TOKEN` environment variable, used by AWS Lambda SnapStart
 - AWS api-change: AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Changed
+
+- `AbstractApi::getEndpointMetadata` returns the regional endpoint of the service.
+- Undeprecate `AbstractApi::getServiceCode`, `getSignatureVersion` and `getSignatureScopeName`.
+- `XmlAwsErrorFactory` returns a `NotFound` error for 404 responses without body.
 
 ### Fixed
 

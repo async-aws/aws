@@ -142,7 +142,7 @@ class WaiterGenerator
 
         $classBuilder = $this->classRegistry->register($className->getFqdn());
 
-        $classBuilder->addConstant('WAIT_TIMEOUT', (float) ($waiter->getMaxAttempts() * $waiter->getDelay()))
+        $classBuilder->addConstant('WAIT_TIMEOUT', $waiter->getTimeout())
             ->setVisibility(Visibility::Protected);
         $classBuilder->addConstant('WAIT_DELAY', (float) $waiter->getDelay())
             ->setVisibility(Visibility::Protected);

@@ -9,6 +9,8 @@ namespace AsyncAws\CodeGenerator\Definition;
  */
 class Waiter
 {
+    private const DEFAULT_TIMEOUT = 300.0;
+
     /**
      * @var array
      */
@@ -55,9 +57,12 @@ class Waiter
         return (float) $this->data['delay'];
     }
 
-    public function getMaxAttempts(): int
+    /**
+     * Returns the default timeout in seconds. Smithy models do not provide it.
+     */
+    public function getTimeout(): float
     {
-        return $this->data['maxAttempts'];
+        return isset($this->data['maxAttempts']) ? $this->data['maxAttempts'] * $this->getDelay() : self::DEFAULT_TIMEOUT;
     }
 
     public function getOperation(): Operation

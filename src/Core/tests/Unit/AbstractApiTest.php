@@ -14,6 +14,7 @@ use AsyncAws\Core\Response;
 use AsyncAws\Core\Stream\ResponseBodyNonBufferedStream;
 use AsyncAws\Core\Stream\StringStream;
 use AsyncAws\Core\Test\Http\SimpleMockedResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -117,6 +118,44 @@ class AbstractApiTest extends TestCase
         $response = $api->getResponseExposed(new Request('GET', '/foo', [], [], StringStream::create('')));
 
         self::assertInstanceOf(ResponseBodyNonBufferedStream::class, $response->toStream());
+    }
+
+    #[DataProvider('provideRegions')]
+    public function testDefaultEndpointMetadata(?string $region, string $endpoint, string $signRegion): void
+    {
+        $client = new class([], new NullProvider()) extends AbstractApi {
+            public function getEndpointMetadata(?string $region): array
+            {
+                return parent::getEndpointMetadata($region);
+            }
+
+            protected function getServiceCode(): string
+            {
+                return 'foobar';
+            }
+        };
+
+        self::assertSame([
+            'endpoint' => $endpoint,
+            'signRegion' => $signRegion,
+            'signService' => 'foobar',
+            'signVersions' => ['v4'],
+        ], $client->getEndpointMetadata($region));
+    }
+
+    public static function provideRegions(): iterable
+    {
+        yield 'default region' => [null, 'https://foobar.us-east-1.amazonaws.com', 'us-east-1'];
+        yield ['eu-west-1', 'https://foobar.eu-west-1.amazonaws.com', 'eu-west-1'];
+        yield ['us-gov-west-1', 'https://foobar.us-gov-west-1.amazonaws.com', 'us-gov-west-1'];
+        yield ['cn-north-1', 'https://foobar.cn-north-1.amazonaws.com.cn', 'cn-north-1'];
+        yield ['eusc-de-east-1', 'https://foobar.eusc-de-east-1.amazonaws.eu', 'eusc-de-east-1'];
+        yield ['us-iso-east-1', 'https://foobar.us-iso-east-1.c2s.ic.gov', 'us-iso-east-1'];
+        yield ['us-isob-east-1', 'https://foobar.us-isob-east-1.sc2s.sgov.gov', 'us-isob-east-1'];
+        yield ['eu-isoe-west-1', 'https://foobar.eu-isoe-west-1.cloud.adc-e.uk', 'eu-isoe-west-1'];
+        yield ['fips-us-east-2', 'https://foobar-fips.us-east-2.amazonaws.com', 'us-east-2'];
+        yield ['us-gov-west-1-fips', 'https://foobar-fips.us-gov-west-1.amazonaws.com', 'us-gov-west-1'];
+        yield ['us-isof-south-1', 'https://foobar.us-isof-south-1.csp.hci.ic.gov', 'us-isof-south-1'];
     }
 }
 

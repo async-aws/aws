@@ -35,6 +35,20 @@ abstract class AbstractApi
 {
     use BuildHttpQueryTrait;
 
+    private const DEFAULT_DNS_SUFFIX = 'amazonaws.com';
+
+    /**
+     * Domain names by prefix of region.
+     */
+    private const DNS_SUFFIXES = [
+        'cn-' => 'amazonaws.com.cn',
+        'eusc-' => 'amazonaws.eu',
+        'us-iso-' => 'c2s.ic.gov',
+        'us-isob-' => 'sc2s.sgov.gov',
+        'eu-isoe-' => 'cloud.adc-e.uk',
+        'us-isof-' => 'csp.hci.ic.gov',
+    ];
+
     /**
      * @var HttpClientInterface
      */
@@ -119,27 +133,37 @@ abstract class AbstractApi
     }
 
     /**
-     * @deprecated
+     * Returns the prefix of the endpoints of the service.
      */
     protected function getServiceCode(): string
     {
-        throw new LogicException(\sprintf('The method "%s" should not be called. The Client "%s" must implement the "%s" method.', __FUNCTION__, \get_class($this), 'getEndpointMetadata'));
+        throw new LogicException(\sprintf('The Client "%s" must implement the "%s" or the "%s" method.', \get_class($this), __FUNCTION__, 'getEndpointMetadata'));
     }
 
     /**
-     * @deprecated
+     * Returns the prefix of the FIPS endpoints of the service.
+     *
+     * @param string $region region without the `fips-` prefix or the `-fips` suffix
+     */
+    protected function getFipsServiceCode(string $region): string
+    {
+        return $this->getServiceCode() . '-fips';
+    }
+
+    /**
+     * Returns the version of the signature, as defined in `getSignerFactories`.
      */
     protected function getSignatureVersion(): string
     {
-        throw new LogicException(\sprintf('The method "%s" should not be called. The Client "%s" must implement the "%s" method.', __FUNCTION__, \get_class($this), 'getEndpointMetadata'));
+        return 'v4';
     }
 
     /**
-     * @deprecated
+     * Returns the name of the service used to sign the requests.
      */
     protected function getSignatureScopeName(): string
     {
-        throw new LogicException(\sprintf('The method "%s" should not be called. The Client "%s" must implement the "%s" method.', __FUNCTION__, \get_class($this), 'getEndpointMetadata'));
+        return $this->getServiceCode();
     }
 
     final protected function getResponse(Request $request, ?RequestContext $context = null): Response
@@ -212,7 +236,7 @@ abstract class AbstractApi
      * When user did not provide a region, the client have to either return a global endpoint or fallback to
      * the Configuration::DEFAULT_REGION constant.
      *
-     * This implementation is a BC layer for client that does not require core:^1.2.
+     * Regions starting with `fips-` or ending with `-fips` use the FIPS endpoint.
      *
      * @param ?string $region region provided by the user (without fallback to a default region)
      *
@@ -220,19 +244,28 @@ abstract class AbstractApi
      */
     protected function getEndpointMetadata(?string $region): array
     {
-        /** @psalm-suppress TooManyArguments */
-        trigger_deprecation('async-aws/core', '1.2', 'Extending "%s"" without overriding "%s" is deprecated. This method will be abstract in version 2.0.', __CLASS__, __FUNCTION__);
+        $region = $region ?? Configuration::DEFAULT_REGION;
+        $isFips = true;
+        if (str_starts_with($region, 'fips-')) {
+            $region = substr($region, 5);
+        } elseif (str_ends_with($region, '-fips')) {
+            $region = substr($region, 0, -5);
+        } else {
+            $isFips = false;
+        }
+        $serviceCode = $isFips ? $this->getFipsServiceCode($region) : $this->getServiceCode();
 
-        /** @var string $endpoint */
-        $endpoint = $this->configuration->get('endpoint');
-        /** @var string $region */
-        $region = $region ?? $this->configuration->get('region');
+        $dnsSuffix = self::DEFAULT_DNS_SUFFIX;
+        foreach (self::DNS_SUFFIXES as $prefix => $suffix) {
+            if (str_starts_with($region, $prefix)) {
+                $dnsSuffix = $suffix;
+
+                break;
+            }
+        }
 
         return [
-            'endpoint' => strtr($endpoint, [
-                '%region%' => $region,
-                '%service%' => $this->getServiceCode(),
-            ]),
+            'endpoint' => "https://$serviceCode.$region.$dnsSuffix",
             'signRegion' => $region,
             'signService' => $this->getSignatureScopeName(),
             'signVersions' => [$this->getSignatureVersion()],

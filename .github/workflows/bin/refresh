@@ -2,8 +2,9 @@
 <?php
 
 use AsyncAws\CodeGenerator\ChangeLogUpdater;
+use AsyncAws\CodeGenerator\Smithy\ChangelogGenerator;
 
-require __DIR__ . '/../../../src/CodeGenerator/src/ChangeLogUpdater.php';
+require __DIR__ . '/../../../vendor/autoload.php';
 
 $rootDir = __DIR__ . '/../../..';
 if (!file_exists($rootDir . '/manifest.json')) {
@@ -30,77 +31,43 @@ function call(string $command): array
 }
 
 /**
- * The AWS SDK does not report region endpoint changes in its `.changes` files,
- * so new regions are detected from the `case` lines added in the generated client.
- *
- * @param string[] $fileChanges output of `git diff -U0` on a client file
- *
- * @return string[]
+ * @return array<string, mixed>
  */
-function find_added_regions(array $fileChanges): array
+function fetch_model(string $url, string $version): array
 {
-    $added = [];
-    $removed = [];
-    foreach ($fileChanges as $lineChange) {
-        // when the fallback for unlisted regions changes, the regions configuration was reworked: the new
-        // `case` lines are regions previously served by the fallback, which a human has to describe
-        if (preg_match("#^[+-] {8}throw new UnsupportedRegion|^[+-] {12}'endpoint' => #", $lineChange)) {
-            return [];
-        }
-        if (preg_match("#^([+-]) +case '([a-z0-9-]+)':$#", $lineChange, $matches)) {
-            if ('+' === $matches[1]) {
-                $added[$matches[2]] = true;
-            } else {
-                $removed[$matches[2]] = true;
-            }
-        }
+    $model = json_decode((string) file_get_contents(strtr($url, ['${MODELS}' => $version])), true);
+    if (!is_array($model)) {
+        console_log('Unable to fetch the model "'.$url.'" in version '.$version);
+
+        exit(1);
     }
 
-    // a region moved to another group of the switch is not a new one
-    $regions = array_keys(array_diff_key($added, $removed));
-    sort($regions);
-
-    return $regions;
+    return $model;
 }
-
-/**
- * @param string[] $regions
- */
-function format_added_regions(array $regions): string
-{
-    $regions = array_map(static fn (string $region) => '`'.$region.'`', $regions);
-    if (1 === count($regions)) {
-        return sprintf('- AWS api-change: Added %s region', $regions[0]);
-    }
-
-    $last = array_pop($regions);
-
-    return sprintf('- AWS api-change: Added %s and %s regions', implode(', ', $regions), $last);
-}
-
-/**
- * FETCH last SDK version
- */
-console_log('Fetching last SDK version');
-$package = json_decode(file_get_contents('https://repo.packagist.org/p2/aws/aws-sdk-php.json'), true);
-// SDK v4 no longer ships the JSON definitions used by the generator: stick to the 3.x releases
-$versions = array_filter($package['packages']['aws/aws-sdk-php'], static function (array $version) {
-    return str_starts_with($version['version_normalized'], '3.');
-});
-usort($versions, static function(array $a, array $b) {
-    return version_compare($b['version_normalized'], $a['version_normalized']);
-});
-$lastVersion = $versions[0]['version'];
-console_log('Last AWS version is '.$lastVersion);
 
 /**
  * FETCH current generated version
  */
 $manifest = json_decode(file_get_contents($rootDir . '/manifest.json'), true);
-$currentVersion = $manifest['variables']['${LATEST}'];
-
+$currentVersion = $manifest['variables']['${MODELS}'] ?? null;
+if (null === $currentVersion) {
+    console_log('The variable `${MODELS}` is missing in `manifest.json`.');
+    exit(1);
+}
 console_log('Current version is '.$currentVersion);
-if (version_compare($currentVersion, $lastVersion, '>=')) {
+
+/**
+ * FETCH last commit of the models, the repository has no tags
+ */
+console_log('Fetching last version of the models');
+$lastVersion = explode("\t", call('git ls-remote https://github.com/aws/api-models-aws.git HEAD')[0] ?? '')[0];
+if (!preg_match('/^[0-9a-f]{40}$/', $lastVersion)) {
+    console_log('Unable to find the last version of the models.');
+    exit(1);
+}
+console_log('Last version is '.$lastVersion);
+
+if ($currentVersion === $lastVersion) {
     console_log('Nothing to do.');
     exec('git reset --hard');
     exit;
@@ -110,7 +77,7 @@ if (version_compare($currentVersion, $lastVersion, '>=')) {
  * Regenerate code
  */
 console_log('Regenerate code with version '.$lastVersion);
-$manifest['variables']['${LATEST}'] = $lastVersion;
+$manifest['variables']['${MODELS}'] = $lastVersion;
 \file_put_contents($rootDir . '/manifest.json', \json_encode($manifest, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES));
 passthru($rootDir.'/generate --all', $return);
 if ($return !== 0) {
@@ -130,8 +97,6 @@ if (empty($output)) {
 }
 console_log('Code changed');
 $services = [];
-$addedRegions = [];
-$hasChange = false;
 foreach ($output as $line) {
     $file = explode("\t", $line)[2];
     if (preg_match('#/CHANGELOG\.md$#', $file)) {
@@ -151,18 +116,11 @@ foreach ($output as $line) {
         $services[$service] = false;
     }
 
-    $isClient = (bool) preg_match('#/[^/]+Client\.php$#', $file);
-    if ($services[$service] && !$isClient) {
+    if ($services[$service]) {
         continue;
     }
 
     $fileChanges = call('git diff --no-color -U0 -- '.escapeshellarg($file));
-    if ($isClient) {
-        $addedRegions[$service] = find_added_regions($fileChanges);
-    }
-    if ($services[$service]) {
-        continue;
-    }
     foreach ($fileChanges as $lineChange) {
         if (!$lineChange) {
             continue;
@@ -175,35 +133,9 @@ foreach ($output as $line) {
         }
         $lineChange = trim(substr($lineChange, 1));
         if ('*' !== $lineChange[0] ?? null) {
-            $services[$service] = $hasChange = true;
+            $services[$service] = true;
             break;
         }
-    }
-}
-
-/**
- * Fetching AWS Changes
- */
-$changesByService = [];
-if ($hasChange) {
-    $changes = [];
-    foreach ($versions as $version) {
-        if ($version['version'] === $currentVersion) {
-            break;
-        }
-        console_log('Fetching CHANGELOG for '. $version['version']);
-
-        $versionContent = @file_get_contents('https://raw.githubusercontent.com/aws/aws-sdk-php/'.$lastVersion.'/.changes/'.$version['version']);
-        if (false === $versionContent) {
-            continue;
-        }
-
-        $changes = array_merge($changes, json_decode($versionContent, true));
-    }
-
-    foreach ($changes as $change) {
-        $sanitizedService = preg_replace('[^a-z0-9]', '', strtolower($change['category']));
-        $changesByService[$sanitizedService][] = $change;
     }
 }
 
@@ -212,33 +144,25 @@ if ($hasChange) {
  */
 
 $changeLogUpdater = new ChangeLogUpdater();
+$changelogGenerator = new ChangelogGenerator();
 
 foreach ($services as $service => $hasChange) {
-    $awsServiceNames = array_merge([$service], $manifest['services'][$service]['alternative-names'] ?? []);
-    $newLines = [];
     if ($hasChange) {
-        foreach ($awsServiceNames as $awsServiceName) {
-            $sanitizedService = preg_replace('[^a-z0-9]', '', strtolower($awsServiceName));
-            if (!isset($changesByService[$sanitizedService])) {
-                continue;
-            }
-            foreach ($changesByService[$sanitizedService] as $change) {
-                $newLines[] = sprintf('- AWS %s: %s', $change['type'], $change['description']);
-            }
+        $url = $manifest['services'][$service]['model'];
+        $changes = $changelogGenerator->generate(
+            fetch_model($url, $currentVersion),
+            fetch_model($url, $lastVersion),
+            $manifest['services'][$service]['methods'],
+            $manifest['services'][$service]['patches'] ?? []
+        );
+        if (empty($changes)) {
+            console_log('/!\ No description found for the changes of service '.$service);
+            $changes['### Added'] = ['Updated the definition of the API'];
         }
-        if (!empty($addedRegions[$service])) {
-            $newLines[] = format_added_regions($addedRegions[$service]);
-        }
+        $newLines = array_map(static fn (array $lines) => array_map(static fn (string $line) => '- AWS api-change: '.$line, $lines), $changes);
     } else {
-        $newLines[] = '- AWS enhancement: Documentation updates.';
+        $newLines = ['### Changed' => ['- AWS enhancement: Documentation updates.']];
     }
-
-    if (empty($newLines)) {
-        console_log('/!\ No entry in changelog for service '.$service);
-        $newLines[] = '- AWS api-change: TODO';
-    }
-
-    $newLines = array_unique($newLines);
 
     console_log('Generating CHANGELOG for ' .  $service);
     if ($service === 'Sts') {
@@ -246,8 +170,9 @@ foreach ($services as $service => $hasChange) {
     } else {
         $changeLogPath = $rootDir . '/src/Service/' . $service . '/CHANGELOG.md';
     }
-    $fixSectionLabel = $hasChange ? '### Added' : '### Changed';
-    $changeLogUpdater->addNewChangeLogLines($changeLogPath, $service, $fixSectionLabel, $newLines, console_log(...));
+    foreach ($newLines as $sectionLabel => $lines) {
+        $changeLogUpdater->addNewChangeLogLines($changeLogPath, $service, $sectionLabel, $lines, console_log(...));
+    }
 
     // Fix branch-alias in composer.json
     if ($hasChange) {
@@ -297,5 +222,5 @@ foreach ($services as $service => $hasChange) {
     }
 }
 
-// forward version to .github action
-file_put_contents($_SERVER['GITHUB_OUTPUT'], 'last='.$lastVersion.\PHP_EOL, FILE_APPEND);
+// forward versions to .github action
+file_put_contents($_SERVER['GITHUB_OUTPUT'], 'previous='.$currentVersion.\PHP_EOL.'last='.$lastVersion.\PHP_EOL, FILE_APPEND);

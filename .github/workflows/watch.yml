@@ -62,8 +62,12 @@ jobs:
           commit-message: update generated code
           title: Update generated code
           body: |
-            The AWS API contract changed with version ${{ steps.fetch_version.outputs.last }}.
+            The AWS API contract changed: [see the changes of the models](https://github.com/aws/api-models-aws/compare/${{ steps.fetch_version.outputs.previous }}...${{ steps.fetch_version.outputs.last }}).
 
             This PR contains the new definition for Services.
           branch: bot-code-update
           delete-branch: true
+
+      - name: Check AWS regions
+        run: |
+          .github/workflows/bin/check-regions

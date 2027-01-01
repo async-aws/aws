@@ -104,6 +104,7 @@ class GeneratorHelper
         $s = trim(strtr($s, [
             '<p class="title">' => '<p>',
             '<p/>' => '',
+            '<p></p>' => '',
             '</p>' => '',
             '<u>' => '',
             '</u>' => '',

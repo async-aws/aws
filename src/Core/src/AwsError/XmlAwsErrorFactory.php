@@ -5,10 +5,23 @@ namespace AsyncAws\Core\AwsError;
 use AsyncAws\Core\Exception\RuntimeException;
 use AsyncAws\Core\Exception\UnexpectedValue;
 use AsyncAws\Core\Exception\UnparsableResponse;
+use Symfony\Contracts\HttpClient\ResponseInterface;
 
 final class XmlAwsErrorFactory implements AwsErrorFactoryInterface
 {
-    use AwsErrorFactoryFromResponseTrait;
+    use AwsErrorFactoryFromResponseTrait {
+        createFromResponse as private createFromResponseBody;
+    }
+
+    public function createFromResponse(ResponseInterface $response): AwsError
+    {
+        // HEAD responses have no body
+        if (404 === $response->getStatusCode() && '' === $response->getContent(false)) {
+            return new AwsError('NotFound', 'Not Found', null, null);
+        }
+
+        return $this->createFromResponseBody($response);
+    }
 
     public function createFromContent(string $content, array $headers): AwsError
     {

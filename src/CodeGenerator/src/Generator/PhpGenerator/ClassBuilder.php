@@ -108,6 +108,15 @@ class ClassBuilder
         return $this->class->addMethod($name);
     }
 
+    public function removeMethod(string $name): self
+    {
+        if ($this->class->hasMethod($name)) {
+            $this->class->removeMethod($name);
+        }
+
+        return $this;
+    }
+
     public function getMethod(string $name): Method
     {
         return $this->class->getMethod($name);
