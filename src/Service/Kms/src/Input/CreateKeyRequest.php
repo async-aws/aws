@@ -146,8 +146,10 @@ final class CreateKeyRequest extends Input
      *   - `ECC_NIST_EDWARDS25519` (ed25519) - signing and verification only
      *
      *     - **Note:** For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires `MessageType:RAW`
-     *       [^7], while ED25519_PH_SHA_512 requires `MessageType:DIGEST` [^8]. These message types cannot be used
-     *       interchangeably.
+     *       [^7]. The ED25519_PH_SHA_512 signing algorithm accepts `MessageType:RAW` for a full message. It also accepts
+     *       `MessageType:PRE_HASH` for the SHA-512 digest of a message. With `MessageType:DIGEST`, ED25519_PH_SHA_512
+     *       hashes the input again. In the China Regions, ED25519_PH_SHA_512 supports only `MessageType:DIGEST`. `RAW` and
+     *       `PRE_HASH` are not available.
      *
      *
      * - Other asymmetric elliptic curve key pairs (signing and verification)
@@ -178,7 +180,6 @@ final class CreateKeyRequest extends Input
      * [^5]: https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-signing-algorithm
      * [^6]: http://aws.amazon.com/kms/features/#AWS_Service_Integration
      * [^7]: kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType
-     * [^8]: kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType
      *
      * @var KeySpec::*|null
      */

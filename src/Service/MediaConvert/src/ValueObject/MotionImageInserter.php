@@ -14,6 +14,29 @@ use AsyncAws\MediaConvert\Enum\MotionImagePlayback;
 final class MotionImageInserter
 {
     /**
+     * Optional. Specify how long, in milliseconds, the motion overlay remains on your video, starting from the Start time.
+     * If you don't specify a Start time, the duration starts at the first frame of your video and continues across your
+     * inputs. MediaConvert rounds the duration to the nearest frame of your video, with a minimum of one frame. When you
+     * specify a Start time, Duration must be less than 24 hours, and if the overlay continues past midnight, your input
+     * timecode must reach the Start time before midnight. You can specify Duration or End time, but not both.
+     *
+     * @var int|null
+     */
+    private $duration;
+
+    /**
+     * Optional. Specify when the motion overlay ends. Use timecode format (HH:MM:SS:FF or HH:MM:SS;FF), on the same
+     * timeline as Start time. The overlay appears on frames before the end time and doesn't appear on the frame at the end
+     * time. If you specify a Start time, the end time must be later than the Start time on the same day; to continue past
+     * midnight, use Duration instead. You can specify End time or Duration, but not both. When you specify neither, the
+     * overlay continues until the end of your video, or until the end of the motion graphic when Playback is set to Once.
+     * As with Start time, when your job has multiple inputs, End time applies to the timecode of each input.
+     *
+     * @var string|null
+     */
+    private $endTime;
+
+    /**
      * If your motion graphic asset is a .mov file, keep this setting unspecified. If your motion graphic asset is a series
      * of .png files, specify the frame rate of the overlay in frames per second, as a fraction. For example, specify 24 fps
      * as 24/1. Make sure that the number of images in your series matches the frame rate and your intended overlay
@@ -76,6 +99,8 @@ final class MotionImageInserter
 
     /**
      * @param array{
+     *   Duration?: int|null,
+     *   EndTime?: string|null,
      *   Framerate?: MotionImageInsertionFramerate|array|null,
      *   Input?: string|null,
      *   InsertionMode?: MotionImageInsertionMode::*|null,
@@ -86,6 +111,8 @@ final class MotionImageInserter
      */
     public function __construct(array $input)
     {
+        $this->duration = $input['Duration'] ?? null;
+        $this->endTime = $input['EndTime'] ?? null;
         $this->framerate = isset($input['Framerate']) ? MotionImageInsertionFramerate::create($input['Framerate']) : null;
         $this->input = $input['Input'] ?? null;
         $this->insertionMode = $input['InsertionMode'] ?? null;
@@ -96,6 +123,8 @@ final class MotionImageInserter
 
     /**
      * @param array{
+     *   Duration?: int|null,
+     *   EndTime?: string|null,
      *   Framerate?: MotionImageInsertionFramerate|array|null,
      *   Input?: string|null,
      *   InsertionMode?: MotionImageInsertionMode::*|null,
@@ -107,6 +136,16 @@ final class MotionImageInserter
     public static function create($input): self
     {
         return $input instanceof self ? $input : new self($input);
+    }
+
+    public function getDuration(): ?int
+    {
+        return $this->duration;
+    }
+
+    public function getEndTime(): ?string
+    {
+        return $this->endTime;
     }
 
     public function getFramerate(): ?MotionImageInsertionFramerate
@@ -151,6 +190,12 @@ final class MotionImageInserter
     public function requestBody(): array
     {
         $payload = [];
+        if (null !== $v = $this->duration) {
+            $payload['duration'] = $v;
+        }
+        if (null !== $v = $this->endTime) {
+            $payload['endTime'] = $v;
+        }
         if (null !== $v = $this->framerate) {
             $payload['framerate'] = $v->requestBody();
         }
