@@ -67,21 +67,8 @@ class GetIndexOutput extends Result
     {
         return new MetadataConfiguration([
             'nonFilterableMetadataKeys' => !isset($json['nonFilterableMetadataKeys']) ? null : $this->populateResultNonFilterableMetadataKeys($json['nonFilterableMetadataKeys']),
-            'textSearchConfigurations' => !isset($json['textSearchConfigurations']) ? null : $this->populateResultMetadataConfigurationTextSearchConfigurationsList($json['textSearchConfigurations']),
+            'textSearchConfigurations' => !isset($json['textSearchConfigurations']) ? null : $this->populateResultTextSearchConfigurations($json['textSearchConfigurations']),
         ]);
-    }
-
-    /**
-     * @return TextSearchConfiguration[]
-     */
-    private function populateResultMetadataConfigurationTextSearchConfigurationsList(array $json): array
-    {
-        $items = [];
-        foreach ($json as $item) {
-            $items[] = $this->populateResultTextSearchConfiguration($item);
-        }
-
-        return $items;
     }
 
     /**
@@ -107,5 +94,18 @@ class GetIndexOutput extends Result
             'language' => isset($json['language']) ? (!LanguageCode::exists((string) $json['language']) ? LanguageCode::UNKNOWN_TO_SDK : (string) $json['language']) : null,
             'status' => isset($json['status']) ? (!AnalyzerStatus::exists((string) $json['status']) ? AnalyzerStatus::UNKNOWN_TO_SDK : (string) $json['status']) : null,
         ]);
+    }
+
+    /**
+     * @return TextSearchConfiguration[]
+     */
+    private function populateResultTextSearchConfigurations(array $json): array
+    {
+        $items = [];
+        foreach ($json as $item) {
+            $items[] = $this->populateResultTextSearchConfiguration($item);
+        }
+
+        return $items;
     }
 }

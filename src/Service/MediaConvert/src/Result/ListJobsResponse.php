@@ -671,9 +671,6 @@ use AsyncAws\MediaConvert\ValueObject\XavcHdProfileSettings;
 use AsyncAws\MediaConvert\ValueObject\XavcSettings;
 
 /**
- * Successful list jobs requests return a JSON array of jobs. If you don't specify how they are ordered, you will
- * receive the most recently created first.
- *
  * @implements \IteratorAggregate<Job>
  */
 class ListJobsResponse extends Result implements \IteratorAggregate

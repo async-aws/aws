@@ -10,8 +10,6 @@ use AsyncAws\MediaConvert\MediaConvertClient;
 use AsyncAws\MediaConvert\ValueObject\Endpoint;
 
 /**
- * Successful describe endpoints requests will return your account API endpoint.
- *
  * @implements \IteratorAggregate<Endpoint>
  */
 class DescribeEndpointsResponse extends Result implements \IteratorAggregate

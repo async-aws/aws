@@ -48,8 +48,8 @@ final class Image
     /**
      * The semantic version of the image.
      *
-     * > The semantic version has four nodes: <major>.<minor>.<patch>/<build>. You can assign values
-     * > for the first three, and can filter on all of them.
+     * > The semantic version has four nodes: <major>.<minor>.<patch>/<build>. You can assign values for the first three,
+     * > and can filter on all of them.
      * >
      * > **Assignment:** For the first three nodes, you can assign any positive integer value, including zero. The upper
      * > limit is 2^30-1, or 1073741823, for each node. Image Builder automatically assigns the build number to the fourth

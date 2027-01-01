@@ -63,7 +63,6 @@ use AsyncAws\Athena\ValueObject\Tag;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 
 class AthenaClient extends AbstractApi
@@ -709,120 +708,8 @@ class AthenaClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://athena.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://athena.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-ca-central-1':
-                return [
-                    'endpoint' => 'https://athena-fips.ca-central-1.amazonaws.com',
-                    'signRegion' => 'ca-central-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-ca-west-1':
-                return [
-                    'endpoint' => 'https://athena-fips.ca-west-1.amazonaws.com',
-                    'signRegion' => 'ca-west-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-1':
-                return [
-                    'endpoint' => 'https://athena-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-2':
-                return [
-                    'endpoint' => 'https://athena-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-1':
-                return [
-                    'endpoint' => 'https://athena-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-2':
-                return [
-                    'endpoint' => 'https://athena-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-east-1':
-                return [
-                    'endpoint' => 'https://athena-fips.us-gov-east-1.amazonaws.com',
-                    'signRegion' => 'us-gov-east-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-west-1':
-                return [
-                    'endpoint' => 'https://athena-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-isoe-west-1':
-                return [
-                    'endpoint' => 'https://athena.eu-isoe-west-1.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1':
-                return [
-                    'endpoint' => 'https://athena.us-iso-east-1.c2s.ic.gov',
-                    'signRegion' => 'us-iso-east-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isob-east-1':
-                return [
-                    'endpoint' => 'https://athena.us-isob-east-1.sc2s.sgov.gov',
-                    'signRegion' => 'us-isob-east-1',
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => "https://athena.$region.csp.hci.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'athena',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://athena.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'athena',
-            'signVersions' => ['v4'],
-        ];
+        return 'athena';
     }
 }

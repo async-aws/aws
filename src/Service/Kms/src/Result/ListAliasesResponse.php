@@ -63,7 +63,7 @@ class ListAliasesResponse extends Result implements \IteratorAggregate
         $page = $this;
         while (true) {
             $page->initialize();
-            if ($page->truncated) {
+            if (null !== $page->nextMarker) {
                 $input->setMarker($page->nextMarker);
 
                 $this->registerPrefetch($nextPage = $client->listAliases($input));

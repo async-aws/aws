@@ -5,7 +5,6 @@ namespace AsyncAws\Iot;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Iot\Exception\InternalFailureException;
 use AsyncAws\Iot\Exception\InvalidRequestException;
@@ -525,77 +524,8 @@ class IotClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://iot.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'iot',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-ca-central-1':
-                return [
-                    'endpoint' => 'https://iot-fips.ca-central-1.amazonaws.com',
-                    'signRegion' => 'fips-ca-central-1',
-                    'signService' => 'iot',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-1':
-                return [
-                    'endpoint' => 'https://iot-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'fips-us-east-1',
-                    'signService' => 'iot',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-2':
-                return [
-                    'endpoint' => 'https://iot-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'fips-us-east-2',
-                    'signService' => 'iot',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-1':
-                return [
-                    'endpoint' => 'https://iot-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'fips-us-west-1',
-                    'signService' => 'iot',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-2':
-                return [
-                    'endpoint' => 'https://iot-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'fips-us-west-2',
-                    'signService' => 'iot',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-east-1':
-                return [
-                    'endpoint' => 'https://iot-fips.us-gov-east-1.amazonaws.com',
-                    'signRegion' => 'fips-us-gov-east-1',
-                    'signService' => 'iot',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-west-1':
-                return [
-                    'endpoint' => 'https://iot-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'fips-us-gov-west-1',
-                    'signService' => 'iot',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://iot.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'iot',
-            'signVersions' => ['v4'],
-        ];
+        return 'iot';
     }
 }

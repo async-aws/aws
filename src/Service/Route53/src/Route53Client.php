@@ -5,6 +5,7 @@ namespace AsyncAws\Route53;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\XmlAwsErrorFactory;
+use AsyncAws\Core\Exception\UnsupportedRegion;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Route53\Enum\HostedZoneType;
 use AsyncAws\Route53\Enum\RRType;
@@ -529,23 +530,7 @@ class Route53Client extends AbstractApi
         }
 
         switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => 'https://route53.amazonaws.com.cn',
-                    'signRegion' => 'cn-northwest-1',
-                    'signService' => 'route53',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-gov-east-1':
-            case 'us-gov-west-1':
-            case 'fips-aws-us-gov-global':
-                return [
-                    'endpoint' => 'https://route53.us-gov.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'route53',
-                    'signVersions' => ['v4'],
-                ];
+            case 'aws-global-fips':
             case 'fips-aws-global':
                 return [
                     'endpoint' => 'https://route53-fips.amazonaws.com',
@@ -553,37 +538,74 @@ class Route53Client extends AbstractApi
                     'signService' => 'route53',
                     'signVersions' => ['v4'],
                 ];
-            case 'eu-isoe-west-1':
+            case 'aws-us-gov-global-fips':
+            case 'fips-aws-us-gov-global':
                 return [
-                    'endpoint' => 'https://route53.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
+                    'endpoint' => 'https://route53.us-gov.amazonaws.com',
+                    'signRegion' => 'us-gov-west-1',
                     'signService' => 'route53',
                     'signVersions' => ['v4'],
                 ];
-            case 'us-iso-east-1':
-            case 'us-iso-west-1':
-                return [
-                    'endpoint' => 'https://route53.c2s.ic.gov',
-                    'signRegion' => 'us-iso-east-1',
-                    'signService' => 'route53',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isob-east-1':
-            case 'us-isob-west-1':
-                return [
-                    'endpoint' => 'https://route53.sc2s.sgov.gov',
-                    'signRegion' => 'us-isob-east-1',
-                    'signService' => 'route53',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => 'https://route53.csp.hci.ic.gov',
-                    'signRegion' => 'us-isof-south-1',
-                    'signService' => 'route53',
-                    'signVersions' => ['v4'],
-                ];
+        }
+
+        if (str_starts_with($region, 'fips-') || str_ends_with($region, '-fips')) {
+            throw new UnsupportedRegion(\sprintf('The region "%s" is not supported by "Route53".', $region));
+        }
+        if ('aws-cn-global' === $region || str_starts_with($region, 'cn-')) {
+            return [
+                'endpoint' => 'https://route53.amazonaws.com.cn',
+                'signRegion' => 'cn-northwest-1',
+                'signService' => 'route53',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-eusc-global' === $region || str_starts_with($region, 'eusc-')) {
+            return [
+                'endpoint' => 'https://route53.amazonaws.eu',
+                'signRegion' => 'eusc-de-east-1',
+                'signService' => 'route53',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-iso-global' === $region || str_starts_with($region, 'us-iso-')) {
+            return [
+                'endpoint' => 'https://route53.c2s.ic.gov',
+                'signRegion' => 'us-iso-east-1',
+                'signService' => 'route53',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-iso-b-global' === $region || str_starts_with($region, 'us-isob-')) {
+            return [
+                'endpoint' => 'https://route53.sc2s.sgov.gov',
+                'signRegion' => 'us-isob-east-1',
+                'signService' => 'route53',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-iso-e-global' === $region || str_starts_with($region, 'eu-isoe-')) {
+            return [
+                'endpoint' => 'https://route53.cloud.adc-e.uk',
+                'signRegion' => 'eu-isoe-west-1',
+                'signService' => 'route53',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-iso-f-global' === $region || str_starts_with($region, 'us-isof-')) {
+            return [
+                'endpoint' => 'https://route53.csp.hci.ic.gov',
+                'signRegion' => 'us-isof-south-1',
+                'signService' => 'route53',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-us-gov-global' === $region || str_starts_with($region, 'us-gov-')) {
+            return [
+                'endpoint' => 'https://route53.us-gov.amazonaws.com',
+                'signRegion' => 'us-gov-west-1',
+                'signService' => 'route53',
+                'signVersions' => ['v4'],
+            ];
         }
 
         return [

@@ -89,35 +89,9 @@ class CalculateRouteMatrixResponse extends Result
         $data = $response->toArray();
 
         $this->routeMatrix = $this->populateResultRouteMatrix($data['RouteMatrix'] ?? []);
-        $this->snappedDeparturePositions = empty($data['SnappedDeparturePositions']) ? [] : $this->populateResultCalculateRouteMatrixResponseSnappedDeparturePositionsList($data['SnappedDeparturePositions']);
-        $this->snappedDestinationPositions = empty($data['SnappedDestinationPositions']) ? [] : $this->populateResultCalculateRouteMatrixResponseSnappedDestinationPositionsList($data['SnappedDestinationPositions']);
+        $this->snappedDeparturePositions = empty($data['SnappedDeparturePositions']) ? [] : $this->populateResultPositionList($data['SnappedDeparturePositions']);
+        $this->snappedDestinationPositions = empty($data['SnappedDestinationPositions']) ? [] : $this->populateResultPositionList($data['SnappedDestinationPositions']);
         $this->summary = $this->populateResultCalculateRouteMatrixSummary($data['Summary']);
-    }
-
-    /**
-     * @return float[][]
-     */
-    private function populateResultCalculateRouteMatrixResponseSnappedDeparturePositionsList(array $json): array
-    {
-        $items = [];
-        foreach ($json as $item) {
-            $items[] = $this->populateResultPosition($item ?? []);
-        }
-
-        return $items;
-    }
-
-    /**
-     * @return float[][]
-     */
-    private function populateResultCalculateRouteMatrixResponseSnappedDestinationPositionsList(array $json): array
-    {
-        $items = [];
-        foreach ($json as $item) {
-            $items[] = $this->populateResultPosition($item ?? []);
-        }
-
-        return $items;
     }
 
     private function populateResultCalculateRouteMatrixSummary(array $json): CalculateRouteMatrixSummary
@@ -141,6 +115,19 @@ class CalculateRouteMatrixResponse extends Result
             if (null !== $a) {
                 $items[] = $a;
             }
+        }
+
+        return $items;
+    }
+
+    /**
+     * @return float[][]
+     */
+    private function populateResultPositionList(array $json): array
+    {
+        $items = [];
+        foreach ($json as $item) {
+            $items[] = $this->populateResultPosition($item ?? []);
         }
 
         return $items;

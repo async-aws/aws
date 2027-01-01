@@ -23,11 +23,11 @@ class CreateInvalidationRequestTest extends TestCase
         ]);
 
         $expected = '
-POST /2019-03-26/distribution/DistributionId/invalidation HTTP/1.1
+POST /2020-05-31/distribution/DistributionId/invalidation HTTP/1.1
 Content-Type: application/xml
 
 <?xml version="1.0" encoding="UTF-8"?>
-<InvalidationBatch xmlns="http://cloudfront.amazonaws.com/doc/2019-03-26/">
+<InvalidationBatch xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
    <Paths>
       <Quantity>1337</Quantity>
       <Items>

@@ -12,6 +12,10 @@
 - Throw `UnparsableResponse` instead of a `TypeError` when a required timestamp cannot be parsed
 - AWS enhancement: Documentation updates.
 
+### Fixed
+
+- Fix endpoint, which uses the domain `api.aws`.
+
 ## 2.1.0
 
 ### Added

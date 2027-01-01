@@ -5,7 +5,6 @@ namespace AsyncAws\Sns;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\XmlAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Core\Result;
 use AsyncAws\Sns\Exception\AuthorizationErrorException;
@@ -551,115 +550,17 @@ class SnsClient extends AbstractApi
         return new XmlAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getFipsServiceCode(string $region): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
+        if ('us-gov-east-1' === $region || 'us-gov-west-1' === $region) {
+            return 'sns';
         }
 
-        switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://sns.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://sns.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-ca-west-1':
-                return [
-                    'endpoint' => 'https://sns-fips.ca-west-1.amazonaws.com',
-                    'signRegion' => 'ca-west-1',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-1':
-                return [
-                    'endpoint' => 'https://sns-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-2':
-                return [
-                    'endpoint' => 'https://sns-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-1':
-                return [
-                    'endpoint' => 'https://sns-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-2':
-                return [
-                    'endpoint' => 'https://sns-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-east-1':
-                return [
-                    'endpoint' => 'https://sns.us-gov-east-1.amazonaws.com',
-                    'signRegion' => 'us-gov-east-1',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-west-1':
-                return [
-                    'endpoint' => 'https://sns.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-isoe-west-1':
-                return [
-                    'endpoint' => 'https://sns.eu-isoe-west-1.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1':
-            case 'us-iso-west-1':
-                return [
-                    'endpoint' => "https://sns.$region.c2s.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isob-east-1':
-            case 'us-isob-west-1':
-                return [
-                    'endpoint' => "https://sns.$region.sc2s.sgov.gov",
-                    'signRegion' => $region,
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => "https://sns.$region.csp.hci.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'sns',
-                    'signVersions' => ['v4'],
-                ];
-        }
+        return parent::getFipsServiceCode($region);
+    }
 
-        return [
-            'endpoint' => "https://sns.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'sns',
-            'signVersions' => ['v4'],
-        ];
+    protected function getServiceCode(): string
+    {
+        return 'sns';
     }
 }

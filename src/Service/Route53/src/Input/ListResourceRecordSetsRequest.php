@@ -66,11 +66,6 @@ final class ListResourceRecordSetsRequest extends Input
     private $startRecordIdentifier;
 
     /**
-     * (Optional) The maximum number of resource records sets to include in the response body for this request. If the
-     * response includes more than `maxitems` resource record sets, the value of the `IsTruncated` element in the response
-     * is `true`, and the values of the `NextRecordName` and `NextRecordType` elements in the response identify the first
-     * resource record set in the next group of `maxitems` resource record sets.
-     *
      * @var string|null
      */
     private $maxItems;
@@ -171,8 +166,8 @@ final class ListResourceRecordSetsRequest extends Input
             throw new InvalidArgument(\sprintf('Missing parameter "HostedZoneId" for "%s". The value cannot be null.', __CLASS__));
         }
         $v = preg_replace('#^(/hostedzone/|/change/|/delegationset/)#', '', $v);
-        $uri['Id'] = $v;
-        $uriString = '/2013-04-01/hostedzone/' . rawurlencode($uri['Id']) . '/rrset';
+        $uri['HostedZoneId'] = $v;
+        $uriString = '/2013-04-01/hostedzone/' . rawurlencode($uri['HostedZoneId']) . '/rrset';
 
         // Prepare Body
         $body = '';

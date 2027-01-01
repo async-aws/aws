@@ -2,6 +2,14 @@
 
 ## NOT RELEASED
 
+### Changed
+
+- Use the version `2020-05-31` of the API.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
+
 ## 1.1.0
 
 ### Dependency bumped

@@ -36,10 +36,6 @@ final class ListHostedZonesByNameRequest extends Input
     private $hostedZoneId;
 
     /**
-     * The maximum number of hosted zones to be included in the response body for this request. If you have more than
-     * `maxitems` hosted zones, then the value of the `IsTruncated` element in the response is true, and the values of
-     * `NextDNSName` and `NextHostedZoneId` specify the first hosted zone in the next group of `maxitems` hosted zones.
-     *
      * @var string|null
      */
     private $maxItems;

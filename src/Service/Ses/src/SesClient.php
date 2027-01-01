@@ -5,7 +5,6 @@ namespace AsyncAws\Ses;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Ses\Enum\DkimSigningAttributesOrigin;
 use AsyncAws\Ses\Exception\AccountSuspendedException;
@@ -288,97 +287,13 @@ class SesClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
-    {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://email.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'ses',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-ca-central-1':
-                return [
-                    'endpoint' => 'https://email-fips.ca-central-1.amazonaws.com',
-                    'signRegion' => 'ca-central-1',
-                    'signService' => 'ses',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-1':
-                return [
-                    'endpoint' => 'https://email-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'ses',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-2':
-                return [
-                    'endpoint' => 'https://email-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'ses',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-1':
-                return [
-                    'endpoint' => 'https://email-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 'ses',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-2':
-                return [
-                    'endpoint' => 'https://email-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'ses',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-east-1':
-                return [
-                    'endpoint' => 'https://email-fips.us-gov-east-1.amazonaws.com',
-                    'signRegion' => 'us-gov-east-1',
-                    'signService' => 'ses',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-west-1':
-                return [
-                    'endpoint' => 'https://email-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'ses',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://email.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'ses',
-            'signVersions' => ['v4'],
-        ];
-    }
-
     protected function getServiceCode(): string
     {
-        @trigger_error('Using the client with an old version of Core is deprecated. Run "composer update async-aws/core".', \E_USER_DEPRECATED);
-
         return 'email';
     }
 
     protected function getSignatureScopeName(): string
     {
-        @trigger_error('Using the client with an old version of Core is deprecated. Run "composer update async-aws/core".', \E_USER_DEPRECATED);
-
         return 'ses';
-    }
-
-    protected function getSignatureVersion(): string
-    {
-        @trigger_error('Using the client with an old version of Core is deprecated. Run "composer update async-aws/core".', \E_USER_DEPRECATED);
-
-        return 'v4';
     }
 }

@@ -10,6 +10,12 @@
 ### Changed
 
 - AWS enhancement: Documentation updates.
+- Use `NextMarker` instead of `IsTruncated` to find the last page of `ListHostedZones`.
+- Change default timeout of waiter `resourceRecordSetsChanged` from 1800 to 300 seconds.
+
+### Fixed
+
+- Fix endpoint of the Chinese, isolated and sovereign regions which were not listed in the client.
 
 ## 2.12.0
 

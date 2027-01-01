@@ -101,11 +101,10 @@ final class CreateTopicInput extends Input
      *     subscribed to an Amazon SQS endpoint.
      *
      *
-     * > The <ENDPOINT>SuccessFeedbackRoleArn and <ENDPOINT>FailureFeedbackRoleArn attributes are used to give
-     * > Amazon SNS write access to use CloudWatch Logs on your behalf. The <ENDPOINT>SuccessFeedbackSampleRate
-     * > attribute is for specifying the sample rate percentage (0-100) of successfully delivered messages. After you
-     * > configure the <ENDPOINT>FailureFeedbackRoleArn attribute, then all failed message deliveries generate
-     * > CloudWatch Logs.
+     * > The <ENDPOINT>SuccessFeedbackRoleArn and <ENDPOINT>FailureFeedbackRoleArn attributes are used to give Amazon SNS
+     * > write access to use CloudWatch Logs on your behalf. The <ENDPOINT>SuccessFeedbackSampleRate attribute is for
+     * > specifying the sample rate percentage (0-100) of successfully delivered messages. After you configure the
+     * > <ENDPOINT>FailureFeedbackRoleArn attribute, then all failed message deliveries generate CloudWatch Logs.
      *
      * The following attribute applies only to server-side encryption [^2]:
      *

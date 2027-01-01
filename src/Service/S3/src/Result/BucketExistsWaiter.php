@@ -11,7 +11,7 @@ use AsyncAws\S3\S3Client;
 
 class BucketExistsWaiter extends Waiter
 {
-    protected const WAIT_TIMEOUT = 100.0;
+    protected const WAIT_TIMEOUT = 300.0;
     protected const WAIT_DELAY = 5.0;
 
     protected function extractState(Response $response, ?HttpException $exception): string
@@ -20,15 +20,7 @@ class BucketExistsWaiter extends Waiter
             return self::STATE_SUCCESS;
         }
 
-        if (301 === $response->getStatusCode()) {
-            return self::STATE_SUCCESS;
-        }
-
-        if (403 === $response->getStatusCode()) {
-            return self::STATE_SUCCESS;
-        }
-
-        if (404 === $response->getStatusCode()) {
+        if (null !== $exception && 'NotFound' === $exception->getAwsCode()) {
             return self::STATE_PENDING;
         }
 

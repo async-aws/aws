@@ -12,7 +12,7 @@ use AsyncAws\Route53\Route53Client;
 
 class ResourceRecordSetsChangedWaiter extends Waiter
 {
-    protected const WAIT_TIMEOUT = 1800.0;
+    protected const WAIT_TIMEOUT = 300.0;
     protected const WAIT_DELAY = 30.0;
 
     protected function extractState(Response $response, ?HttpException $exception): string

@@ -19,8 +19,7 @@ final class InputVideoGenerator
     private $channels;
 
     /**
-     * Specify the duration, in milliseconds, for your video generator input.
-     * Enter an integer from 1 to 86400000.
+     * Specify the duration, in milliseconds, for your video generator input. Enter an integer from 1 to 86400000.
      *
      * @var int|null
      */
@@ -62,8 +61,8 @@ final class InputVideoGenerator
     private $imageInput;
 
     /**
-     * Specify the audio sample rate, in Hz, for the silent audio in your video generator input.
-     * Enter an integer from 32000 to 48000.
+     * Specify the audio sample rate, in Hz, for the silent audio in your video generator input. Enter an integer from 32000
+     * to 48000.
      *
      * @var int|null
      */

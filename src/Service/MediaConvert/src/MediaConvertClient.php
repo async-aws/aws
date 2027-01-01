@@ -5,7 +5,6 @@ namespace AsyncAws\MediaConvert;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\MediaConvert\Enum\BillingTagsSource;
 use AsyncAws\MediaConvert\Enum\DescribeEndpointsMode;
@@ -247,67 +246,30 @@ class MediaConvertClient extends AbstractApi
 
     protected function getEndpointMetadata(?string $region): array
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
         switch ($region) {
             case 'cn-northwest-1':
                 return [
-                    'endpoint' => 'https://mediaconvert.cn-northwest-1.amazonaws.com.cn',
-                    'signRegion' => 'cn-northwest-1',
-                    'signService' => 'mediaconvert',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-ca-central-1':
-                return [
-                    'endpoint' => 'https://mediaconvert-fips.ca-central-1.amazonaws.com',
-                    'signRegion' => 'ca-central-1',
-                    'signService' => 'mediaconvert',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-1':
-                return [
-                    'endpoint' => 'https://mediaconvert-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'mediaconvert',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-east-2':
-                return [
-                    'endpoint' => 'https://mediaconvert-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'mediaconvert',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-1':
-                return [
-                    'endpoint' => 'https://mediaconvert-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 'mediaconvert',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-west-2':
-                return [
-                    'endpoint' => 'https://mediaconvert-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'mediaconvert',
-                    'signVersions' => ['v4'],
-                ];
-            case 'fips-us-gov-west-1':
-                return [
-                    'endpoint' => 'https://mediaconvert.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
+                    'endpoint' => "https://subscribe.mediaconvert.$region.amazonaws.com.cn",
+                    'signRegion' => $region,
                     'signService' => 'mediaconvert',
                     'signVersions' => ['v4'],
                 ];
         }
 
-        return [
-            'endpoint' => "https://mediaconvert.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'mediaconvert',
-            'signVersions' => ['v4'],
-        ];
+        return parent::getEndpointMetadata($region);
+    }
+
+    protected function getFipsServiceCode(string $region): string
+    {
+        if (str_starts_with($region, 'us-gov-')) {
+            return 'mediaconvert';
+        }
+
+        return parent::getFipsServiceCode($region);
+    }
+
+    protected function getServiceCode(): string
+    {
+        return 'mediaconvert';
     }
 }

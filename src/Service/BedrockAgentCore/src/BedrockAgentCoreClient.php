@@ -15,7 +15,6 @@ use AsyncAws\BedrockAgentCore\Result\InvokeAgentRuntimeResponse;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 
 class BedrockAgentCoreClient extends AbstractApi
@@ -100,17 +99,8 @@ class BedrockAgentCoreClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        return [
-            'endpoint' => "https://bedrock-agentcore.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'bedrock-agentcore',
-            'signVersions' => ['v4'],
-        ];
+        return 'bedrock-agentcore';
     }
 }

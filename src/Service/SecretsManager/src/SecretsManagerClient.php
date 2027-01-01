@@ -5,7 +5,6 @@ namespace AsyncAws\SecretsManager;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRpcAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\SecretsManager\Enum\SortByType;
 use AsyncAws\SecretsManager\Enum\SortOrderType;
@@ -496,69 +495,8 @@ class SecretsManagerClient extends AbstractApi
         return new JsonRpcAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => "https://secretsmanager.$region.amazonaws.com.cn",
-                    'signRegion' => $region,
-                    'signService' => 'secretsmanager',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eusc-de-east-1':
-                return [
-                    'endpoint' => 'https://secretsmanager.eusc-de-east-1.amazonaws.eu',
-                    'signRegion' => 'eusc-de-east-1',
-                    'signService' => 'secretsmanager',
-                    'signVersions' => ['v4'],
-                ];
-            case 'eu-isoe-west-1':
-                return [
-                    'endpoint' => 'https://secretsmanager.eu-isoe-west-1.cloud.adc-e.uk',
-                    'signRegion' => 'eu-isoe-west-1',
-                    'signService' => 'secretsmanager',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1':
-            case 'us-iso-east-1-fips':
-            case 'us-iso-west-1':
-            case 'us-iso-west-1-fips':
-                return [
-                    'endpoint' => "https://secretsmanager.$region.c2s.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'secretsmanager',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isob-east-1':
-            case 'us-isob-east-1-fips':
-            case 'us-isob-west-1':
-                return [
-                    'endpoint' => "https://secretsmanager.$region.sc2s.sgov.gov",
-                    'signRegion' => $region,
-                    'signService' => 'secretsmanager',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => "https://secretsmanager.$region.csp.hci.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'secretsmanager',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://secretsmanager.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'secretsmanager',
-            'signVersions' => ['v4'],
-        ];
+        return 'secretsmanager';
     }
 }

@@ -28,13 +28,6 @@ final class Grantee
     private $id;
 
     /**
-     * Type of grantee.
-     *
-     * @var Type::*
-     */
-    private $type;
-
-    /**
      * URI of the grantee group.
      *
      * @var string|null
@@ -42,12 +35,19 @@ final class Grantee
     private $uri;
 
     /**
+     * Type of grantee.
+     *
+     * @var Type::*
+     */
+    private $type;
+
+    /**
      * @param array{
      *   DisplayName?: string|null,
      *   EmailAddress?: string|null,
      *   ID?: string|null,
-     *   Type: Type::*,
      *   URI?: string|null,
+     *   Type: Type::*,
      * } $input
      */
     public function __construct(array $input)
@@ -55,8 +55,8 @@ final class Grantee
         $this->displayName = $input['DisplayName'] ?? null;
         $this->emailAddress = $input['EmailAddress'] ?? null;
         $this->id = $input['ID'] ?? null;
-        $this->type = $input['Type'] ?? $this->throwException(new InvalidArgument('Missing required field "Type".'));
         $this->uri = $input['URI'] ?? null;
+        $this->type = $input['Type'] ?? $this->throwException(new InvalidArgument('Missing required field "Type".'));
     }
 
     /**
@@ -64,8 +64,8 @@ final class Grantee
      *   DisplayName?: string|null,
      *   EmailAddress?: string|null,
      *   ID?: string|null,
-     *   Type: Type::*,
      *   URI?: string|null,
+     *   Type: Type::*,
      * }|Grantee $input
      */
     public static function create($input): self
@@ -115,15 +115,15 @@ final class Grantee
         if (null !== $v = $this->id) {
             $node->appendChild($document->createElement('ID', $v));
         }
+        if (null !== $v = $this->uri) {
+            $node->appendChild($document->createElement('URI', $v));
+        }
         $v = $this->type;
         if (!Type::exists($v)) {
             /** @psalm-suppress NoValue */
             throw new InvalidArgument(\sprintf('Invalid parameter "xsi:type" for "%s". The value "%s" is not a valid "Type".', __CLASS__, $v));
         }
         $node->setAttribute('xsi:type', $v);
-        if (null !== $v = $this->uri) {
-            $node->appendChild($document->createElement('URI', $v));
-        }
     }
 
     /**

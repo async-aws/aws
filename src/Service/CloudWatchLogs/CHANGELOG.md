@@ -6,6 +6,11 @@
 
 - AWS api-change: Adds support for account-level retention policies in Amazon CloudWatch Logs. Customers can now use PutAccountPolicy with the new RETENTION POLICY type to set default log retention across all log groups in an account. Includes dry-run mode to preview the impact of policy changes before applying them.
 - AWS api-change: Adds account-level retention policies with dry run preview and the Essentials log group class to Amazon CloudWatch Logs
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
 
 ## 2.10.1
 

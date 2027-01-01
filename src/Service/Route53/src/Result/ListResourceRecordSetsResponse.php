@@ -73,8 +73,6 @@ class ListResourceRecordSetsResponse extends Result implements \IteratorAggregat
     private $nextRecordIdentifier;
 
     /**
-     * The maximum number of records you requested.
-     *
      * @var string
      */
     private $maxItems;

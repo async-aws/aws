@@ -48,11 +48,11 @@ final class DkimSigningAttributes
      *
      * - `AWS_SES` – Configure DKIM for the identity by using Easy DKIM.
      * - `EXTERNAL` – Configure DKIM for the identity by using Bring Your Own DKIM (BYODKIM).
-     * - `AWS_SES_<REGION>` – Configure DKIM for the identity by replicating the signing attributes of a parent
-     *   identity in another Amazon Web Services Region, using Deterministic Easy-DKIM (DEED) [^2]. Replace `<REGION>`
-     *   with the Amazon Web Services Region of the parent identity, in uppercase with each hyphen replaced by an
-     *   underscore. You can specify any Amazon Web Services Region in which Amazon SES supports DEED. For example, to
-     *   replicate from a parent identity in `us-east-1`, specify `AWS_SES_US_EAST_1`.
+     * - `AWS_SES_<REGION>` – Configure DKIM for the identity by replicating the signing attributes of a parent identity
+     *   in another Amazon Web Services Region, using Deterministic Easy-DKIM (DEED) [^2]. Replace `<REGION>` with the
+     *   Amazon Web Services Region of the parent identity, in uppercase with each hyphen replaced by an underscore. You can
+     *   specify any Amazon Web Services Region in which Amazon SES supports DEED. For example, to replicate from a parent
+     *   identity in `us-east-1`, specify `AWS_SES_US_EAST_1`.
      *
      *   > The parent identity must already exist in the specified Amazon Web Services Region and have Easy DKIM configured.
      *

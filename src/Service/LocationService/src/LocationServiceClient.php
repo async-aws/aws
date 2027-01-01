@@ -5,7 +5,6 @@ namespace AsyncAws\LocationService;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\LocationService\Enum\DistanceUnit;
 use AsyncAws\LocationService\Enum\OptimizationMode;
@@ -318,27 +317,8 @@ class LocationServiceClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'fips-us-gov-west-1':
-                return [
-                    'endpoint' => 'https://geo-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'geo',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        return [
-            'endpoint' => "https://geo.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'geo',
-            'signVersions' => ['v4'],
-        ];
+        return 'geo';
     }
 }

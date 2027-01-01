@@ -34,12 +34,10 @@ final class ProjectSource
      *   not be specified. If it is specified, CodePipeline ignores it. This is because CodePipeline uses the settings in a
      *   pipeline's source action instead of this value.
      * - For source code in an CodeCommit repository, the HTTPS clone URL to the repository that contains the source code
-     *   and the buildspec file (for example,
-     *   `https://git-codecommit.<region-ID>.amazonaws.com/v1/repos/<repo-name>`).
+     *   and the buildspec file (for example, `https://git-codecommit.<region-ID>.amazonaws.com/v1/repos/<repo-name>`).
      * - For source code in an Amazon S3 input bucket, one of the following.
      *
-     *   - The path to the ZIP file that contains the source code (for example,
-     *     `<bucket-name>/<path>/<object-name>.zip`).
+     *   - The path to the ZIP file that contains the source code (for example, `<bucket-name>/<path>/<object-name>.zip`).
      *   - The path to the folder that contains the source code (for example,
      *     `<bucket-name>/<path-to-source-code>/<folder>/`).
      *

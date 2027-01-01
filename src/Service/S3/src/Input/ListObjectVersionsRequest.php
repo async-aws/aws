@@ -47,9 +47,8 @@ final class ListObjectVersionsRequest extends Input
     /**
      * Sets the maximum number of keys returned in the response. By default, the action returns up to 1,000 key names. The
      * response might contain fewer keys but will never contain more. If additional keys satisfy the search criteria, but
-     * were not returned because `max-keys` was exceeded, the response contains
-     * `<isTruncated>true</isTruncated>`. To return the additional keys, see `key-marker` and
-     * `version-id-marker`.
+     * were not returned because `max-keys` was exceeded, the response contains `<isTruncated>true</isTruncated>`. To return
+     * the additional keys, see `key-marker` and `version-id-marker`.
      *
      * @var int|null
      */

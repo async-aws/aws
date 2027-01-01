@@ -5,7 +5,6 @@ namespace AsyncAws\TimestreamWrite;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRpcAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\TimestreamWrite\Exception\AccessDeniedException;
 use AsyncAws\TimestreamWrite\Exception\InternalServerException;
@@ -144,69 +143,22 @@ class TimestreamWriteClient extends AbstractApi
         return new JsonRpcAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getFipsServiceCode(string $region): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
+        if (str_starts_with($region, 'us-gov-')) {
+            return 'ingest.timestream';
         }
 
-        switch ($region) {
-            case 'ingest-us-east-1':
-                return [
-                    'endpoint' => 'https://ingest.timestream.ingest-us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'timestream',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ingest-us-east-2':
-                return [
-                    'endpoint' => 'https://ingest.timestream.ingest-us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'timestream',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ingest-us-west-2':
-                return [
-                    'endpoint' => 'https://ingest.timestream.ingest-us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'timestream',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ingest-fips-us-east-1':
-                return [
-                    'endpoint' => 'https://ingest.timestream-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'timestream',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ingest-fips-us-east-2':
-                return [
-                    'endpoint' => 'https://ingest.timestream-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'timestream',
-                    'signVersions' => ['v4'],
-                ];
-            case 'ingest-fips-us-west-2':
-                return [
-                    'endpoint' => 'https://ingest.timestream-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'timestream',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-gov-west-1-fips':
-                return [
-                    'endpoint' => 'https://ingest.timestream.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'timestream',
-                    'signVersions' => ['v4'],
-                ];
-        }
+        return parent::getFipsServiceCode($region);
+    }
 
-        return [
-            'endpoint' => "https://ingest.timestream.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'timestream',
-            'signVersions' => ['v4'],
-        ];
+    protected function getServiceCode(): string
+    {
+        return 'ingest.timestream';
+    }
+
+    protected function getSignatureScopeName(): string
+    {
+        return 'timestream';
     }
 }

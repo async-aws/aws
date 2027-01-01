@@ -5,8 +5,8 @@ namespace AsyncAws\CloudFront\ValueObject;
 use AsyncAws\Core\Exception\InvalidArgument;
 
 /**
- * A complex type that contains information about the objects that you want to invalidate. For more information, see
- * Specifying the Objects to Invalidate [^1] in the *Amazon CloudFront Developer Guide*.
+ * A complex type that contains information about the objects that you want to invalidate using paths and tags. For more
+ * information, see Specifying the Objects to Invalidate [^1] in the *Amazon CloudFront Developer Guide*.
  *
  * [^1]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects
  */
@@ -20,7 +20,7 @@ final class Paths
     private $quantity;
 
     /**
-     * A complex type that contains a list of the paths that you want to invalidate.
+     * A complex type that contains a list of the paths and tags that you want to invalidate.
      *
      * @var string[]|null
      */

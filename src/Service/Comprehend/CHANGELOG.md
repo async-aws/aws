@@ -5,6 +5,15 @@
 ### Added
 
 - AWS api-change: Fix `InternalServerException` base exception from `ClientException` to `ServerException`
+- Support FIPS endpoints in all regions, with `fips-<region>` or `<region>-fips`.
+
+### Dependency bumped
+
+- Require `async-aws/core` 1.31 or later.
+
+### Changed
+
+- Stop throwing `UnsupportedRegion` for unknown regions.
 
 ## 1.5.1
 

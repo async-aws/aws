@@ -20,7 +20,6 @@ use AsyncAws\BedrockRuntime\Result\InvokeModelResponse;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
-use AsyncAws\Core\Configuration;
 use AsyncAws\Core\RequestContext;
 
 class BedrockRuntimeClient extends AbstractApi
@@ -101,17 +100,13 @@ class BedrockRuntimeClient extends AbstractApi
         return new JsonRestAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
+        return 'bedrock-runtime';
+    }
 
-        return [
-            'endpoint' => "https://bedrock-runtime.$region.amazonaws.com",
-            'signRegion' => $region,
-            'signService' => 'bedrock',
-            'signVersions' => ['v4'],
-        ];
+    protected function getSignatureScopeName(): string
+    {
+        return 'bedrock';
     }
 }

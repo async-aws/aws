@@ -5,8 +5,6 @@ namespace AsyncAws\Translate;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRpcAwsErrorFactory;
-use AsyncAws\Core\Configuration;
-use AsyncAws\Core\Exception\UnsupportedRegion;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Translate\Exception\DetectedLanguageLowConfidenceException;
 use AsyncAws\Translate\Exception\InternalServerException;
@@ -71,95 +69,8 @@ class TranslateClient extends AbstractApi
         return new JsonRpcAwsErrorFactory();
     }
 
-    protected function getEndpointMetadata(?string $region): array
+    protected function getServiceCode(): string
     {
-        if (null === $region) {
-            $region = Configuration::DEFAULT_REGION;
-        }
-
-        switch ($region) {
-            case 'ap-east-1':
-            case 'ap-northeast-1':
-            case 'ap-northeast-2':
-            case 'ap-south-1':
-            case 'ap-southeast-1':
-            case 'ap-southeast-2':
-            case 'ca-central-1':
-            case 'eu-central-1':
-            case 'eu-north-1':
-            case 'eu-west-1':
-            case 'eu-west-2':
-            case 'eu-west-3':
-            case 'us-east-1':
-            case 'us-east-2':
-            case 'us-gov-west-1':
-            case 'us-west-1':
-            case 'us-west-2':
-                return [
-                    'endpoint' => "https://translate.$region.amazonaws.com",
-                    'signRegion' => $region,
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-east-1-fips':
-                return [
-                    'endpoint' => 'https://translate-fips.us-east-1.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-east-2-fips':
-                return [
-                    'endpoint' => 'https://translate-fips.us-east-2.amazonaws.com',
-                    'signRegion' => 'us-east-2',
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-west-1-fips':
-                return [
-                    'endpoint' => 'https://translate-fips.us-west-1.amazonaws.com',
-                    'signRegion' => 'us-west-1',
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-west-2-fips':
-                return [
-                    'endpoint' => 'https://translate-fips.us-west-2.amazonaws.com',
-                    'signRegion' => 'us-west-2',
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-gov-west-1-fips':
-                return [
-                    'endpoint' => 'https://translate-fips.us-gov-west-1.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1':
-                return [
-                    'endpoint' => 'https://translate.us-iso-east-1.c2s.ic.gov',
-                    'signRegion' => 'us-iso-east-1',
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => "https://translate.$region.csp.hci.ic.gov",
-                    'signRegion' => $region,
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-iso-east-1-fips':
-                return [
-                    'endpoint' => 'https://translate-fips.us-iso-east-1.c2s.ic.gov',
-                    'signRegion' => 'us-iso-east-1',
-                    'signService' => 'translate',
-                    'signVersions' => ['v4'],
-                ];
-        }
-
-        throw new UnsupportedRegion(\sprintf('The region "%s" is not supported by "Translate".', $region));
+        return 'translate';
     }
 }

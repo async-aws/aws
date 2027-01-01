@@ -5,6 +5,7 @@ namespace AsyncAws\Iam;
 use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\XmlAwsErrorFactory;
+use AsyncAws\Core\Exception\UnsupportedRegion;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\Core\Result;
 use AsyncAws\Iam\Exception\ConcurrentModificationException;
@@ -567,70 +568,82 @@ class IamClient extends AbstractApi
         }
 
         switch ($region) {
-            case 'cn-north-1':
-            case 'cn-northwest-1':
-                return [
-                    'endpoint' => 'https://iam.cn-north-1.amazonaws.com.cn',
-                    'signRegion' => 'cn-north-1',
-                    'signService' => 'iam',
-                    'signVersions' => ['v4'],
-                ];
-            case 'iam':
-                return [
-                    'endpoint' => 'https://iam.iam.amazonaws.com',
-                    'signRegion' => 'us-east-1',
-                    'signService' => 'iam',
-                    'signVersions' => ['v4'],
-                ];
-            case 'iam-govcloud':
-                return [
-                    'endpoint' => 'https://iam.iam-govcloud.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'iam',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-gov-east-1':
-            case 'us-gov-west-1':
-            case 'aws-us-gov-global-fips':
-            case 'iam-govcloud-fips':
-                return [
-                    'endpoint' => 'https://iam.us-gov.amazonaws.com',
-                    'signRegion' => 'us-gov-west-1',
-                    'signService' => 'iam',
-                    'signVersions' => ['v4'],
-                ];
             case 'aws-global-fips':
-            case 'iam-fips':
+            case 'fips-aws-global':
                 return [
                     'endpoint' => 'https://iam-fips.amazonaws.com',
                     'signRegion' => 'us-east-1',
                     'signService' => 'iam',
                     'signVersions' => ['v4'],
                 ];
-            case 'us-iso-east-1':
-            case 'us-iso-west-1':
+            case 'aws-us-gov-global-fips':
+            case 'fips-aws-us-gov-global':
                 return [
-                    'endpoint' => 'https://iam.us-iso-east-1.c2s.ic.gov',
-                    'signRegion' => 'us-iso-east-1',
+                    'endpoint' => 'https://iam.us-gov.amazonaws.com',
+                    'signRegion' => 'us-gov-west-1',
                     'signService' => 'iam',
                     'signVersions' => ['v4'],
                 ];
-            case 'us-isob-east-1':
-            case 'us-isob-west-1':
-                return [
-                    'endpoint' => 'https://iam.us-isob-east-1.sc2s.sgov.gov',
-                    'signRegion' => 'us-isob-east-1',
-                    'signService' => 'iam',
-                    'signVersions' => ['v4'],
-                ];
-            case 'us-isof-east-1':
-            case 'us-isof-south-1':
-                return [
-                    'endpoint' => 'https://iam.us-isof-south-1.csp.hci.ic.gov',
-                    'signRegion' => 'us-isof-south-1',
-                    'signService' => 'iam',
-                    'signVersions' => ['v4'],
-                ];
+        }
+
+        if (str_starts_with($region, 'fips-') || str_ends_with($region, '-fips')) {
+            throw new UnsupportedRegion(\sprintf('The region "%s" is not supported by "Iam".', $region));
+        }
+        if ('aws-cn-global' === $region || str_starts_with($region, 'cn-')) {
+            return [
+                'endpoint' => 'https://iam.cn-north-1.amazonaws.com.cn',
+                'signRegion' => 'cn-north-1',
+                'signService' => 'iam',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-eusc-global' === $region || str_starts_with($region, 'eusc-')) {
+            return [
+                'endpoint' => 'https://iam.eusc-de-east-1.amazonaws.eu',
+                'signRegion' => 'eusc-de-east-1',
+                'signService' => 'iam',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-iso-global' === $region || str_starts_with($region, 'us-iso-')) {
+            return [
+                'endpoint' => 'https://iam.us-iso-east-1.c2s.ic.gov',
+                'signRegion' => 'us-iso-east-1',
+                'signService' => 'iam',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-iso-b-global' === $region || str_starts_with($region, 'us-isob-')) {
+            return [
+                'endpoint' => 'https://iam.us-isob-east-1.sc2s.sgov.gov',
+                'signRegion' => 'us-isob-east-1',
+                'signService' => 'iam',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-iso-e-global' === $region || str_starts_with($region, 'eu-isoe-')) {
+            return [
+                'endpoint' => 'https://iam.eu-isoe-west-1.cloud.adc-e.uk',
+                'signRegion' => 'eu-isoe-west-1',
+                'signService' => 'iam',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-iso-f-global' === $region || str_starts_with($region, 'us-isof-')) {
+            return [
+                'endpoint' => 'https://iam.us-isof-south-1.csp.hci.ic.gov',
+                'signRegion' => 'us-isof-south-1',
+                'signService' => 'iam',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if ('aws-us-gov-global' === $region || str_starts_with($region, 'us-gov-')) {
+            return [
+                'endpoint' => 'https://iam.us-gov.amazonaws.com',
+                'signRegion' => 'us-gov-west-1',
+                'signService' => 'iam',
+                'signVersions' => ['v4'],
+            ];
         }
 
         return [

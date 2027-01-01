@@ -133,8 +133,7 @@ final class DvbSubDestinationSettings
     private $fontFileBold;
 
     /**
-     * Specify a bold italic TrueType font file to use when rendering your output captions.
-     * Enter an S3, HTTP, or HTTPS URL.
+     * Specify a bold italic TrueType font file to use when rendering your output captions. Enter an S3, HTTP, or HTTPS URL.
      * When you do, you must also separately specify a regular, a bold, and an italic font file.
      *
      * @var string|null
@@ -158,16 +157,16 @@ final class DvbSubDestinationSettings
     private $fontFileRegular;
 
     /**
-     * Specify the opacity of the burned-in captions. 255 is opaque; 0 is transparent.
-     * Within your job settings, all of your DVB-Sub settings must be identical.
+     * Specify the opacity of the burned-in captions. 255 is opaque; 0 is transparent. Within your job settings, all of your
+     * DVB-Sub settings must be identical.
      *
      * @var int|null
      */
     private $fontOpacity;
 
     /**
-     * Specify the Font resolution in DPI (dots per inch).
-     * Within your job settings, all of your DVB-Sub settings must be identical.
+     * Specify the Font resolution in DPI (dots per inch). Within your job settings, all of your DVB-Sub settings must be
+     * identical.
      *
      * @var int|null
      */

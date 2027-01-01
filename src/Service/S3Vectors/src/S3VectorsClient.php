@@ -6,6 +6,7 @@ use AsyncAws\Core\AbstractApi;
 use AsyncAws\Core\AwsError\AwsErrorFactoryInterface;
 use AsyncAws\Core\AwsError\JsonRestAwsErrorFactory;
 use AsyncAws\Core\Configuration;
+use AsyncAws\Core\Exception\UnsupportedRegion;
 use AsyncAws\Core\RequestContext;
 use AsyncAws\S3Vectors\Enum\DataType;
 use AsyncAws\S3Vectors\Enum\DistanceMetric;
@@ -725,8 +726,60 @@ class S3VectorsClient extends AbstractApi
             $region = Configuration::DEFAULT_REGION;
         }
 
+        if (str_starts_with($region, 'fips-') || str_ends_with($region, '-fips')) {
+            throw new UnsupportedRegion(\sprintf('The region "%s" is not supported by "S3Vectors".', $region));
+        }
+        if (str_starts_with($region, 'cn-')) {
+            return [
+                'endpoint' => "https://s3vectors.$region.api.amazonwebservices.com.cn",
+                'signRegion' => $region,
+                'signService' => 's3vectors',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if (str_starts_with($region, 'eusc-')) {
+            return [
+                'endpoint' => "https://s3vectors.$region.api.amazonwebservices.eu",
+                'signRegion' => $region,
+                'signService' => 's3vectors',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if (str_starts_with($region, 'us-iso-')) {
+            return [
+                'endpoint' => "https://s3vectors.$region.api.aws.ic.gov",
+                'signRegion' => $region,
+                'signService' => 's3vectors',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if (str_starts_with($region, 'us-isob-')) {
+            return [
+                'endpoint' => "https://s3vectors.$region.api.aws.scloud",
+                'signRegion' => $region,
+                'signService' => 's3vectors',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if (str_starts_with($region, 'eu-isoe-')) {
+            return [
+                'endpoint' => "https://s3vectors.$region.api.cloud-aws.adc-e.uk",
+                'signRegion' => $region,
+                'signService' => 's3vectors',
+                'signVersions' => ['v4'],
+            ];
+        }
+        if (str_starts_with($region, 'us-isof-')) {
+            return [
+                'endpoint' => "https://s3vectors.$region.api.aws.hci.ic.gov",
+                'signRegion' => $region,
+                'signService' => 's3vectors',
+                'signVersions' => ['v4'],
+            ];
+        }
+
         return [
-            'endpoint' => "https://s3vectors.$region.amazonaws.com",
+            'endpoint' => "https://s3vectors.$region.api.aws",
             'signRegion' => $region,
             'signService' => 's3vectors',
             'signVersions' => ['v4'],
