@@ -25,6 +25,13 @@ final class MxfSettings
     private $afdSignaling;
 
     /**
+     * Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF profile to AS-10.
+     *
+     * @var MxfAs10ProfileSettings|null
+     */
+    private $as10ProfileSettings;
+
+    /**
      * Specify the MXF profile, also called shim, for this output. To automatically select a profile according to your
      * output video codec and resolution, leave blank. For a list of codecs supported with each MXF profile, see
      * https://docs.aws.amazon.com/mediaconvert/latest/ug/codecs-supported-with-each-mxf-profile.html. For more information
@@ -54,6 +61,7 @@ final class MxfSettings
     /**
      * @param array{
      *   AfdSignaling?: MxfAfdSignaling::*|null,
+     *   As10ProfileSettings?: MxfAs10ProfileSettings|array|null,
      *   Profile?: MxfProfile::*|null,
      *   UncompressedAudioWrapping?: MxfUncompressedAudioWrapping::*|null,
      *   XavcProfileSettings?: MxfXavcProfileSettings|array|null,
@@ -62,6 +70,7 @@ final class MxfSettings
     public function __construct(array $input)
     {
         $this->afdSignaling = $input['AfdSignaling'] ?? null;
+        $this->as10ProfileSettings = isset($input['As10ProfileSettings']) ? MxfAs10ProfileSettings::create($input['As10ProfileSettings']) : null;
         $this->profile = $input['Profile'] ?? null;
         $this->uncompressedAudioWrapping = $input['UncompressedAudioWrapping'] ?? null;
         $this->xavcProfileSettings = isset($input['XavcProfileSettings']) ? MxfXavcProfileSettings::create($input['XavcProfileSettings']) : null;
@@ -70,6 +79,7 @@ final class MxfSettings
     /**
      * @param array{
      *   AfdSignaling?: MxfAfdSignaling::*|null,
+     *   As10ProfileSettings?: MxfAs10ProfileSettings|array|null,
      *   Profile?: MxfProfile::*|null,
      *   UncompressedAudioWrapping?: MxfUncompressedAudioWrapping::*|null,
      *   XavcProfileSettings?: MxfXavcProfileSettings|array|null,
@@ -86,6 +96,11 @@ final class MxfSettings
     public function getAfdSignaling(): ?string
     {
         return $this->afdSignaling;
+    }
+
+    public function getAs10ProfileSettings(): ?MxfAs10ProfileSettings
+    {
+        return $this->as10ProfileSettings;
     }
 
     /**
@@ -121,6 +136,9 @@ final class MxfSettings
                 throw new InvalidArgument(\sprintf('Invalid parameter "afdSignaling" for "%s". The value "%s" is not a valid "MxfAfdSignaling".', __CLASS__, $v));
             }
             $payload['afdSignaling'] = $v;
+        }
+        if (null !== $v = $this->as10ProfileSettings) {
+            $payload['as10ProfileSettings'] = $v->requestBody();
         }
         if (null !== $v = $this->profile) {
             if (!MxfProfile::exists($v)) {

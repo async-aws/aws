@@ -2,6 +2,7 @@
 
 namespace AsyncAws\CognitoIdentityProvider;
 
+use AsyncAws\CognitoIdentityProvider\Enum\AdminResetUserPasswordMessageActionType;
 use AsyncAws\CognitoIdentityProvider\Enum\AuthFlowType;
 use AsyncAws\CognitoIdentityProvider\Enum\ChallengeNameType;
 use AsyncAws\CognitoIdentityProvider\Enum\DeliveryMediumType;
@@ -734,6 +735,7 @@ class CognitoIdentityProviderClient extends AbstractApi
      *   UserPoolId: string,
      *   Username: string,
      *   ClientMetadata?: array<string, string>|null,
+     *   MessageAction?: AdminResetUserPasswordMessageActionType::*|null,
      *   '@region'?: string|null,
      * }|AdminResetUserPasswordRequest $input
      *

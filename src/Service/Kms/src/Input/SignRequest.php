@@ -40,7 +40,7 @@ final class SignRequest extends Input
      * message digest.
      *
      * If you provide a message digest, use the `DIGEST` value of `MessageType` to prevent the digest from being hashed
-     * again while signing.
+     * again while signing. For ED25519_PH_SHA_512, provide the SHA-512 digest and use the `PRE_HASH` value instead.
      *
      * @required
      *
@@ -51,28 +51,37 @@ final class SignRequest extends Input
     /**
      * Tells KMS whether the value of the `Message` parameter should be hashed as part of the signing algorithm. Use `RAW`
      * for unhashed messages; use `DIGEST` for message digests, which are already hashed; use `EXTERNAL_MU` for 64-byte
-     * representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2.
+     * representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the 64-byte
+     * SHA-512 digest of a message used in ED25519_PH_SHA_512 (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.
      *
      * When the value of `MessageType` is `RAW`, KMS uses the standard signing algorithm, which begins with a hash function.
      * When the value is `DIGEST`, KMS skips the hashing step in the signing algorithm. When the value is `EXTERNAL_MU` KMS
-     * skips the concatenated hashing of the public key hash and the message done in the ML-DSA signing algorithm.
+     * skips the concatenated hashing of the public key hash and the message done in the ML-DSA signing algorithm. When the
+     * value is `PRE_HASH`, KMS skips the SHA-512 hash of the message done in the HashEdDSA signing algorithm.
      *
-     * ! Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the `Message` parameter is a message digest. If you
-     * ! use the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.
+     * ! Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the value of the `Message` parameter is a message
+     * ! digest. If you use the `DIGEST` value with an unhashed message, the security of the signing operation can be
+     * ! compromised.
      *
      * When using ECC_NIST_EDWARDS25519 KMS keys:
      *
-     * - ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`
-     * - ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`
+     * - The ED25519_SHA_512 signing algorithm requires `MessageType:RAW`.
+     * - The ED25519_PH_SHA_512 signing algorithm accepts `MessageType:RAW` for a full message and `MessageType:PRE_HASH`
+     *   for the 64-byte SHA-512 digest of a message. Both produce the same standard HashEdDSA signature. Use `PRE_HASH` to
+     *   sign messages larger than 4096 bytes.
      *
      * ! When you specify the ED25519_PH_SHA_512 signing algorithm with `MessageType:DIGEST`, KMS still performs the SHA-512
      * ! prehash described in Step 1 of Section 7.8.1 in FIPS 186-5 [^1]. This means the input is hashed twice: once by you
-     * ! and once by KMS.
+     * ! and once by KMS. To sign a SHA-512 digest without hashing it again, use `MessageType:PRE_HASH`.
      *
      * When the value of `MessageType` is `DIGEST`, the length of the `Message` value must match the length of hashed
      * messages for the specified signing algorithm.
      *
      * When the value of `MessageType` is `EXTERNAL_MU` the length of the `Message` value must be 64 bytes.
+     *
+     * When the value of `MessageType` is `PRE_HASH`, the signing algorithm must be ED25519_PH_SHA_512 and the length of the
+     * `Message` value must be 64 bytes. In the China Regions, ED25519_PH_SHA_512 supports only `MessageType:DIGEST`. `RAW`
+     * and `PRE_HASH` are not available.
      *
      * You can submit a message digest and omit the `MessageType` or specify `RAW` so the digest is hashed again while
      * signing. However, this can cause verification failures when verifying with a system that assumes a single hash.

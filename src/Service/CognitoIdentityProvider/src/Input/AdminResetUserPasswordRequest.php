@@ -2,6 +2,7 @@
 
 namespace AsyncAws\CognitoIdentityProvider\Input;
 
+use AsyncAws\CognitoIdentityProvider\Enum\AdminResetUserPasswordMessageActionType;
 use AsyncAws\Core\Exception\InvalidArgument;
 use AsyncAws\Core\Input;
 use AsyncAws\Core\Request;
@@ -60,10 +61,19 @@ final class AdminResetUserPasswordRequest extends Input
     private $clientMetadata;
 
     /**
+     * Set to `SUPPRESS` to suppress sending the password-reset message. Set to `SEND`, or omit this parameter, to send the
+     * user a message with a password-reset code. You can specify only one value.
+     *
+     * @var AdminResetUserPasswordMessageActionType::*|null
+     */
+    private $messageAction;
+
+    /**
      * @param array{
      *   UserPoolId?: string,
      *   Username?: string,
      *   ClientMetadata?: array<string, string>|null,
+     *   MessageAction?: AdminResetUserPasswordMessageActionType::*|null,
      *   '@region'?: string|null,
      * } $input
      */
@@ -72,6 +82,7 @@ final class AdminResetUserPasswordRequest extends Input
         $this->userPoolId = $input['UserPoolId'] ?? null;
         $this->username = $input['Username'] ?? null;
         $this->clientMetadata = $input['ClientMetadata'] ?? null;
+        $this->messageAction = $input['MessageAction'] ?? null;
         parent::__construct($input);
     }
 
@@ -80,6 +91,7 @@ final class AdminResetUserPasswordRequest extends Input
      *   UserPoolId?: string,
      *   Username?: string,
      *   ClientMetadata?: array<string, string>|null,
+     *   MessageAction?: AdminResetUserPasswordMessageActionType::*|null,
      *   '@region'?: string|null,
      * }|AdminResetUserPasswordRequest $input
      */
@@ -94,6 +106,14 @@ final class AdminResetUserPasswordRequest extends Input
     public function getClientMetadata(): array
     {
         return $this->clientMetadata ?? [];
+    }
+
+    /**
+     * @return AdminResetUserPasswordMessageActionType::*|null
+     */
+    public function getMessageAction(): ?string
+    {
+        return $this->messageAction;
     }
 
     public function getUserPoolId(): ?string
@@ -142,6 +162,16 @@ final class AdminResetUserPasswordRequest extends Input
         return $this;
     }
 
+    /**
+     * @param AdminResetUserPasswordMessageActionType::*|null $value
+     */
+    public function setMessageAction(?string $value): self
+    {
+        $this->messageAction = $value;
+
+        return $this;
+    }
+
     public function setUserPoolId(?string $value): self
     {
         $this->userPoolId = $value;
@@ -176,6 +206,13 @@ final class AdminResetUserPasswordRequest extends Input
                     $payload['ClientMetadata'][$name] = $mv;
                 }
             }
+        }
+        if (null !== $v = $this->messageAction) {
+            if (!AdminResetUserPasswordMessageActionType::exists($v)) {
+                /** @psalm-suppress NoValue */
+                throw new InvalidArgument(\sprintf('Invalid parameter "MessageAction" for "%s". The value "%s" is not a valid "AdminResetUserPasswordMessageActionType".', __CLASS__, $v));
+            }
+            $payload['MessageAction'] = $v;
         }
 
         return $payload;

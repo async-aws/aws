@@ -87,6 +87,7 @@ use AsyncAws\MediaConvert\Enum\ChromaPositionMode;
 use AsyncAws\MediaConvert\Enum\CmafClientCache;
 use AsyncAws\MediaConvert\Enum\CmafCodecSpecification;
 use AsyncAws\MediaConvert\Enum\CmafEncryptionType;
+use AsyncAws\MediaConvert\Enum\CmafFinalSegmentFill;
 use AsyncAws\MediaConvert\Enum\CmafImageBasedTrickPlay;
 use AsyncAws\MediaConvert\Enum\CmafInitializationVectorInManifest;
 use AsyncAws\MediaConvert\Enum\CmafIntervalCadence;
@@ -122,6 +123,7 @@ use AsyncAws\MediaConvert\Enum\ColorSpaceUsage;
 use AsyncAws\MediaConvert\Enum\ContainerType;
 use AsyncAws\MediaConvert\Enum\CopyProtectionAction;
 use AsyncAws\MediaConvert\Enum\DashAdaptationSetGrouping;
+use AsyncAws\MediaConvert\Enum\DashIsoFinalSegmentFill;
 use AsyncAws\MediaConvert\Enum\DashIsoGroupAudioChannelConfigSchemeIdUri;
 use AsyncAws\MediaConvert\Enum\DashIsoHbbtvCompliance;
 use AsyncAws\MediaConvert\Enum\DashIsoImageBasedTrickPlay;
@@ -266,6 +268,7 @@ use AsyncAws\MediaConvert\Enum\HlsCodecSpecification;
 use AsyncAws\MediaConvert\Enum\HlsDescriptiveVideoServiceFlag;
 use AsyncAws\MediaConvert\Enum\HlsDirectoryStructure;
 use AsyncAws\MediaConvert\Enum\HlsEncryptionType;
+use AsyncAws\MediaConvert\Enum\HlsFinalSegmentFill;
 use AsyncAws\MediaConvert\Enum\HlsIFrameOnlyManifest;
 use AsyncAws\MediaConvert\Enum\HlsImageBasedTrickPlay;
 use AsyncAws\MediaConvert\Enum\HlsInitializationVectorInManifest;
@@ -362,6 +365,7 @@ use AsyncAws\MediaConvert\Enum\MsSmoothAudioDeduplication;
 use AsyncAws\MediaConvert\Enum\MsSmoothFragmentLengthControl;
 use AsyncAws\MediaConvert\Enum\MsSmoothManifestEncoding;
 use AsyncAws\MediaConvert\Enum\MxfAfdSignaling;
+use AsyncAws\MediaConvert\Enum\MxfAs10ShimName;
 use AsyncAws\MediaConvert\Enum\MxfProfile;
 use AsyncAws\MediaConvert\Enum\MxfUncompressedAudioWrapping;
 use AsyncAws\MediaConvert\Enum\MxfXavcDurationMode;
@@ -596,6 +600,7 @@ use AsyncAws\MediaConvert\ValueObject\MsSmoothEncryptionSettings;
 use AsyncAws\MediaConvert\ValueObject\MsSmoothGroupSettings;
 use AsyncAws\MediaConvert\ValueObject\MultiViewInput;
 use AsyncAws\MediaConvert\ValueObject\MultiViewSettings;
+use AsyncAws\MediaConvert\ValueObject\MxfAs10ProfileSettings;
 use AsyncAws\MediaConvert\ValueObject\MxfSettings;
 use AsyncAws\MediaConvert\ValueObject\MxfXavcProfileSettings;
 use AsyncAws\MediaConvert\ValueObject\NexGuardFileMarkerSettings;
@@ -1126,6 +1131,7 @@ class GetJobResponse extends Result
             'Destination' => isset($json['destination']) ? (string) $json['destination'] : null,
             'DestinationSettings' => empty($json['destinationSettings']) ? null : $this->populateResultDestinationSettings($json['destinationSettings']),
             'Encryption' => empty($json['encryption']) ? null : $this->populateResultCmafEncryptionSettings($json['encryption']),
+            'FinalSegmentFill' => isset($json['finalSegmentFill']) ? (!CmafFinalSegmentFill::exists((string) $json['finalSegmentFill']) ? CmafFinalSegmentFill::UNKNOWN_TO_SDK : (string) $json['finalSegmentFill']) : null,
             'FragmentLength' => isset($json['fragmentLength']) ? (int) $json['fragmentLength'] : null,
             'ImageBasedTrickPlay' => isset($json['imageBasedTrickPlay']) ? (!CmafImageBasedTrickPlay::exists((string) $json['imageBasedTrickPlay']) ? CmafImageBasedTrickPlay::UNKNOWN_TO_SDK : (string) $json['imageBasedTrickPlay']) : null,
             'ImageBasedTrickPlaySettings' => empty($json['imageBasedTrickPlaySettings']) ? null : $this->populateResultCmafImageBasedTrickPlaySettings($json['imageBasedTrickPlaySettings']),
@@ -1267,6 +1273,7 @@ class GetJobResponse extends Result
             'Destination' => isset($json['destination']) ? (string) $json['destination'] : null,
             'DestinationSettings' => empty($json['destinationSettings']) ? null : $this->populateResultDestinationSettings($json['destinationSettings']),
             'Encryption' => empty($json['encryption']) ? null : $this->populateResultDashIsoEncryptionSettings($json['encryption']),
+            'FinalSegmentFill' => isset($json['finalSegmentFill']) ? (!DashIsoFinalSegmentFill::exists((string) $json['finalSegmentFill']) ? DashIsoFinalSegmentFill::UNKNOWN_TO_SDK : (string) $json['finalSegmentFill']) : null,
             'FragmentLength' => isset($json['fragmentLength']) ? (int) $json['fragmentLength'] : null,
             'HbbtvCompliance' => isset($json['hbbtvCompliance']) ? (!DashIsoHbbtvCompliance::exists((string) $json['hbbtvCompliance']) ? DashIsoHbbtvCompliance::UNKNOWN_TO_SDK : (string) $json['hbbtvCompliance']) : null,
             'ImageBasedTrickPlay' => isset($json['imageBasedTrickPlay']) ? (!DashIsoImageBasedTrickPlay::exists((string) $json['imageBasedTrickPlay']) ? DashIsoImageBasedTrickPlay::UNKNOWN_TO_SDK : (string) $json['imageBasedTrickPlay']) : null,
@@ -1454,6 +1461,7 @@ class GetJobResponse extends Result
     private function populateResultDynamicMultiviewSettings(array $json): DynamicMultiviewSettings
     {
         return new DynamicMultiviewSettings([
+            'BorderWidth' => isset($json['borderWidth']) ? (int) $json['borderWidth'] : null,
             'Enabled' => isset($json['enabled']) ? (!DynamicMultiviewSettingsEnabled::exists((string) $json['enabled']) ? DynamicMultiviewSettingsEnabled::UNKNOWN_TO_SDK : (string) $json['enabled']) : null,
             'Regions' => !isset($json['regions']) ? null : $this->populateResult__listOfRectangle($json['regions']),
         ]);
@@ -1867,6 +1875,7 @@ class GetJobResponse extends Result
             'DestinationSettings' => empty($json['destinationSettings']) ? null : $this->populateResultDestinationSettings($json['destinationSettings']),
             'DirectoryStructure' => isset($json['directoryStructure']) ? (!HlsDirectoryStructure::exists((string) $json['directoryStructure']) ? HlsDirectoryStructure::UNKNOWN_TO_SDK : (string) $json['directoryStructure']) : null,
             'Encryption' => empty($json['encryption']) ? null : $this->populateResultHlsEncryptionSettings($json['encryption']),
+            'FinalSegmentFill' => isset($json['finalSegmentFill']) ? (!HlsFinalSegmentFill::exists((string) $json['finalSegmentFill']) ? HlsFinalSegmentFill::UNKNOWN_TO_SDK : (string) $json['finalSegmentFill']) : null,
             'ImageBasedTrickPlay' => isset($json['imageBasedTrickPlay']) ? (!HlsImageBasedTrickPlay::exists((string) $json['imageBasedTrickPlay']) ? HlsImageBasedTrickPlay::UNKNOWN_TO_SDK : (string) $json['imageBasedTrickPlay']) : null,
             'ImageBasedTrickPlaySettings' => empty($json['imageBasedTrickPlaySettings']) ? null : $this->populateResultHlsImageBasedTrickPlaySettings($json['imageBasedTrickPlaySettings']),
             'ImageBasedTrickPlayVariants' => !isset($json['imageBasedTrickPlayVariants']) ? null : $this->populateResult__listOfHlsImageBasedTrickPlayVariant($json['imageBasedTrickPlayVariants']),
@@ -2252,6 +2261,8 @@ class GetJobResponse extends Result
     private function populateResultMotionImageInserter(array $json): MotionImageInserter
     {
         return new MotionImageInserter([
+            'Duration' => isset($json['duration']) ? (int) $json['duration'] : null,
+            'EndTime' => isset($json['endTime']) ? (string) $json['endTime'] : null,
             'Framerate' => empty($json['framerate']) ? null : $this->populateResultMotionImageInsertionFramerate($json['framerate']),
             'Input' => isset($json['input']) ? (string) $json['input'] : null,
             'InsertionMode' => isset($json['insertionMode']) ? (!MotionImageInsertionMode::exists((string) $json['insertionMode']) ? MotionImageInsertionMode::UNKNOWN_TO_SDK : (string) $json['insertionMode']) : null,
@@ -2430,10 +2441,18 @@ class GetJobResponse extends Result
         ]);
     }
 
+    private function populateResultMxfAs10ProfileSettings(array $json): MxfAs10ProfileSettings
+    {
+        return new MxfAs10ProfileSettings([
+            'ShimName' => isset($json['shimName']) ? (!MxfAs10ShimName::exists((string) $json['shimName']) ? MxfAs10ShimName::UNKNOWN_TO_SDK : (string) $json['shimName']) : null,
+        ]);
+    }
+
     private function populateResultMxfSettings(array $json): MxfSettings
     {
         return new MxfSettings([
             'AfdSignaling' => isset($json['afdSignaling']) ? (!MxfAfdSignaling::exists((string) $json['afdSignaling']) ? MxfAfdSignaling::UNKNOWN_TO_SDK : (string) $json['afdSignaling']) : null,
+            'As10ProfileSettings' => empty($json['as10ProfileSettings']) ? null : $this->populateResultMxfAs10ProfileSettings($json['as10ProfileSettings']),
             'Profile' => isset($json['profile']) ? (!MxfProfile::exists((string) $json['profile']) ? MxfProfile::UNKNOWN_TO_SDK : (string) $json['profile']) : null,
             'UncompressedAudioWrapping' => isset($json['uncompressedAudioWrapping']) ? (!MxfUncompressedAudioWrapping::exists((string) $json['uncompressedAudioWrapping']) ? MxfUncompressedAudioWrapping::UNKNOWN_TO_SDK : (string) $json['uncompressedAudioWrapping']) : null,
             'XavcProfileSettings' => empty($json['xavcProfileSettings']) ? null : $this->populateResultMxfXavcProfileSettings($json['xavcProfileSettings']),
